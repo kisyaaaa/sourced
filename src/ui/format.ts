@@ -1,0 +1,29 @@
+/** Display formatting (English UI). */
+
+/** "Thursday 19 November" from a Date. */
+export function formatLongDate(d: Date): string {
+  return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+/** "29 Nov" from YYYY-MM-DD (calendar date, no time zone shift). */
+export function formatDay(isoDate: string): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+  });
+}
+
+/** "19 November 2026" from an ISO timestamp. */
+export function formatFullDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
+/** "19:00" (24-hour clock, as used in Vietnam and Switzerland). */
+export function formatTime(hour: number, minute: number): string {
+  return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+}

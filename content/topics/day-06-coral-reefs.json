@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "day": 6,
+  "slug": "coral-reefs",
+  "title": "Coral reefs",
+  "category": "planet",
+  "hook": {
+    "text": "Coral reefs are the largest structures of biological origin on Earth.",
+    "citations": [
+      {
+        "source": "noaa-coral",
+        "quote": "the largest structures of biological origin on Earth"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "Corals are animals, not plants, because they do not make their own food, as plants do.",
+      "citations": [
+        {
+          "source": "noaa-coral",
+          "quote": "Corals are animals, though, because they do not make their own food, as plants do."
+        }
+      ]
+    },
+    {
+      "text": "Most stony corals live in colonies of hundreds to hundreds of thousands of individual polyps, cemented together by the calcium carbonate they secrete.",
+      "citations": [
+        {
+          "source": "noaa-tut-intro",
+          "quote": "Colonial hard corals are made up of hundreds to hundreds of thousands of individual coral polyps that cement themselves together by the calcium carbonate they secrete."
+        }
+      ]
+    },
+    {
+      "text": "Each soft-bodied polyp, most no thicker than a nickel, secretes a hard outer skeleton of limestone.",
+      "citations": [
+        {
+          "source": "noaa-coral",
+          "quote": "Each soft-bodied polyp—most no thicker than a nickel—secretes a hard outer skeleton of limestone"
+        }
+      ]
+    },
+    {
+      "text": "Most corals contain plant-like algae called zooxanthellae, which live inside their tissues.",
+      "citations": [
+        {
+          "source": "noaa-coral",
+          "quote": "Most corals contain algae called zooxanthellae (pronounced zo-UH-zan-thuh-lay), which are plant-like organisms."
+        },
+        {
+          "source": "noaa-bleaching",
+          "quote": "they expel the symbiotic algae living in their tissues, causing them to turn completely white."
+        }
+      ]
+    },
+    {
+      "text": "The coral gives the algae a protected environment, and its cells produce the carbon dioxide and water the algae need for photosynthesis.",
+      "citations": [
+        {
+          "source": "noaa-tut-zoox",
+          "quote": "Corals provide the zooxanthellae with a protected environment, and the coral polyp cells produce carbon dioxide and water that the zooxanthellae need for photosynthesis."
+        }
+      ]
+    },
+    {
+      "text": "In return, the algae produce oxygen, remove wastes and supply the organic products of photosynthesis.",
+      "citations": [
+        {
+          "source": "noaa-coral",
+          "quote": "the algae produce oxygen, remove wastes, and supply the organic products of photosynthesis"
+        }
+      ]
+    },
+    {
+      "text": "Many reef-building corals grow best in water between 23°C and 29°C, though some can briefly tolerate 40°C.",
+      "citations": [
+        {
+          "source": "noaa-tut-dist",
+          "quote": "Many grow the best in water temperatures between 23° and 29° C"
+        },
+        {
+          "source": "noaa-tut-dist",
+          "quote": "but some can tolerate temperatures as high as 40° C (104° F) for short periods."
+        }
+      ]
+    },
+    {
+      "text": "Most reef-building stony corals are found in shallow tropical and subtropical waters, between about 35° north and 35° south.",
+      "citations": [
+        {
+          "source": "noaa-tut-dist",
+          "quote": "The majority of reef-building stony corals are found in shallow tropical and subtropical waters ranging from 35N to 35S latitude."
+        }
+      ]
+    },
+    {
+      "text": "When corals are stressed by changes in temperature, light or nutrients, they expel their algae and turn completely white.",
+      "citations": [
+        {
+          "source": "noaa-bleaching",
+          "quote": "When corals are stressed by changes in conditions such as temperature, light, or nutrients,"
+        },
+        {
+          "source": "noaa-bleaching",
+          "quote": "they expel the symbiotic algae living in their tissues, causing them to turn completely white."
+        }
+      ]
+    },
+    {
+      "text": "A bleached coral is not dead, but it is under more stress and subject to mortality.",
+      "citations": [
+        {
+          "source": "noaa-bleaching",
+          "quote": "When a coral bleaches, it is not dead."
+        },
+        {
+          "source": "noaa-bleaching",
+          "quote": "Corals can survive a bleaching event, but they are under more stress and are subject to mortality."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Depending on their size, barrier reefs and atolls can take from 100,000 to 30 million years to fully form.",
+      "citations": [
+        {
+          "source": "noaa-tut-reefs",
+          "quote": "Depending on their size, barrier reefs and atolls can take from 100,000 to 30 million years to fully form."
+        }
+      ]
+    },
+    {
+      "text": "In 2005, the U.S. lost half of its coral reefs in the Caribbean in one year due to a massive bleaching event.",
+      "citations": [
+        {
+          "source": "noaa-bleaching",
+          "quote": "In 2005, the U.S. lost half of its coral reefs in the Caribbean in one year due to a massive bleaching event."
+        }
+      ]
+    },
+    {
+      "text": "Australia's Great Barrier Reef, which extends 2,000 kilometres, is one of a few living structures visible from space.",
+      "citations": [
+        {
+          "source": "unesco-gbr",
+          "quote": "extending 2,000 kilometres along Queensland's coast"
+        },
+        {
+          "source": "unesco-gbr",
+          "quote": "It is one of a few living structures visible from space"
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "rI9yUJl00Ik",
+    "url": "https://www.youtube.com/watch?v=rI9yUJl00Ik",
+    "title": "The big-beaked, rock-munching fish that protect coral reefs - Mike Gil",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 5
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "Corals Tutorial",
+    "publisher": "NOAA National Ocean Service",
+    "url": "https://oceanservice.noaa.gov/education/tutorial_corals/welcome.html",
+    "doi": null,
+    "whyRead": "NOAA's step-by-step tutorial on coral biology, reef types, where corals live and what threatens them.",
+    "source": "noaa-tut-intro"
+  },
+  "quiz": [
+    {
+      "question": "Why are corals classed as animals rather than plants?",
+      "options": [
+        "They do not make their own food",
+        "They have roots",
+        "They are always green",
+        "They grow on land"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Corals are animals because they do not make their own food, as plants do.",
+        "citations": [
+          {
+            "source": "noaa-coral",
+            "quote": "Corals are animals, though, because they do not make their own food, as plants do."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What are the algae that live inside most corals called?",
+      "options": [
+        "Plankton",
+        "Zooxanthellae",
+        "Polyps",
+        "Seagrass"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Most corals contain algae called zooxanthellae.",
+        "citations": [
+          {
+            "source": "noaa-coral",
+            "quote": "Most corals contain algae called zooxanthellae (pronounced zo-UH-zan-thuh-lay), which are plant-like organisms."
+          }
+        ]
+      }
+    },
+    {
+      "question": "In which water temperature range do many reef-building corals grow best?",
+      "options": [
+        "10°C to 15°C",
+        "23°C to 29°C",
+        "32°C to 38°C",
+        "0°C to 4°C"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Many reef-building corals grow best in water between 23°C and 29°C.",
+        "citations": [
+          {
+            "source": "noaa-tut-dist",
+            "quote": "Many grow the best in water temperatures between 23° and 29° C"
+          }
+        ]
+      }
+    },
+    {
+      "question": "What happens when corals bleach?",
+      "options": [
+        "They die instantly",
+        "They grow twice as fast",
+        "They turn into solid rock",
+        "They expel their algae and turn completely white"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "Stressed corals expel the algae living in their tissues and turn completely white.",
+        "citations": [
+          {
+            "source": "noaa-bleaching",
+            "quote": "they expel the symbiotic algae living in their tissues, causing them to turn completely white."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How much of its Caribbean coral reefs did the U.S. lose in one year in 2005?",
+      "options": [
+        "A tenth",
+        "Half",
+        "None",
+        "All of them"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "In 2005, the U.S. lost half of its Caribbean coral reefs in one year due to a massive bleaching event.",
+        "citations": [
+          {
+            "source": "noaa-bleaching",
+            "quote": "In 2005, the U.S. lost half of its coral reefs in the Caribbean in one year due to a massive bleaching event."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "noaa-coral",
+      "title": "Are corals animals or plants?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/coral.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    },
+    {
+      "id": "noaa-bleaching",
+      "title": "What is coral bleaching?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    },
+    {
+      "id": "noaa-tut-intro",
+      "title": "Corals Tutorial: What are corals?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_corals/coral01_intro.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "noaa-tut-zoox",
+      "title": "Corals Tutorial: Zooxanthellae… What's that?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_corals/coral02_zooxanthellae.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "noaa-tut-reefs",
+      "title": "Corals Tutorial: Coral reefs",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_corals/coral04_reefs.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "noaa-tut-dist",
+      "title": "Corals Tutorial: Where reef-building corals are found",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_corals/coral05_distribution.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "unesco-gbr",
+      "title": "Great Barrier Reef",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/154",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Reefs cover less than 1% of the ocean floor and support about a quarter of marine species: only on non-whitelisted pages or search snippets.",
+      "Climate change is the leading cause of bleaching: on the NOAA page this sentence is in an infographic transcript, not the main text; cut.",
+      "Zooxanthellae give corals their colour: not stated on the opened pages.",
+      "Growth rates (massive corals 0.5–2 cm per year, branching up to 10 cm): true to CoRIS, cut for length.",
+      "Parrotfish protect reefs (the video's subject): not covered by any opened written source, so it stays in the video only."
+    ],
+    "uncertainties": [
+      "noaa-coral: the page measures polyps against a US 'nickel' coin; kept as written.",
+      "Publishers: three sources are NOAA pages (National Ocean Service and CoRIS) and one is UNESCO, so there are at least 2 different publishers.",
+      "Video: it focuses on parrotfish and their role on reefs, not on coral biology in general. The YouTube id comes from the official ed.ted.com lesson page. Title, channel and channel URL were confirmed by YouTube oEmbed (public, embeddable). Duration is not confirmed: the TED team's amara.org transcript ends at 4:44, so about 5 min is an estimate.",
+      "v3 (2026-12-03): coris.noaa.gov has returned HTTP 500 (Proxy Error) since 2026-11-20, so it was replaced by the NOAA National Ocean Service Corals Tutorial. The 18°C reef limit and the 400-million-year fossil fact were not on the tutorial pages: replaced by the 23–29°C growth range (summary[6], quiz[2]) and the reef formation time (facts[0])."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

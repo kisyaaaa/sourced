@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "day": 5,
+  "slug": "how-the-internet-works",
+  "title": "How the Internet works",
+  "category": "technology",
+  "hook": {
+    "text": "In 1990, only about half a percent of the world's population was online; by 2017, an estimated half of it was.",
+    "citations": [
+      {
+        "source": "owid-internet-history",
+        "quote": "estimates for 1990 suggest that only half of a percent of the world population were online"
+      },
+      {
+        "source": "owid-internet-history",
+        "quote": "It was only in 2017 that half of the world population was online"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "At its most basic, the Internet is a large network of computers that communicate all together.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "At its most basic, the Internet is a large network of computers which communicate all together."
+        }
+      ]
+    },
+    {
+      "text": "Computers are divided into separate local networks, and a device called a router connects these networks.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "computers into separate local networks and connect these networks using a device called"
+        }
+      ]
+    },
+    {
+      "text": "A router uses IP addresses, which are four-number sequences such as 142.250.190.78.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "It uses a different kind of address, an IP address, which is a 4-number sequence like 142.250.190.78."
+        }
+      ]
+    },
+    {
+      "text": "A home router likely combines a switch, a router and a modem, and the modem converts network information for the telephone infrastructure.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "the commercial router in your home is likely a combination of a switch, a router, and a modem"
+        },
+        {
+          "source": "mdn-internet",
+          "quote": "This modem turns the information from our network into information manageable by the telephone infrastructure and vice"
+        }
+      ]
+    },
+    {
+      "text": "An ISP is a company that manages special routers that are linked together and can also access other ISPs' routers.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "An ISP is a company that manages some special routers that are all linked together and can also access other ISPs'"
+        }
+      ]
+    },
+    {
+      "text": "An internet is a collection of networks interconnected with routers, and the Internet is the largest one in the world.",
+      "citations": [
+        {
+          "source": "rfc-1983",
+          "quote": "used to refer to a collection of networks interconnected with routers."
+        },
+        {
+          "source": "rfc-1983",
+          "quote": "The Internet is the largest internet in the world."
+        }
+      ]
+    },
+    {
+      "text": "Humans have a hard time remembering IP addresses, so domain names are the easiest way for us to reach a computer.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "IP addresses are perfectly fine for computers, but we human beings have a hard time remembering that sort of address."
+        },
+        {
+          "source": "mdn-internet",
+          "quote": "So using the domain name is the easiest way for us to reach a computer over the Internet."
+        }
+      ]
+    },
+    {
+      "text": "For domain names, name servers hold information, and programs called resolvers extract it in response to client requests.",
+      "citations": [
+        {
+          "source": "rfc-1034",
+          "quote": "NAME SERVERS are server programs which hold information about"
+        },
+        {
+          "source": "rfc-1034",
+          "quote": "RESOLVERS are programs that extract information from name"
+        },
+        {
+          "source": "rfc-1034",
+          "quote": "servers in response to client requests."
+        }
+      ]
+    },
+    {
+      "text": "ARPANET was built from packet switching computers: packets are individually routed between hosts, with no previously established communication path.",
+      "citations": [
+        {
+          "source": "rfc-1983",
+          "quote": "The ARPANET consisted of individual packet switching computers"
+        },
+        {
+          "source": "rfc-1983",
+          "quote": "A communications paradigm in which packets (messages) are individually routed between hosts, with no previously established communication path."
+        }
+      ]
+    },
+    {
+      "text": "The Internet is an infrastructure, whereas the Web is a service built on top of it.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "The Internet is an infrastructure, whereas the Web is a service built on top of the infrastructure."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "The first message sent over ARPANET, on October 29, 1969, was just \"lo\": the system crashed after the first two letters of \"login\".",
+      "citations": [
+        {
+          "source": "ucla-first-words",
+          "quote": "Below is a record of the first message ever sent over the ARPANET."
+        },
+        {
+          "source": "ucla-first-words",
+          "quote": "It took place at 22:30 hours on October 29, 1969."
+        },
+        {
+          "source": "ucla-first-words",
+          "quote": "The transmission itself was simply to \"login\" to SRI from UCLA."
+        },
+        {
+          "source": "ucla-first-words",
+          "quote": "They succeeded in transmitting the \"l\" and the \"o\" and then the system crashed!"
+        }
+      ]
+    },
+    {
+      "text": "Wiring ten computers directly to each other would take 45 cables, with nine plugs per computer.",
+      "citations": [
+        {
+          "source": "mdn-internet",
+          "quote": "If you're trying to connect, say, ten computers, you need 45 cables, with nine plugs per computer!"
+        }
+      ]
+    },
+    {
+      "text": "Tim Berners-Lee invented the World Wide Web at CERN in 1989 and wrote the first web client and server in 1990.",
+      "citations": [
+        {
+          "source": "w3c-tbl",
+          "quote": "Sir Tim Berners-Lee invented the World Wide Web while at CERN, the European Particle Physics Laboratory, in 1989."
+        },
+        {
+          "source": "w3c-tbl",
+          "quote": "He wrote the first web client and server in 1990."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "AEaKrq3SpW8",
+    "url": "https://www.youtube.com/watch?v=AEaKrq3SpW8",
+    "title": "The Internet: Crash Course Computer Science #29",
+    "channelName": "CrashCourse",
+    "channelUrl": "https://www.youtube.com/channel/UCX6b17PVsYBQ0ip5gyeme-Q",
+    "durationMinutes": 12
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "How does the Internet work?",
+    "publisher": "MDN Web Docs (Mozilla)",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+    "doi": null,
+    "whyRead": "A clear beginner guide that builds the Internet step by step, from two linked computers to routers, modems, ISPs and domain names.",
+    "source": "mdn-internet"
+  },
+  "quiz": [
+    {
+      "question": "Which device connects separate local networks to each other?",
+      "options": [
+        "A keyboard",
+        "A router",
+        "A monitor",
+        "A printer"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Computers are divided into separate local networks, which are connected using a device called a router.",
+        "citations": [
+          {
+            "source": "mdn-internet",
+            "quote": "computers into separate local networks and connect these networks using a device called"
+          }
+        ]
+      }
+    },
+    {
+      "question": "How are the Internet and the Web related?",
+      "options": [
+        "The Web is a service built on top of the Internet",
+        "They are two names for exactly the same thing",
+        "The Internet is a program that runs inside the Web",
+        "The Web was built before the Internet existed"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "The Internet is an infrastructure, whereas the Web is a service built on top of it.",
+        "citations": [
+          {
+            "source": "mdn-internet",
+            "quote": "The Internet is an infrastructure, whereas the Web is a service built on top of the infrastructure."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How many cables would you need to connect ten computers directly to each other?",
+      "options": [
+        "10",
+        "20",
+        "100",
+        "45"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "Connecting ten computers directly takes 45 cables, with nine plugs per computer.",
+        "citations": [
+          {
+            "source": "mdn-internet",
+            "quote": "If you're trying to connect, say, ten computers, you need 45 cables, with nine plugs per computer!"
+          }
+        ]
+      }
+    },
+    {
+      "question": "When was the first message sent over the ARPANET?",
+      "options": [
+        "1989",
+        "1990",
+        "October 29, 1969",
+        "2020"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "The first message ever sent over the ARPANET went out at 22:30 on October 29, 1969.",
+        "citations": [
+          {
+            "source": "ucla-first-words",
+            "quote": "Below is a record of the first message ever sent over the ARPANET."
+          },
+          {
+            "source": "ucla-first-words",
+            "quote": "It took place at 22:30 hours on October 29, 1969."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How does packet switching send data?",
+      "options": [
+        "Packets are routed individually, with no path set up in advance",
+        "A dedicated path is set up first and every packet uses it",
+        "All data is stored on a single central computer",
+        "Messages are printed and delivered by post"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "In packet switching, packets are individually routed between hosts, with no previously established communication path.",
+        "citations": [
+          {
+            "source": "rfc-1983",
+            "quote": "A communications paradigm in which packets (messages) are individually routed between hosts, with no previously established communication path."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "mdn-internet",
+      "title": "How does the Internet work?",
+      "publisher": "MDN Web Docs (Mozilla)",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+      "tier": "C",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "rfc-1034",
+      "title": "RFC 1034: Domain names - concepts and facilities",
+      "publisher": "RFC Editor",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "w3c-tbl",
+      "title": "Tim Berners-Lee",
+      "publisher": "World Wide Web Consortium (W3C)",
+      "url": "https://www.w3.org/People/Berners-Lee/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "owid-internet-history",
+      "title": "The Internet's history has just begun",
+      "publisher": "Our World in Data",
+      "url": "https://ourworldindata.org/internet-history-just-begun",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "rfc-1983",
+      "title": "RFC 1983: Internet Users' Glossary",
+      "publisher": "RFC Editor",
+      "url": "https://www.rfc-editor.org/rfc/rfc1983",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "ucla-first-words",
+      "title": "The Day the Infant Internet Uttered its First Words",
+      "publisher": "Leonard Kleinrock, UCLA Computer Science Department",
+      "url": "https://www.lk.cs.ucla.edu/internet_first_words.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "TCP/IP and what it does: not mentioned in the free Britannica text that was read; no other opened source covered it.",
+      "Before DNS, all host names were kept in one HOSTS.TXT file (RFC 1034): found, but cut to keep the summary within 200 words.",
+      "The Internet began in the 1960s as a US-army-funded research project (MDN): cut to avoid overlap with the ARPANET fact.",
+      "Each computer has a 'unique' IP address: the MDN page does not use the word 'unique', so it was not claimed."
+    ],
+    "uncertainties": [
+      "britannica-internet: a Britannica Premium prompt appears mid-article but does not block the text; all quotes come from the visible free text (definition, early history, packet switching, users in 2020).",
+      "britannica-internet: the hook quote's comma after 'population' appeared in one fetch and not in another; the quote with the comma comes from the fetch that copied the full sentence.",
+      "rfc-1034: the plain-text RFC has hard line breaks; quotes were cut at the line breaks reported by the fetch tool. The raw .txt file could not be downloaded to double-check (network blocked).",
+      "mdn-internet: italics and code markup (router, IP address, 142.250.190.78) were removed from quotes; the visible words are unchanged.",
+      "Video: YouTube id confirmed by the embed on thecrashcourse.com; title and channel confirmed by the YouTube watch page (publish date 2017-09-20) and by YouTube oEmbed, which only answers for public, embeddable videos. Duration not shown on YouTube (bot-protection page); about 12 min comes from non-YouTube listings (PBS 11m42s; other listings 11:57–11:58).",
+      "mdn-internet: in 'It uses a different kind of address, an IP address…', 'It' refers back to the router introduced in the previous sentence.",
+      "2026-11-20 section check (Chrome, britannica.com, intro + 8 section pages of /technology/Internet): each page shows only its first paragraph before 'Subscribe to Continue Reading'. Found on the free intro: 'Sometimes referred to as a “network of networks,”…', 'allowing various computer networks…', 'By 2020, approximately 4.5 billion people…'. NOT found on any free page (paywalled) and kept on the intro URL pending a decision: the ARPANET / packet-switching quotes, 'connection on October 29, 1969.' and 'were estimated to have access to the Internet.'",
+      "v-next (2026-12-03): britannica-internet (HTTP 403 to scripts; most quotes were behind the paywall) removed and replaced by Our World in Data 'The Internet's history has just begun' (hook), RFC 1983 Internet Users' Glossary (internet definition, ARPANET, packet switching) and Leonard Kleinrock's UCLA lab page on the first ARPANET message (fact, quiz). Rewritten: hook (4.5 billion users in 2020 -> 0.5% online in 1990, about half in 2017; OWID says 2017 is an extrapolation from 2016, hence 'an estimated'); summary 'network of networks' claim -> 'An internet is a collection of networks interconnected with routers, and the Internet is the largest one in the world.' (moved after the ISP sentence so routers are introduced first); packet-switching claim -> RFC 1983 definition; facts[0] (first host-to-host connection, Oct 29, 1969) -> first ARPANET message 'lo' on Oct 29, 1969; quiz[3] question reworded to 'first message'; quiz[4] question and options rewritten around the RFC 1983 definition (distractor = circuit switching). lk.cs.ucla.edu is a professor's research page in the UCLA CS department (edu: research-unit page)."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

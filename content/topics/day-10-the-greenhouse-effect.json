@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "day": 10,
+  "slug": "the-greenhouse-effect",
+  "title": "The greenhouse effect",
+  "category": "planet",
+  "hook": {
+    "text": "Imagine greenhouse gases as a cozy blanket enveloping our planet, helping it stay warmer than it would be otherwise.",
+    "citations": [
+      {
+        "source": "nasa-greenhouse",
+        "quote": "Imagine these gases as a cozy blanket enveloping our planet, helping to maintain a warmer temperature"
+      },
+      {
+        "source": "nasa-greenhouse",
+        "quote": "than it would have otherwise."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "The greenhouse effect is the process through which heat is trapped near Earth's surface by substances known as greenhouse gases.",
+      "citations": [
+        {
+          "source": "nasa-greenhouse",
+          "quote": "The greenhouse effect is the process through which heat is trapped near Earth's surface by substances known as"
+        }
+      ]
+    },
+    {
+      "text": "These gases include carbon dioxide, methane, ozone, nitrous oxide, chlorofluorocarbons and water vapour.",
+      "citations": [
+        {
+          "source": "nasa-greenhouse",
+          "quote": "Greenhouse gases consist of carbon dioxide, methane, ozone, nitrous oxide, chlorofluorocarbons, and water vapor."
+        }
+      ]
+    },
+    {
+      "text": "Earth sends energy back to space by reflecting some incoming light and by radiating heat, called thermal infrared energy.",
+      "citations": [
+        {
+          "source": "nasa-energy-budget",
+          "quote": "Earth returns an equal amount of energy back to space by reflecting some incoming light and by radiating heat (thermal infrared energy)."
+        }
+      ]
+    },
+    {
+      "text": "Water vapour, carbon dioxide, methane and other trace gases are opaque to many wavelengths of this thermal infrared energy.",
+      "citations": [
+        {
+          "source": "nasa-energy-budget",
+          "quote": "However, water vapor, carbon dioxide, methane, and other trace gases are opaque to many wavelengths of thermal infrared energy."
+        }
+      ]
+    },
+    {
+      "text": "When these gas molecules absorb the heat, they warm up and radiate heat in all directions, so some of it comes back down to the surface.",
+      "citations": [
+        {
+          "source": "nasa-energy-budget",
+          "quote": "When greenhouse gas molecules absorb thermal infrared energy, their temperature rises."
+        },
+        {
+          "source": "nasa-energy-budget",
+          "quote": "greenhouse gas molecules radiate heat in all directions, some of it spreads downward and ultimately comes back into contact with the Earth’s surface"
+        }
+      ]
+    },
+    {
+      "text": "Earth's natural greenhouse effect maintains an average temperature of 15 °C (59 °F).",
+      "citations": [
+        {
+          "source": "nasa-greenhouse",
+          "quote": "its natural greenhouse effect, which maintains an average temperature of 15"
+        },
+        {
+          "source": "nasa-greenhouse",
+          "quote": "°C (59 °F)"
+        }
+      ]
+    },
+    {
+      "text": "That is more than 30 degrees warmer than Earth would be if it had no atmosphere.",
+      "citations": [
+        {
+          "source": "nasa-energy-budget",
+          "quote": "more than 30 degrees warmer than it would be if it didn’t have an atmosphere."
+        }
+      ]
+    },
+    {
+      "text": "Water vapour is called a feedback because it amplifies the effect of whatever first caused the warming.",
+      "citations": [
+        {
+          "source": "nasa-greenhouse",
+          "quote": "Water vapor, which reacts to temperature changes, is referred to as a 'feedback',"
+        },
+        {
+          "source": "nasa-greenhouse",
+          "quote": "because it amplifies the effect of forces that initially caused the warming."
+        }
+      ]
+    },
+    {
+      "text": "In the last century, human activities, mainly burning fossil fuels, released carbon dioxide and other greenhouse gases and disrupted Earth's energy balance.",
+      "citations": [
+        {
+          "source": "nasa-greenhouse",
+          "quote": "However, in the last century, human activities, primarily from burning fossil fuels that have led to the release"
+        },
+        {
+          "source": "nasa-greenhouse",
+          "quote": "of carbon dioxide and other greenhouse gases into the atmosphere, have disrupted Earth's energy balance."
+        }
+      ]
+    },
+    {
+      "text": "Carbon dioxide levels have been rising for decades, trapping extra heat near the surface and causing temperatures to rise.",
+      "citations": [
+        {
+          "source": "nasa-greenhouse",
+          "quote": "The level of carbon dioxide in Earth’s atmosphere has been rising consistently for decades and traps extra heat"
+        },
+        {
+          "source": "nasa-greenhouse",
+          "quote": "near Earth's surface, causing temperatures to rise."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Venus has a thick atmosphere that traps heat in a runaway greenhouse effect, making its surface about 467 °C (872 °F), hot enough to melt lead.",
+      "citations": [
+        {
+          "source": "nasa-venus",
+          "quote": "Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead — about 872 degrees Fahrenheit (467 Celsius)."
+        }
+      ]
+    },
+    {
+      "text": "Seen from space, Earth appears to have a temperature of about −20 °C, and the energy it radiates peaks at thermal infrared wavelengths.",
+      "citations": [
+        {
+          "source": "nasa-energy-budget",
+          "quote": "Earth’s effective temperature—the temperature it appears when viewed from space—is -20° C, and it radiates energy that peaks in thermal infrared wavelengths."
+        }
+      ]
+    },
+    {
+      "text": "Nitrogen, oxygen and argon make up more than 99.5% of the atmosphere's gas molecules. They have almost no warming effect because they absorb neither visible nor infrared radiation.",
+      "citations": [
+        {
+          "source": "noaa-carbon",
+          "quote": "nitrogen, oxygen, and argon"
+        },
+        {
+          "source": "noaa-carbon",
+          "quote": "combined these three gases comprise more than 99.5% of all the gas molecules in the atmosphere."
+        },
+        {
+          "source": "noaa-carbon",
+          "quote": "These gases which are most abundant within the atmosphere exhibit almost no effect on warming"
+        },
+        {
+          "source": "noaa-carbon",
+          "quote": "the earth and its atmosphere since they do not absorb visible or infrared radiation."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "-EJOO3xAjTk",
+    "url": "https://www.youtube.com/watch?v=-EJOO3xAjTk",
+    "title": "How quantum mechanics explains global warming - Lieven Scheire",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 5
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "Climate and Earth’s Energy Budget",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/",
+    "doi": null,
+    "whyRead": "A free NASA article that follows sunlight into the Earth system and shows, step by step, how greenhouse gases keep the surface warm.",
+    "source": "nasa-energy-budget"
+  },
+  "quiz": [
+    {
+      "question": "How much warmer does the natural greenhouse effect make Earth’s surface than it would be without an atmosphere?",
+      "options": [
+        "About 1 degree",
+        "More than 30 degrees",
+        "About 450 degrees",
+        "About 100 degrees"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The natural greenhouse effect keeps the surface at about 15 °C on average, more than 30 degrees warmer than it would be without an atmosphere.",
+        "citations": [
+          {
+            "source": "nasa-energy-budget",
+            "quote": "The natural greenhouse effect raises the Earth’s surface temperature to about 15 degrees Celsius on average"
+          },
+          {
+            "source": "nasa-energy-budget",
+            "quote": "more than 30 degrees warmer than it would be if it didn’t have an atmosphere."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Besides reflecting light, in what form does Earth send energy back to space?",
+      "options": [
+        "X-rays",
+        "Visible light only",
+        "Thermal infrared energy (heat)",
+        "Sound waves"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Earth returns energy to space by reflecting some incoming light and by radiating heat as thermal infrared energy.",
+        "citations": [
+          {
+            "source": "nasa-energy-budget",
+            "quote": "Earth returns an equal amount of energy back to space by reflecting some incoming light and by radiating heat (thermal infrared energy)."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which planet’s thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system?",
+      "options": [
+        "Mars",
+        "Jupiter",
+        "Earth",
+        "Venus"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "Venus’s thick atmosphere traps heat in a runaway greenhouse effect, with surface temperatures of about 467 °C.",
+        "citations": [
+          {
+            "source": "nasa-venus",
+            "quote": "Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead — about 872 degrees Fahrenheit (467 Celsius)."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why do nitrogen, oxygen and argon have almost no warming effect?",
+      "options": [
+        "They do not absorb visible or infrared radiation",
+        "They make up less than 1% of the atmosphere",
+        "They only exist high above the clouds",
+        "They are destroyed by sunlight every day"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "These abundant gases have almost no warming effect because they do not absorb visible or infrared radiation.",
+        "citations": [
+          {
+            "source": "noaa-carbon",
+            "quote": "These gases which are most abundant within the atmosphere exhibit almost no effect on warming"
+          },
+          {
+            "source": "noaa-carbon",
+            "quote": "the earth and its atmosphere since they do not absorb visible or infrared radiation."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Seen from space, about what temperature does Earth appear to have?",
+      "options": [
+        "About 15 °C",
+        "About −20 °C",
+        "About 467 °C",
+        "About 100 °C"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Earth’s effective temperature, the temperature it appears to have when viewed from space, is about −20 °C.",
+        "citations": [
+          {
+            "source": "nasa-energy-budget",
+            "quote": "Earth’s effective temperature—the temperature it appears when viewed from space—is -20° C, and it radiates energy that peaks in thermal infrared wavelengths."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "nasa-greenhouse",
+      "title": "What is the greenhouse effect?",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "noaa-carbon",
+      "title": "Basics of the Carbon Cycle",
+      "publisher": "NOAA Global Monitoring Laboratory",
+      "url": "https://gml.noaa.gov/outreach/carbon_toolkit",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "nasa-energy-budget",
+      "title": "Climate and Earth’s Energy Budget",
+      "publisher": "NASA Earth Observatory",
+      "url": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "nasa-venus",
+      "title": "Venus: Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Enhanced greenhouse effect definition (NOAA): the opening of the sentence ('As the concentrations of GHGs increase…') appeared only in a search snippet, not in the fetched text; cut to stay within 10 sentences.",
+      "Current CO2 concentration in ppm: none of the opened pages gives a ppm figure; NOAA's '38% since preindustrial times' is dated 2009 and Britannica's '30% by the end of the 20th century' is dated, so both were cut.",
+      "John Tyndall's 19th-century experiments: not mentioned on any opened page.",
+      "The greenhouse-effect / glass-greenhouse difference (Britannica): true to source but cut to keep 3 facts."
+    ],
+    "uncertainties": [
+      "nasa-greenhouse: the page wraps the degree signs in '15 °C (59 °F)' in bold markup; the number and the unit are quoted as two pieces.",
+      "nasa-greenhouse: one fetch ended the CO2 sentence at 'for decades.', a second fetch copied the full sentence continuing 'and traps extra heat…'; the full version is used.",
+      "noaa-carbon: the fetch tool replaced the page's line breaks with single spaces; the source writes 'gases-nitrogen, oxygen, and argon' with a hyphen, so only 'nitrogen, oxygen, and argon' is quoted.",
+      "Video: YouTube id from the official ed.ted.com lesson page; title, channel (TED-Ed) and channel URL (@TEDEd) confirmed by YouTube's oEmbed endpoint, which only answers for public, embeddable videos. Duration 4 min 45 s comes from ted.com (rounded to 5); the YouTube watch page itself could not be opened.",
+      "v-next (2026-12-03): replaced the Britannica source britannica-greenhouse and the Britannica deepDive (blocked by Cloudflare) with NASA Earth Observatory \"Climate and Earth’s Energy Budget\" (summary, facts, deepDive) and NASA \"Venus: Facts\". Rewrote summary[2]-[4] (energy leaves as thermal infrared; trace gases opaque to it; gases re-radiate heat downward) and summary[6] (−18 °C without the greenhouse effect → more than 30 degrees warmer than with no atmosphere). Venus fact now 467 °C (NASA) instead of 450 °C (Britannica). The Fourier/Arrhenius history fact was dropped (no fetchable whitelisted page found) and replaced by Earth’s −20 °C effective temperature; quiz[0], [1], [2] and [4] updated accordingly."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

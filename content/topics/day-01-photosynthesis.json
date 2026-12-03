@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "day": 1,
+  "slug": "photosynthesis",
+  "title": "Photosynthesis",
+  "category": "science",
+  "hook": {
+    "text": "Photosynthesis is the most important biological process on Earth: it works as the world's largest solar battery.",
+    "citations": [
+      {
+        "source": "uiuc-what-is",
+        "quote": "Photosynthesis is the most important biological process on Earth."
+      },
+      {
+        "source": "uiuc-what-is",
+        "quote": "It serves as the World's largest solar battery."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "Photosynthesis is the process by which plants, algae and photosynthetic bacteria use light energy to make organic compounds.",
+      "citations": [
+        {
+          "source": "uiuc-process",
+          "quote": "Photosynthesis is the physico-chemical process by which plants, algae and photosynthetic bacteria use light energy to drive the synthesis of organic compounds."
+        }
+      ]
+    },
+    {
+      "text": "Its inputs are carbon dioxide, water, minerals and light; its outputs are carbohydrates, our food, and the oxygen we breathe.",
+      "citations": [
+        {
+          "source": "uiuc-what-is",
+          "quote": "The input is carbon dioxide (CO2), water (H2O), minerals and light, and the output is carbohydrates (food) that we need for our nourishment, and oxygen that we need to breathe"
+        }
+      ]
+    },
+    {
+      "text": "In plants and algae, photosynthesis happens in small organelles called chloroplasts, located inside cells.",
+      "citations": [
+        {
+          "source": "uiuc-process",
+          "quote": "The photosynthetic process in plants and algae occurs in small organelles known as chloroplasts that are located inside cells."
+        }
+      ]
+    },
+    {
+      "text": "Inside each chloroplast, a membrane system called the thylakoid membrane holds most of the proteins needed for the light reactions.",
+      "citations": [
+        {
+          "source": "uiuc-process",
+          "quote": "Inside the chloroplast is a complicated membrane system, known as the photosynthetic membrane (or thylakoid membrane), that contains most of the proteins required for the light reactions."
+        }
+      ]
+    },
+    {
+      "text": "Plants run mainly on visible light, absorbed by pigments such as chlorophyll a and b and carotenoids.",
+      "citations": [
+        {
+          "source": "uiuc-process",
+          "quote": "Plant photosynthesis is driven primarily by visible light (wavelengths from 400 to 700 nm) that is absorbed by pigment molecules (mainly chlorophyll a and b and carotenoids)."
+        }
+      ]
+    },
+    {
+      "text": "In plants, light energy drives the oxidation of water (H2O), which produces oxygen gas (O2).",
+      "citations": [
+        {
+          "source": "brit-photo-general",
+          "quote": "In plant photosynthesis, the energy of light is used to drive the oxidation of water (H2O), producing oxygen gas (O2),"
+        }
+      ]
+    },
+    {
+      "text": "The reactions are split into a light phase, which produces ATP, the energy currency of life, and a dark phase, which converts CO2 into carbohydrates.",
+      "citations": [
+        {
+          "source": "uiuc-what-is",
+          "quote": "The set of photosynthetic reactions are arbitrarily divided into (1) the light phase (that produces the reducing power and ATP, the energy currency of life);"
+        },
+        {
+          "source": "uiuc-what-is",
+          "quote": "and (2) the dark phase (where the products of light phase are used to convert CO2 to carbohydrates)."
+        }
+      ]
+    },
+    {
+      "text": "Scientists estimate that roughly half of the oxygen production on Earth comes from the ocean.",
+      "citations": [
+        {
+          "source": "noaa-oxygen",
+          "quote": "Scientists estimate that roughly half of the oxygen production on Earth comes from the ocean."
+        }
+      ]
+    },
+    {
+      "text": "Most of that ocean production comes from plankton: drifting plants, algae and some bacteria that can photosynthesize.",
+      "citations": [
+        {
+          "source": "noaa-oxygen",
+          "quote": "The majority of this production is from oceanic plankton"
+        },
+        {
+          "source": "noaa-oxygen",
+          "quote": "drifting plants, algae, and some bacteria that can photosynthesize."
+        }
+      ]
+    },
+    {
+      "text": "The photosynthesis of the distant past stored the Sun's energy that ultimately produced coal, natural gas and petroleum.",
+      "citations": [
+        {
+          "source": "uiuc-what-is",
+          "quote": "The photosynthesis of the past is what had stored the Sun's energy that ultimately produced coal; natural gas; and the petroleum"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "The study of photosynthesis began in 1771, when Joseph Priestley burned a candle in a closed container until the air could no longer support combustion.",
+      "citations": [
+        {
+          "source": "brit-photo-history",
+          "quote": "The study of photosynthesis began in 1771 with observations made by the English clergyman"
+        },
+        {
+          "source": "brit-photo-history",
+          "quote": "and scientist Joseph Priestley."
+        },
+        {
+          "source": "brit-photo-history",
+          "quote": "Priestley had burned a candle in a closed container until the air within the container could no longer"
+        },
+        {
+          "source": "brit-photo-history",
+          "quote": "support combustion."
+        }
+      ]
+    },
+    {
+      "text": "The sea slug Elysia chlorotica keeps the chloroplasts of the alga it eats; they keep photosynthesizing, and starved slugs can live up to 10 months without food.",
+      "citations": [
+        {
+          "source": "plos-elysia",
+          "quote": "only the plastids ( = chloroplasts) of the algal food are sequestered by the sea slug host"
+        },
+        {
+          "source": "plos-elysia",
+          "quote": "they continue to photosynthesize for several months in the animal"
+        },
+        {
+          "source": "plos-elysia",
+          "quote": "can be sustained for up to 10 months with no additional food"
+        }
+      ]
+    },
+    {
+      "text": "Prochlorococcus, the smallest photosynthetic organism on Earth, produces up to 20% of the oxygen in the entire biosphere.",
+      "citations": [
+        {
+          "source": "noaa-oxygen",
+          "quote": "One particular species, Prochlorococcus, is the smallest photosynthetic organism on Earth."
+        },
+        {
+          "source": "noaa-oxygen",
+          "quote": "But this little bacteria produces up to 20% of the oxygen in our entire biosphere."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "eo5XndJaz-Y",
+    "url": "https://www.youtube.com/watch?v=eo5XndJaz-Y",
+    "title": "The simple story of photosynthesis and food - Amanda Ooten",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 4
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "The Photosynthetic Process",
+    "publisher": "University of Illinois at Urbana-Champaign (Govindjee, Department of Plant Biology)",
+    "url": "https://www.life.illinois.edu/govindjee/paper/gov.html",
+    "doi": null,
+    "whyRead": "A free, in-depth chapter by two photosynthesis researchers on chloroplasts, light-absorbing pigments, the light reactions and how plants build carbohydrates.",
+    "source": "uiuc-process"
+  },
+  "quiz": [
+    {
+      "question": "Which green pigment do plants use to run the photochemistry of photosynthesis?",
+      "options": [
+        "Hemoglobin",
+        "Chlorophyll a",
+        "Melanin",
+        "Keratin"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Oxygen-producing photosynthesizers such as plants use the green pigment chlorophyll a to run the photochemistry of the process.",
+        "citations": [
+          {
+            "source": "uiuc-what-is",
+            "quote": "Oxygenic photosynthesizers use the green pigment Chlorophyll a, located in protein complexes in photosynthetic membranes, to run the photochemistry of the process"
+          }
+        ]
+      }
+    },
+    {
+      "question": "In plants, inside which organelles does photosynthesis take place?",
+      "options": [
+        "Mitochondria",
+        "Nuclei",
+        "Ribosomes",
+        "Chloroplasts"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "In plants and algae, photosynthesis occurs in small organelles known as chloroplasts.",
+        "citations": [
+          {
+            "source": "uiuc-process",
+            "quote": "The photosynthetic process in plants and algae occurs in small organelles known as chloroplasts that are located inside cells."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Roughly how much of Earth's oxygen production comes from the ocean?",
+      "options": [
+        "About half",
+        "Almost none",
+        "About 5 percent",
+        "All of it"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Scientists estimate that roughly half of Earth's oxygen production comes from the ocean.",
+        "citations": [
+          {
+            "source": "noaa-oxygen",
+            "quote": "Scientists estimate that roughly half of the oxygen production on Earth comes from the ocean."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What did Joseph Priestley burn in a closed container in his 1771 observations?",
+      "options": [
+        "A leaf",
+        "A piece of coal",
+        "A candle",
+        "A sheet of paper"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Priestley burned a candle in a closed container until the air could no longer support combustion.",
+        "citations": [
+          {
+            "source": "brit-photo-history",
+            "quote": "Priestley had burned a candle in a closed container until the air within the container could no longer"
+          },
+          {
+            "source": "brit-photo-history",
+            "quote": "support combustion."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What does the sea slug Elysia chlorotica keep from the alga it eats?",
+      "options": [
+        "Its shell",
+        "Its chloroplasts",
+        "Venom glands",
+        "Salt crystals"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The slug keeps only the chloroplasts of its algal food, and they continue to photosynthesize for several months inside the animal.",
+        "citations": [
+          {
+            "source": "plos-elysia",
+            "quote": "only the plastids ( = chloroplasts) of the algal food are sequestered by the sea slug host"
+          },
+          {
+            "source": "plos-elysia",
+            "quote": "they continue to photosynthesize for several months in the animal"
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "uiuc-what-is",
+      "title": "What is Photosynthesis?",
+      "publisher": "University of Illinois at Urbana-Champaign (Govindjee, Department of Plant Biology)",
+      "url": "https://www.life.illinois.edu/govindjee/whatisit.htm",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "uiuc-process",
+      "title": "The Photosynthetic Process",
+      "publisher": "University of Illinois at Urbana-Champaign (Govindjee, Department of Plant Biology)",
+      "url": "https://www.life.illinois.edu/govindjee/paper/gov.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "brit-photo-general",
+      "title": "Photosynthesis — General characteristics",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/science/photosynthesis/General-characteristics",
+      "tier": "C",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-20"
+    },
+    {
+      "id": "brit-photo-history",
+      "title": "Photosynthesis — History of the study of photosynthesis",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/science/photosynthesis/History-of-the-study-of-photosynthesis",
+      "tier": "C",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-20"
+    },
+    {
+      "id": "noaa-oxygen",
+      "title": "How much oxygen comes from the ocean?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "plos-elysia",
+      "title": "Lipid accumulation during the establishment of kleptoplasty in Elysia chlorotica",
+      "publisher": "PLOS ONE",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0097477",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1371/journal.pone.0097477",
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Why plants look green (chlorophyll reflects green light): not stated on any opened page; the fetch tool offered it 'from general knowledge', which is not a source.",
+      "Calvin cycle / light-dependent and light-independent reactions: the Britannica text only uses 'light' and 'dark' stages, so only those terms are used.",
+      "Jan Ingenhousz (1779) showed plants need light to restore the air: true to Britannica, cut to keep facts short.",
+      "Most of the oxygen humans breathe comes from oxygen accumulated in the atmosphere over hundreds of millions of years (NOAA): cut for length."
+    ],
+    "uncertainties": [
+      "noaa-oxygen: the page writes 'this little bacteria' (sic); quoted as published.",
+      "Video: YouTube id from the official ed.ted.com lesson page; title, channel and channel URL confirmed on YouTube (watch page and oEmbed, which only answers for public, embeddable videos). YouTube did not show the duration (bot-protection page); 4:01 comes from the TED team's subtitle page on amara.org, not from YouTube or ted.com.",
+      "v-next (2026-12-03): replaced Britannica 'brit-photo' and 'brit-chloro' (script-blocked, paywalled after the first paragraph) with Govindjee's University of Illinois pages (uiuc-what-is, uiuc-process; tier B, edu research page — the validator warns 'university domain', checked: Department of Plant Biology faculty pages) and the open-access PLOS ONE paper of Pelletreau et al. 2014 (plos-elysia, tier A). Rewritten: hook (food-ceases → 'largest solar battery'), summary[0]-[4], [6], [9] (same ideas, reworded to the new sources; the 'chlorophyll is the most important class of pigments' claim became 'visible light absorbed by chlorophyll a and b and carotenoids'), facts[1] (sea slug now from the paper: keeps chloroplasts, up to 10 months without food), quiz[0] (answer 'Chlorophyll a'), quiz[1] (question reworded), quiz[4] (answer 'Its chloroplasts'), deepDive (now the Illinois chapter)."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

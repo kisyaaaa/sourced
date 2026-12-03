@@ -1,0 +1,100 @@
+/**
+ * Interfaces the domain depends on; implemented in src/data (and by fakes in tests).
+ */
+import type { Plant } from './garden';
+import type { Topic } from './types';
+
+export type ActionKind = 'summary' | 'facts' | 'video' | 'deepDive';
+
+export type QuizAttempt = { at: string; answers: number[]; score: number };
+
+export type XpEvent = {
+  at: string;
+  day: number;
+  /** `debug` = dev-only button to force a level-up. */
+  kind: ActionKind | 'quiz' | 'perfect' | 'debug';
+  xp: number;
+};
+
+export type ProgressData = {
+  actions: Record<number, Partial<Record<ActionKind, boolean>>>;
+  quizAttempts: Record<number, QuizAttempt[]>;
+  /** Local calendar dates (YYYY-MM-DD) of completed quizzes, used for the streak. */
+  completionDates: string[];
+  xpEvents: XpEvent[];
+  /** Ordered by plantedAt (DESIGN.md §4.2). */
+  garden: Plant[];
+};
+
+export interface TopicSource {
+  /** Topic for a given day, from cache or network; null if unavailable. */
+  getTopic(day: number): Promise<Topic | null>;
+  /** All topics already published at `now`. */
+  listPublished(now: Date): Promise<Topic[]>;
+}
+
+export interface ProgressStore {
+  load(): Promise<ProgressData>;
+  /** Read-modify-write, applied one after the other (no lost updates). Returns the saved data. */
+  update(change: (data: ProgressData) => ProgressData): Promise<ProgressData>;
+  reset(): Promise<void>;
+}
+
+export function emptyProgress(): ProgressData {
+  return { actions: {}, quizAttempts: {}, completionDates: [], xpEvents: [], garden: [] };
+}
+
+export interface Notifier {
+  /** Asks the OS once; returns true if notifications are allowed. */
+  requestPermission(): Promise<boolean>;
+  /**
+   * One daily reminder at hour:minute. `startTomorrow` = today's quiz is already done, so the first
+   * reminder is tomorrow (SPEC.md §12). Replaces any reminder scheduled before.
+   */
+  scheduleDaily(hour: number, minute: number, startTomorrow: boolean): Promise<void>;
+  cancel(): Promise<void>;
+}
+
+/** Daily reminder settings, stored on the phone. `asked` = the explanation sheet was shown once. */
+export type ReminderSettings = { enabled: boolean; hour: number; minute: number; asked: boolean };
+
+export const DEFAULT_REMINDER: ReminderSettings = {
+  enabled: false,
+  hour: 19,
+  minute: 0,
+  asked: false,
+};
+
+export type ErrorReport = { day: number; path: string; message: string };
+
+/** Anonymous error reports (user story 10): queued on the phone, sent when online. */
+export interface ReportSink {
+  /** Adds the report to the local queue (works offline) and tries to send the queue. */
+  enqueue(report: ErrorReport): Promise<void>;
+  /** Sends queued reports; returns how many are still waiting. Never throws. */
+  flush(): Promise<number>;
+}
+
+/** Current time; the data layer adds the dev-only day offset (demo date shift). */
+export interface Clock {
+  now(): Date;
+}
+
+/** Small app flags stored on the phone. */
+export interface AppStateStore {
+  isOnboarded(): Promise<boolean>;
+  setOnboarded(): Promise<void>;
+  /** Dev-only demo shift, in days (0 = real date). */
+  getDayOffset(): Promise<number>;
+  setDayOffset(days: number): Promise<void>;
+  getReminder(): Promise<ReminderSettings>;
+  setReminder(settings: ReminderSettings): Promise<void>;
+}
+
+/** Thrown by a TopicSource when the network failed and the topic is not in the offline cache. */
+export class TopicUnavailableError extends Error {
+  constructor(message = 'Topic not available offline') {
+    super(message);
+    this.name = 'TopicUnavailableError';
+  }
+}

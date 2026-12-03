@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Sourced — Firestore security rules (SPEC.md §10.1). Tested with the emulator: npm run test:rules
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Topics: readable only once their publication date has passed (no reading ahead,
+    // even by inspecting the app). Written only by tools/upload-topics.ts (admin SDK bypasses rules).
+    match /topics/{day} {
+      allow get: if resource.data.publishAt <= request.time;
+      // Rules are not filters: a list query must itself include where('publishAt', '<=', now)
+      // and a limit, otherwise it is rejected.
+      allow list: if resource.data.publishAt <= request.time
+        && request.query.limit <= 70;
+      allow write: if false;
+    }
+
+    // Error reports: anonymous users may create one, with only these fields; nobody can read them.
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['day', 'path', 'message', 'createdAt', 'appVersion'])
+        && request.resource.data.keys().hasAll(['day', 'path', 'message', 'createdAt', 'appVersion'])
+        && request.resource.data.day is int
+        && request.resource.data.day >= 0 && request.resource.data.day <= 70 // 0 = the app itself
+        && request.resource.data.path is string && request.resource.data.path.size() <= 100
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.appVersion is string && request.resource.data.appVersion.size() <= 20;
+      allow read, update, delete: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

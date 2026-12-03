@@ -1,0 +1,54 @@
+/** App flags on the phone (AsyncStorage) + the clock with the dev-only demo date shift. */
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import {
+  DEFAULT_REMINDER,
+  type AppStateStore,
+  type Clock,
+  type ReminderSettings,
+} from '@/domain/ports';
+
+const ONBOARDED = 'app:onboarded';
+const OFFSET = 'debug:dayOffset';
+const REMINDER = 'settings:reminder';
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Kept in memory so the clock stays synchronous; loaded once at start-up.
+let dayOffset = 0;
+
+export const appStateStore: AppStateStore = {
+  async isOnboarded() {
+    return (await AsyncStorage.getItem(ONBOARDED)) === '1';
+  },
+  async setOnboarded() {
+    await AsyncStorage.setItem(ONBOARDED, '1');
+  },
+  async getDayOffset() {
+    if (!__DEV__) return 0;
+    const v = Number(await AsyncStorage.getItem(OFFSET));
+    dayOffset = Number.isFinite(v) ? v : 0;
+    return dayOffset;
+  },
+  async setDayOffset(days) {
+    if (!__DEV__) return;
+    dayOffset = days;
+    await AsyncStorage.setItem(OFFSET, String(days));
+  },
+  async getReminder() {
+    try {
+      const raw = JSON.parse(
+        (await AsyncStorage.getItem(REMINDER)) ?? 'null',
+      ) as Partial<ReminderSettings> | null;
+      return { ...DEFAULT_REMINDER, ...(raw && typeof raw === 'object' ? raw : {}) };
+    } catch {
+      return DEFAULT_REMINDER;
+    }
+  },
+  async setReminder(settings) {
+    await AsyncStorage.setItem(REMINDER, JSON.stringify(settings));
+  },
+};
+
+export const clock: Clock = {
+  now: () => new Date(Date.now() + (__DEV__ ? dayOffset * DAY_MS : 0)),
+};

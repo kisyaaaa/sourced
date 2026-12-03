@@ -1,0 +1,21 @@
+{
+  "shapes": {
+    "files": [
+      "blob.svg",
+      "scallop.svg",
+      "flower.svg",
+      "circle.svg"
+    ],
+    "note": "Single-colour placeholder fill #1A1A1A, transparent background, viewBox 0 0 200 200. Recolour in the app (e.g. replace the fill or use react-native-svg's fill prop)."
+  },
+  "garden": {
+    "ground.svg": "1200x200, two soft hills (mint behind, sage in front), transparent background.",
+    "sign-empty.svg": "240x320, small wooden sign without text, same ground line (y = 300) as the plants.",
+    "plants": "<species>-<stage>.svg, 240x320, ground line y = 300 (tulip done; 15 files to come)."
+  },
+  "onboarding": {
+    "onboarding-1.webp": "Illustration: a playful collage of a pink scalloped star, a yellow card and a lavender circle.",
+    "onboarding-2.webp": "Illustration: a magnifying glass enlarging a small pink citation dot at the end of a line on a page.",
+    "onboarding-3.webp": "Illustration: ten small colourful topic cards fanned out like a deck."
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "day": 4,
+  "slug": "inflation",
+  "title": "Inflation",
+  "category": "society",
+  "hook": {
+    "text": "Inflation may be one of the most familiar words in economics, and it has plunged countries into long periods of instability.",
+    "citations": [
+      {
+        "source": "imf-basics",
+        "quote": "It may be one of the most familiar words in economics."
+      },
+      {
+        "source": "imf-basics",
+        "quote": "Inflation has plunged countries into long periods of instability."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "Inflation is the rate at which prices increase over a given period of time.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "Inflation is the rate of increase in prices over a given period of time."
+        }
+      ]
+    },
+    {
+      "text": "To measure the cost of living, government agencies identify a basket of commonly purchased items and track its cost over time.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "To measure the average consumer’s cost of living,"
+        },
+        {
+          "source": "imf-basics",
+          "quote": "government agencies conduct household surveys to identify a basket"
+        },
+        {
+          "source": "imf-basics",
+          "quote": "of commonly purchased items and track over time the cost of purchasing this basket."
+        }
+      ]
+    },
+    {
+      "text": "If the consumer price index (CPI) is 100 in the base year and 110 now, inflation is 10 percent over the period.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "if the base year CPI is 100 and the current CPI is 110, inflation is 10 percent over the period."
+        }
+      ]
+    },
+    {
+      "text": "When household income does not increase as much as prices, people are worse off because they can afford to buy less.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "households’ nominal income"
+        },
+        {
+          "source": "imf-basics",
+          "quote": "does not increase as much as prices,"
+        },
+        {
+          "source": "imf-basics",
+          "quote": "they are worse off, because they can afford to purchase less."
+        }
+      ]
+    },
+    {
+      "text": "Economists distinguish demand-driven inflation, sometimes called demand-pull inflation, from supply-driven inflation, also known as cost-push inflation.",
+      "citations": [
+        {
+          "source": "ecb-blog-demand-supply",
+          "quote": "Demand-driven inflation (sometimes called demand-pull inflation)"
+        },
+        {
+          "source": "ecb-blog-demand-supply",
+          "quote": "supply-driven inflation (also known as cost-push inflation)"
+        }
+      ]
+    },
+    {
+      "text": "Rising production costs, such as high oil prices, can cause cost-push inflation, which is often largely outside a central bank's control.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "or raise production costs, such as high oil prices,"
+        },
+        {
+          "source": "ecb-blog-demand-supply",
+          "quote": "This second kind is often caused by developments that are largely outside a central bank’s control"
+        }
+      ]
+    },
+    {
+      "text": "If the money supply grows too big relative to the size of an economy, each unit of currency loses value.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "If the money supply grows too big relative to the size of an economy, the unit value of the currency diminishes"
+        }
+      ]
+    },
+    {
+      "text": "Expectations also matter: once contracts make wages or prices rise as agreed, expectations become self-fulfilling.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "once the contracts are exercised and wages or prices rise as agreed, expectations have become self-fulfilling."
+        }
+      ]
+    },
+    {
+      "text": "Falling prices, called deflation, are not desirable either, because consumers delay purchases when they can.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "deflation, or falling prices, is not desirable either."
+        },
+        {
+          "source": "imf-basics",
+          "quote": "When prices are falling, consumers delay making purchases if they can,"
+        }
+      ]
+    },
+    {
+      "text": "Many central bankers make low and stable inflation their main goal, a policy called inflation targeting.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "Many central bankers have made their primary policy objective maintaining low and stable inflation, a policy called"
+        },
+        {
+          "source": "imf-basics",
+          "quote": "inflation targeting"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "In 2008, Zimbabwe had one of the worst cases of hyperinflation ever, with estimated annual inflation of 500 billion percent at one point.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "In 2008, Zimbabwe experienced one of the worst cases of hyperinflation ever, with estimated annual inflation"
+        },
+        {
+          "source": "imf-basics",
+          "quote": "at one point of 500 billion percent."
+        }
+      ]
+    },
+    {
+      "text": "Japan went through a long period of nearly no economic growth, largely because of deflation.",
+      "citations": [
+        {
+          "source": "imf-basics",
+          "quote": "Japan is one country with a long period of nearly no economic growth, largely because of deflation."
+        }
+      ]
+    },
+    {
+      "text": "Switzerland's Federal Statistical Office explains that indexing a contract amount to inflation keeps it from being devalued by inflation.",
+      "citations": [
+        {
+          "source": "fso-indexation",
+          "quote": "Il est fréquent que des montants contractuels soient indexés à l'inflation, ceci dans le but d’éviter que le montant convenu ne se dévalorise dans le temps sous l’effet de l’évolution des prix."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "T8-85cZRI9o",
+    "url": "https://www.youtube.com/watch?v=T8-85cZRI9o",
+    "title": "Inflation and Bubbles and Tulips: Crash Course Economics #7",
+    "channelName": "CrashCourse",
+    "channelUrl": "https://www.youtube.com/channel/UCX6b17PVsYBQ0ip5gyeme-Q",
+    "durationMinutes": 10
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "Back to Basics: What Is Inflation?",
+    "publisher": "International Monetary Fund (Finance & Development)",
+    "url": "https://www.imf.org/external/pubs/ft/fandd/2010/03/basics.htm",
+    "doi": null,
+    "whyRead": "A short IMF explainer that covers how inflation is measured, what causes it, who wins and loses, and why deflation is also a risk.",
+    "source": "imf-basics"
+  },
+  "quiz": [
+    {
+      "question": "A consumer price index rises from 100 in the base year to 110. What is inflation over the period?",
+      "options": [
+        "1 percent",
+        "10 percent",
+        "100 percent",
+        "110 percent"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "A rise from 100 to 110 means prices went up by 10 percent over the period.",
+        "citations": [
+          {
+            "source": "imf-basics",
+            "quote": "if the base year CPI is 100 and the current CPI is 110, inflation is 10 percent over the period."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What do economists call a general fall in prices?",
+      "options": [
+        "Hyperinflation",
+        "Cost-push inflation",
+        "Deflation",
+        "Inflation targeting"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Deflation means falling prices.",
+        "citations": [
+          {
+            "source": "imf-basics",
+            "quote": "deflation, or falling prices, is not desirable either."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why can falling prices hurt an economy?",
+      "options": [
+        "Consumers delay purchases when they can",
+        "Everyone's income automatically doubles",
+        "Governments must print a new currency",
+        "Shops are forced to close on weekends"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "When prices are falling, consumers delay making purchases if they can.",
+        "citations": [
+          {
+            "source": "imf-basics",
+            "quote": "When prices are falling, consumers delay making purchases if they can,"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which country had estimated annual inflation of 500 billion percent at one point in 2008?",
+      "options": [
+        "Japan",
+        "Switzerland",
+        "New Zealand",
+        "Zimbabwe"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "In 2008, Zimbabwe's estimated annual inflation reached 500 billion percent at one point.",
+        "citations": [
+          {
+            "source": "imf-basics",
+            "quote": "In 2008, Zimbabwe experienced one of the worst cases of hyperinflation ever, with estimated annual inflation"
+          },
+          {
+            "source": "imf-basics",
+            "quote": "at one point of 500 billion percent."
+          }
+        ]
+      }
+    },
+    {
+      "question": "According to Switzerland's Federal Statistical Office, for which amounts is indexation to inflation particularly important?",
+      "options": [
+        "Wages, pensions, alimony or long-term contracts",
+        "Speed limits on motorways",
+        "The number of public holidays",
+        "School term dates"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Indexation is particularly important for wages, pensions, alimony or long-term contracts.",
+        "citations": [
+          {
+            "source": "fso-indexation",
+            "quote": "Cela est particulièrement important pour les salaires, les rentes, les pensions alimentaires ou les contrats à long terme."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "imf-basics",
+      "title": "Back to Basics: What Is Inflation?",
+      "publisher": "International Monetary Fund (Finance & Development)",
+      "url": "https://www.imf.org/external/pubs/ft/fandd/2010/03/basics.htm",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "ecb-blog-demand-supply",
+      "title": "Demand or supply-driven? How firms view inflation right now",
+      "publisher": "European Central Bank (The ECB Blog)",
+      "url": "https://www.ecb.europa.eu/press/blog/date/2026/html/ecb.blog20260729~7cbefa619b.en.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "fso-indexation",
+      "title": "Prix à la consommation — Indexation",
+      "publisher": "Swiss Federal Statistical Office (FSO)",
+      "url": "https://statistik.admin.ch/fr/prix-consommation",
+      "tier": "B",
+      "language": "fr",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "New Zealand was the first country to adopt inflation targeting (Dec 1989): only found in an unofficial library mirror of the IMF PDF; the official IMF page (72-inflation-targeting.htm) failed to load, and the IMF 'Inflation Targeting Turns 20' article does not say 'first'.",
+      "Central banks raise interest rates to fight inflation / typical 2% target: no opened whitelisted page states this explicitly (Britannica Money page does not; IMF inflation-targeting page could not be read).",
+      "26 countries used inflation targeting in 2010 (IMF, Roger 2010): true to source but cut to keep the topic focused and avoid dated figures.",
+      "IMF 2019 'Inflation: Prices on the Rise' page: not used, because the fetched version was a bullet-point summary, not the article text.",
+      "v2: 'The Swiss CPI measures price changes for all types of households and is used to adjust salaries, pensions, maintenance payments and contracts' was removed with the 404 page; the replacement page supports only the indexation wording now used."
+    ],
+    "uncertainties": [
+      "britannica-inflation: no H1 was returned by the fetch tool; the title 'Inflation' follows Britannica's own summary page, which calls the full article 'inflation'.",
+      "britannica-inflation demand-pull quote: the fetched text read 'Thesis: The cost of goods…', the search snippet read 'the demand-pull theory of inflation suggests that the cost of goods…'; only the part common to both is quoted.",
+      "Video: title, channel, channel URL and duration (10:25, rounded to 10) read from the YouTube watch page; title and channel confirmed again by YouTube oEmbed, which only answers for public, embeddable videos. English inferred from title and description.",
+      "v2 (2026-11-19): the FSO page bfs.admin.ch/…/im-brennpunkt/preise.html returns 404 for readers, so it was replaced by the FSO indexation page. The FSO English website is being rebuilt (some English pages now show a 'Continue in German or French' notice), so this page should be re-checked before each release.",
+      "fso-indexation: the page shows no visible heading in the fetched text; the title is a descriptive label built from the URL (landesindex-konsumentenpreise/indexierung), not a copied title.",
+      "v-next (2026-12-03): britannica-inflation (Britannica Money, HTTP 403 to scripts, Cloudflare challenge) replaced by the ECB Blog post 'Demand or supply-driven? How firms view inflation right now' (ecb.europa.eu, tier B). summary[4] rewritten from 'The cost of goods and services can rise when demand is greater than the available supply.' to the demand-pull / cost-push distinction; summary[5] rewritten from 'The cost-push theory links inflation to rising production costs, such as high oil prices.' to keep the IMF oil-price quote and add the ECB point that cost-push inflation is often outside a central bank's control. No quiz change."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

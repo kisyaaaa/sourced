@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "day": 12,
+  "slug": "the-great-wall-of-china",
+  "title": "The Great Wall of China",
+  "category": "history",
+  "hook": {
+    "text": "Built by more than 20 states and dynasties over almost 2,000 years, the Great Wall is still difficult to see from orbit without powerful lenses.",
+    "citations": [
+      {
+        "source": "ming-wall",
+        "quote": "The Great Wall was continuously constructed by more than 20 vassal states or dynasties for almost 2000 years"
+      },
+      {
+        "source": "s3",
+        "quote": "is difficult or impossible to see from Earth orbit without the high-powered lenses used for this photo."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "The Great Wall was a frontier military system of ancient China and is the largest military installation in the world.",
+      "citations": [
+        {
+          "source": "ming-wall",
+          "quote": "is an important frontier military system project in ancient China"
+        },
+        {
+          "source": "ming-wall",
+          "quote": "is the largest architectural heritage and military installation in the world"
+        }
+      ]
+    },
+    {
+      "text": "More than 20 states or dynasties built it over almost 2,000 years, and it spreads over 15 provinces of China.",
+      "citations": [
+        {
+          "source": "ming-wall",
+          "quote": "The Great Wall was continuously constructed by more than 20 vassal states or dynasties for almost 2000 years and spreads over 15 provinces of China"
+        }
+      ]
+    },
+    {
+      "text": "The earliest walls and fortresses date back to the Warring States period (475–221 BC) and were built from local materials.",
+      "citations": [
+        {
+          "source": "building-materials",
+          "quote": "Walls and fortresses dating back to as early as the Warring States period (475–221 BC), were constructed using locally available materials"
+        }
+      ]
+    },
+    {
+      "text": "After China was unified in 221 BC, ramparts of reeds and rammed earth were built to protect against the powerful Xiongnu and Xianbei states in the north.",
+      "citations": [
+        {
+          "source": "building-materials",
+          "quote": "Following the unification of China in 221 BC, an array of fascine and rammed-earth ramparts was established to protect against the powerful northern Xiongnu and Xianbei states"
+        }
+      ]
+    },
+    {
+      "text": "The iconic brick and stone walls were built later, during the Ming dynasty in the 15th century AD.",
+      "citations": [
+        {
+          "source": "building-materials",
+          "quote": "the iconic brick and stone walls built during the Ming Dynasty in the 15th century AD"
+        }
+      ]
+    },
+    {
+      "text": "The Ming wall runs from Tiger Mountain in Liaoning in the east to Jiayuguan in Gansu in the west, about 8,852 kilometres in all.",
+      "citations": [
+        {
+          "source": "ming-wall",
+          "quote": "The MGWH starts from Tiger Mountain in Liaoning in the east and ends at Jiayuguan in Gansu in the west, with a total length of about 8852 km"
+        }
+      ]
+    },
+    {
+      "text": "Its eastern section is mostly made of bricks, while the western section is mostly made of rammed earth.",
+      "citations": [
+        {
+          "source": "ming-wall",
+          "quote": "Its eastern section is mostly made of bricks, while the western section is mostly made of rammed earth."
+        }
+      ]
+    },
+    {
+      "text": "Today only 5.8% of the wall's length remains well preserved, while 52.4% has vanished or badly deteriorated.",
+      "citations": [
+        {
+          "source": "biocrusts",
+          "quote": "only 5.8% of its total length remains well preserved, while 52.4% has either vanished or become severely deteriorated"
+        }
+      ]
+    },
+    {
+      "text": "Expedition 10 Commander Leroy Chiao photographed the wall from the International Space Station, using high-powered lenses to make it visible.",
+      "citations": [
+        {
+          "source": "s3",
+          "quote": "photographed by Expedition 10 Commander Leroy Chiao on the International Space Station."
+        },
+        {
+          "source": "s3",
+          "quote": "is difficult or impossible to see from Earth orbit without the high-powered lenses used for this photo."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Living crusts of cyanobacteria, mosses and lichens cover 67% of the sections studied by scientists, and they protect the wall from erosion.",
+      "citations": [
+        {
+          "source": "biocrusts",
+          "quote": "photoautotrophic communities primarily composed of cyanobacteria, mosses, lichens"
+        },
+        {
+          "source": "biocrusts",
+          "quote": "biocrusts cover 67% of the studied sections"
+        },
+        {
+          "source": "biocrusts",
+          "quote": "Biocrusts enhance the mechanical stability and reduce the erodibility of the Great Wall."
+        }
+      ]
+    },
+    {
+      "text": "Despite the myth, the wall is not visible from the Moon, and China's own astronaut Yang Liwei said he could not see it from orbit.",
+      "citations": [
+        {
+          "source": "s3",
+          "quote": "Despite myths to the contrary, the wall isn’t visible from the moon"
+        },
+        {
+          "source": "s4",
+          "quote": "China's own astronaut, Yang Liwei, said he couldn’t see the historic structure"
+        }
+      ]
+    },
+    {
+      "text": "The wall is hard to spot from space partly because its materials are similar in colour and texture to the land around it.",
+      "citations": [
+        {
+          "source": "s4",
+          "quote": "are similar in color and texture to the materials of the land surrounding the wall"
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "23oHqNEqRyo",
+    "url": "https://www.youtube.com/watch?v=23oHqNEqRyo",
+    "title": "What makes the Great Wall of China so extraordinary - Megan Campisi and Pen-Pen Chen",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 4
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "China's Wall Less Great in View from Space",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+    "doi": null,
+    "whyRead": "NASA explains why one of the most famous claims about the Great Wall does not hold up.",
+    "source": "s4"
+  },
+  "quiz": [
+    {
+      "question": "After China was unified in 221 BC, what were the new ramparts built to protect against?",
+      "options": [
+        "Floods from the Yellow River",
+        "The powerful northern Xiongnu and Xianbei states",
+        "Pirates from the sea",
+        "Wild animals"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The fascine and rammed-earth ramparts were built to protect against the powerful northern Xiongnu and Xianbei states.",
+        "citations": [
+          {
+            "source": "building-materials",
+            "quote": "Following the unification of China in 221 BC, an array of fascine and rammed-earth ramparts was established to protect against the powerful northern Xiongnu and Xianbei states"
+          }
+        ]
+      }
+    },
+    {
+      "question": "During which dynasty were the iconic brick and stone walls built?",
+      "options": [
+        "The Qin dynasty",
+        "The Han dynasty",
+        "The Ming dynasty",
+        "The Tang dynasty"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "The iconic brick and stone walls were built during the Ming dynasty in the 15th century AD.",
+        "citations": [
+          {
+            "source": "building-materials",
+            "quote": "the iconic brick and stone walls built during the Ming Dynasty in the 15th century AD"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why is the wall hard to see from space?",
+      "options": [
+        "It is covered by forests all year",
+        "Its materials are similar in colour and texture to the surrounding land",
+        "It is shorter than 100 kilometres",
+        "It is hidden underground"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The wall's materials are similar in colour and texture to the land around it.",
+        "citations": [
+          {
+            "source": "s4",
+            "quote": "are similar in color and texture to the materials of the land surrounding the wall"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Roughly how long is the Ming Great Wall?",
+      "options": [
+        "About 85 kilometres",
+        "About 885 kilometres",
+        "About 88,500 kilometres",
+        "About 8,850 kilometres"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "The Ming Great Wall has a total length of about 8,852 km.",
+        "citations": [
+          {
+            "source": "ming-wall",
+            "quote": "with a total length of about 8852 km"
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the Ming wall mostly made of?",
+      "options": [
+        "Only wood and bamboo",
+        "Steel and concrete",
+        "Bricks in the east, rammed earth in the west",
+        "Ice blocks from northern rivers"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Its eastern section is mostly bricks, while the western section is mostly rammed earth.",
+        "citations": [
+          {
+            "source": "ming-wall",
+            "quote": "Its eastern section is mostly made of bricks, while the western section is mostly made of rammed earth."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ming-wall",
+      "title": "Ecological Risk Assessment and Protection Zone Identification for Linear Cultural Heritage: A Case Study of the Ming Great Wall",
+      "publisher": "International Journal of Environmental Research and Public Health (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8583037/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.3390/ijerph182111605",
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "building-materials",
+      "title": "Ancient Great Wall building materials reveal environmental changes associated with oases in northwestern China",
+      "publisher": "Scientific Reports (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9800585/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1038/s41598-022-27071-4",
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "biocrusts",
+      "title": "Biocrusts protect the Great Wall of China from erosion",
+      "publisher": "Science Advances (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10708191/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1126/sciadv.adk5892",
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "s3",
+      "title": "Great Wall",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/image-article/great-wall/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "s4",
+      "title": "China's Wall Less Great in View from Space",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "UNESCO figures (over 20,000 km in total, inscription in 1987, ~220 BCE dating): the UNESCO page could not be opened from this environment, so they were left out.",
+      "Purpose of the wall (defence against northern nomads): not found in the free part of the opened sources."
+    ],
+    "uncertainties": [
+      "Video: id from the TED-Ed lesson page (og:video); duration 254 s from ted.com; YouTube channel URL not opened directly — confirm with the oEmbed check.",
+      "Day 63 is outside the planned 60-topic calendar.",
+      "v-next (2026-12-03): Britannica sources s1 (summary) and s2 (full article) removed (HTTP 403 for scripts) and replaced by three open-access papers on PubMed Central (ming-wall PMC8583037, building-materials PMC9800585, biocrusts PMC10708191); NASA s3/s4 kept. The UNESCO page whc.unesco.org/en/list/438 was considered but returns HTTP 403 to the validator and is not in manual-checks.json. Rewritten: hook (two millennia -> more than 20 states and dynasties over almost 2,000 years), summary[0]-[7] (largest building project, two millennia, Shihuangdi joining walls, 15th-16th c. rebuilding, Ming best preserved, 8,850 km, crestlines, masonry/earth with brick facing, towers -> frontier military system, 20+ dynasties and 15 provinces, Warring States origins, post-221 BC reed and rammed-earth ramparts, Ming brick and stone walls, Tiger Mountain-Jiayuguan 8,852 km, bricks east / rammed earth west, 5.8% well preserved), facts[0] (Wanli Changcheng name -> biocrusts protect the wall); quiz[0], [1], [3], [4] rewritten to match."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

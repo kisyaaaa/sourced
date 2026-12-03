@@ -1,0 +1,50 @@
+{
+  "https://whc.unesco.org/en/list/1442": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 9/9 quotes found in page text"
+  },
+  "https://whc.unesco.org/en/list/441": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 7/7 unique quotes found"
+  },
+  "https://whc.unesco.org/en/list/81": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 3/3 unique quotes found"
+  },
+  "https://whc.unesco.org/en/list/162": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 2/2 unique quotes found"
+  },
+  "https://whc.unesco.org/en/list/154": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 2/2 quotes found"
+  },
+  "https://www.metmuseum.org/toah/hd/imml/hd_imml.htm": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: redirects to metmuseum.org/essays/impressionism-art-and-modernity (English text); 15/15 unique quotes found"
+  },
+  "https://www.metmuseum.org/toah/hd/cmon/hd_cmon.htm": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: redirects to metmuseum.org/essays/claude-monet-1840-1926 (English text); 3/3 quotes found"
+  },
+  "https://www.imf.org/external/pubs/ft/fandd/2010/03/basics.htm": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 20/20 unique quotes found"
+  },
+  "https://www.w3.org/People/Berners-Lee/": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 2/2 quotes found"
+  },
+  "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html": {
+    "checkedOn": "2026-11-20",
+    "note": "Chrome: 4/4 unique quotes found"
+  },
+  "https://www.britannica.com/science/photosynthesis/General-characteristics": {
+    "checkedOn": "2026-12-03",
+    "note": "Chrome: 1/1 quote found in page text"
+  },
+  "https://www.britannica.com/science/photosynthesis/History-of-the-study-of-photosynthesis": {
+    "checkedOn": "2026-12-03",
+    "note": "Chrome: 4/4 quotes found in page text"
+  }
+}

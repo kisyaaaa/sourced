@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "day": 2,
+  "slug": "the-silk-road",
+  "title": "The Silk Road",
+  "category": "history",
+  "hook": {
+    "text": "The ancient Silk Road was a vast network of trade routes whose flow of ideas, culture, music and art connected East Asia and the Mediterranean.",
+    "citations": [
+      {
+        "source": "si-intro",
+        "quote": "The ancient Silk Road was a vast network of trade routes whose flow of ideas, culture, music, and art"
+      },
+      {
+        "source": "si-intro",
+        "quote": "crossed the mountains and deserts of Central Asia to connect East Asia and the Mediterranean."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "The Silk Roads were a web of routes linking the ancient societies of Asia, the Subcontinent, Central Asia, Western Asia and the Near East.",
+      "citations": [
+        {
+          "source": "whc-1442",
+          "quote": "The Silk Roads were an interconnected web of routes linking the ancient societies of Asia,"
+        },
+        {
+          "source": "whc-1442",
+          "quote": "the Subcontinent, Central Asia, Western Asia and the Near East"
+        }
+      ]
+    },
+    {
+      "text": "As the crow flies, the network stretched around 7,500 km, but its specific routes added up to more than 35,000 km.",
+      "citations": [
+        {
+          "source": "whc-1442",
+          "quote": "stretching as the crow flies to around 7,500 km but extending to in excess of 35,000 km along specific routes."
+        }
+      ]
+    },
+    {
+      "text": "The most famous east-west route began in Xi'an, passed north and south of the Takla Makan Desert, and reached the eastern Mediterranean.",
+      "citations": [
+        {
+          "source": "si-2002",
+          "quote": "The most famous east-west component of the Silk Road began in Xi'an, the ancient capital of China, broke north and south"
+        },
+        {
+          "source": "si-2002",
+          "quote": "of China's Takla Makan Desert, and traversed a vast stretch of Central and Western Asia"
+        },
+        {
+          "source": "si-2002",
+          "quote": "on its way to the eastern end of the Mediterranean."
+        }
+      ]
+    },
+    {
+      "text": "China supplied Central Asia, the Subcontinent, West Asia and the Mediterranean world with silk.",
+      "citations": [
+        {
+          "source": "whc-1442",
+          "quote": "notably China, who supplied Central Asia, the Subcontinent, West Asia and the Mediterranean world with silk."
+        }
+      ]
+    },
+    {
+      "text": "Trading regularly with Central Asia, China exported silk and gold and imported spices, wool and horses.",
+      "citations": [
+        {
+          "source": "si-xian",
+          "quote": "China began trading with Central Asia on a regular basis, exporting silk and gold, importing spices, wool, and horses."
+        }
+      ]
+    },
+    {
+      "text": "Silk was traded for the famous Fergana horses used in the imperial cavalry.",
+      "citations": [
+        {
+          "source": "si-xian",
+          "quote": "Silk was traded for the famous Fergana horses used in the imperial cavalry."
+        }
+      ]
+    },
+    {
+      "text": "Rarely did one person make the whole journey; instead, travellers met at major crossroads to exchange information and trade goods.",
+      "citations": [
+        {
+          "source": "si-intro",
+          "quote": "Rarely did one person make the long journey from East to West or West to East along the Silk Road."
+        },
+        {
+          "source": "si-intro",
+          "quote": "would meet each other at major crossroads to exchange information, trade goods, occasionally fight, often negotiate,"
+        }
+      ]
+    },
+    {
+      "text": "In the second century BCE, the Han emperor sent Zhang Qian from Chang'an on a diplomatic mission to Central Asia.",
+      "citations": [
+        {
+          "source": "si-xian",
+          "quote": "who had been dispatched from Chang'an on a diplomatic mission to Central Asia by the Han emperor"
+        },
+        {
+          "source": "si-xian",
+          "quote": "in the second century B.C.E."
+        }
+      ]
+    },
+    {
+      "text": "Buddhist pagodas and cave temples along one corridor record the eastward transmission of Buddhism from India.",
+      "citations": [
+        {
+          "source": "whc-1442",
+          "quote": "The series of Buddhist pagodas and large, elaborate cave temples"
+        },
+        {
+          "source": "whc-1442",
+          "quote": "record the eastward transmission of Buddhism from India via Karakorum"
+        }
+      ]
+    },
+    {
+      "text": "Besides goods and people, the routes allowed an exceptional flow of ideas, beliefs and technological innovations.",
+      "citations": [
+        {
+          "source": "whc-1442",
+          "quote": "As well as conduits for goods and people, the routes allowed the exceptional flow of ideas, beliefs and technological"
+        },
+        {
+          "source": "whc-1442",
+          "quote": "innovations such as those related to architecture and town planning that shaped the urban spaces and peoples’ lives in"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Chinese artisans were so valued that, in times of war, they were often spared and kept as prisoners to teach their craft.",
+      "citations": [
+        {
+          "source": "si-xian",
+          "quote": "Chinese artisans were valued throughout the Silk Road, and their lives were often spared during periods of warfare:"
+        },
+        {
+          "source": "si-xian",
+          "quote": "they would be kept as prisoners to teach their craft to local artisans, for instance in Central Asia and Iran."
+        }
+      ]
+    },
+    {
+      "text": "Nestorian Christianity reached China in 500 AD, and the corridor also shows traces of Manichaeism, Zoroastrianism and early Islam.",
+      "citations": [
+        {
+          "source": "whc-1442",
+          "quote": "cultures of East Asia, and the spread of Nestorian Christianity (which reached China in 500 AD), Manichaeism,"
+        },
+        {
+          "source": "whc-1442",
+          "quote": "Zoroastrianism and early Islam."
+        }
+      ]
+    },
+    {
+      "text": "One 5,000 km section of the network, from Chang’an/Luoyang to Central Asia's Zhetysu region, remained in use until the 16th century.",
+      "citations": [
+        {
+          "source": "whc-1442",
+          "quote": "This property is a 5,000 km section of the extensive Silk Roads network"
+        },
+        {
+          "source": "whc-1442",
+          "quote": "stretching from Chang’an/Luoyang, the central capital of China in the Han and Tang dynasties,"
+        },
+        {
+          "source": "whc-1442",
+          "quote": "to the Zhetysu region of Central Asia."
+        },
+        {
+          "source": "whc-1442",
+          "quote": "It took shape between the 2nd century BC and 1st century AD and remained in use until the 16th century"
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "vfe-eNq-Qyg",
+    "url": "https://www.youtube.com/watch?v=vfe-eNq-Qyg",
+    "title": "The Silk Road and Ancient Trade: Crash Course World History #9",
+    "channelName": "CrashCourse",
+    "channelUrl": "https://www.youtube.com/channel/UCX6b17PVsYBQ0ip5gyeme-Q",
+    "durationMinutes": 10
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/1442",
+    "doi": null,
+    "whyRead": "UNESCO's World Heritage entry on a 5,000 km section of the network: its cities, Buddhist cave temples, religions and the exchanges it carried.",
+    "source": "whc-1442"
+  },
+  "quiz": [
+    {
+      "question": "Which two regions did the ancient Silk Road connect across Central Asia?",
+      "options": [
+        "East Asia and the Mediterranean",
+        "West Africa and South America",
+        "Scandinavia and Australia",
+        "Southern Africa and Antarctica"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Its trade routes crossed the mountains and deserts of Central Asia to connect East Asia and the Mediterranean.",
+        "citations": [
+          {
+            "source": "si-intro",
+            "quote": "crossed the mountains and deserts of Central Asia to connect East Asia and the Mediterranean."
+          }
+        ]
+      }
+    },
+    {
+      "question": "While China exported silk and gold, what did it import from Central Asia?",
+      "options": [
+        "Silk and jade",
+        "Spices, wool and horses",
+        "Rice and bamboo",
+        "Coal and iron ore"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "China traded regularly with Central Asia, exporting silk and gold and importing spices, wool and horses.",
+        "citations": [
+          {
+            "source": "si-xian",
+            "quote": "China began trading with Central Asia on a regular basis, exporting silk and gold, importing spices, wool, and horses."
+          }
+        ]
+      }
+    },
+    {
+      "question": "What kind of mission did the Han emperor send Zhang Qian on?",
+      "options": [
+        "A military conquest",
+        "A trading expedition",
+        "A diplomatic mission",
+        "A religious pilgrimage"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Zhang Qian was sent from Chang'an on a diplomatic mission to Central Asia by the Han emperor.",
+        "citations": [
+          {
+            "source": "si-xian",
+            "quote": "who had been dispatched from Chang'an on a diplomatic mission to Central Asia by the Han emperor"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which religion do the Buddhist pagodas and cave temples show spreading east from India?",
+      "options": [
+        "Shinto",
+        "Buddhism",
+        "Norse paganism",
+        "Aztec religion"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The pagodas and cave temples record the eastward transmission of Buddhism from India.",
+        "citations": [
+          {
+            "source": "whc-1442",
+            "quote": "The series of Buddhist pagodas and large, elaborate cave temples"
+          },
+          {
+            "source": "whc-1442",
+            "quote": "record the eastward transmission of Buddhism from India via Karakorum"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Until when did the 5,000 km section from Chang’an/Luoyang to the Zhetysu region remain in use?",
+      "options": [
+        "The 2nd century BC",
+        "The 5th century BC",
+        "The 20th century",
+        "The 16th century"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "This section took shape between the 2nd century BC and 1st century AD and remained in use until the 16th century.",
+        "citations": [
+          {
+            "source": "whc-1442",
+            "quote": "It took shape between the 2nd century BC and 1st century AD and remained in use until the 16th century"
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "whc-1442",
+      "title": "Silk Roads: the Routes Network of Chang'an-Tianshan Corridor",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1442",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-20"
+    },
+    {
+      "id": "si-intro",
+      "title": "The Silk Road (2002 Smithsonian Folklife Festival)",
+      "publisher": "Smithsonian Center for Folklife and Cultural Heritage",
+      "url": "https://festival.si.edu/2002/the-silk-road/smithsonian",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-20"
+    },
+    {
+      "id": "si-xian",
+      "title": "Xi'an Tower - Commerce",
+      "publisher": "Smithsonian Center for Folklife and Cultural Heritage",
+      "url": "https://festival.si.edu/2002/the-silk-road/xian-commerce/smithsonian",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-20"
+    },
+    {
+      "id": "si-2002",
+      "title": "The Silk Road: Connecting Cultures, Creating Trust",
+      "publisher": "Smithsonian Center for Folklife and Cultural Heritage",
+      "url": "https://festival.si.edu/past-program/2002/the-silk-road-connecting-cultures-creating-trust",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-20"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "The name 'Silk Road' was coined by Ferdinand von Richthofen in 1877: not stated on any opened page.",
+      "Diseases and paper spread along the Silk Road: not mentioned on the opened pages.",
+      "Year of World Heritage inscription (2014): not stated in the fetched text of whc.unesco.org/en/list/1442.",
+      "v2 (2026-11-19): the source en.unesco.org/silkroad/about-silk-roads was removed. UNESCO retired that platform, and the page redirects to the programme home for readers. All 17 citations to it were removed or replaced: Zhang Qian now cites the excluded encyclopedia's 'Zhang Qian'; the spread of ideas and religions cites whc.unesco.org/en/list/1442 and the excluded encyclopedia's 'Silk Road'.",
+      "Dropped with that source: Zhang Qian 'often credited with founding' the routes; mixing of populations spreading beliefs; Buddhist shrines from Bamiyan to Borobudur; caravanserai construction from the 10th century; silk-making spreading to India, Japan, Persia and the West by the 6th century CE. None of these is confirmed by the remaining sources.",
+      "v3 (2026-11-20): The former tier-C encyclopedia is excluded by TOPIC_AUTHORING.md (not free since Nov 2026). Sources brit-silk and brit-zhang removed with all their citations; replaced by UNESCO whc-1442 and three Smithsonian Folklife Festival pages.",
+      "Cut (only in the excluded encyclopedia): 'two great civilizations of Rome and China'; the 4,000-mile (6,400 km) length; the path over the Pamirs and Afghanistan to the Levant and shipping across the Mediterranean; 'silk west, wool, gold and silver east' (replaced by Smithsonian's exports/imports); the decline after Roman losses and the rise of Arabian power.",
+      "Cut (only in the excluded encyclopedia): Zhang Qian's year 138 BCE, the emperor's name Wudi, the Yuezhi, 'first reliable account of Central Asia', and his 10-year detention by the Xiongnu. Smithsonian only gives 'the Han emperor' and 'the second century B.C.E.'.",
+      "Rewritten: Buddhism reaching China from India now cites UNESCO whc-1442 (cave temples recording its eastward transmission); Nestorian Christianity stays in facts[1] (whc-1442).",
+      "Not used: Smithsonian's 'fall of the Tang in the early 10th century brought a decline of trade along the overland Silk Road' - it sits uneasily next to UNESCO's 'flourished between the 6th and 14th century' for the Tian-shan corridor.",
+      "Not usable: Met essay 'Trade between the Romans and the Empires of Asia' (HTTP 429 to curl and the fetch tool); en.unesco.org/silkroad knowledge bank (301 to the programme home, retired)."
+    ],
+    "uncertainties": [
+      "Video: id, title, channel and channel URL confirmed on the YouTube watch page and YouTube oEmbed (public, embeddable). YouTube did not show the total duration (bot-protection page); the last chapter starts at 9:22 per YouTube, and OER Project lists 10:30 — so about 10 min.",
+      "whc-1442: the page spells 'Luoyong' (not Luoyang) in one sentence; that sentence is not quoted.",
+      "whc-1442, si-intro, si-xian, si-2002: read with curl (HTTP 200) at the canonical URLs; WebFetch got HTTP 403 on whc-1442. Every quote was checked by script as an exact substring of the extracted page text.",
+      "Smithsonian pages are the 2002 Folklife Festival programme texts (institutional, si.edu); no author is named on the pages.",
+      "summary[7]: the source writes 'B.C.E.'; the app text uses 'BCE'."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "day": 13,
+  "slug": "auroras",
+  "title": "Auroras: lights from the Sun",
+  "category": "planet",
+  "hook": {
+    "text": "Every aurora begins when energetic particles from space collide with atoms and molecules in Earth's atmosphere.",
+    "citations": [
+      {
+        "source": "s1",
+        "quote": "When energetic particles from space collide with atoms and molecules in the atmosphere"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "Auroras, also known as the northern lights (aurora borealis) or southern lights (aurora australis), are best observed in oval-shaped regions between latitudes of about 60 and 75 degrees.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "Also known as the northern lights (aurora borealis) or southern lights (aurora australis)"
+        },
+        {
+          "source": "s2",
+          "quote": "The best place to observe the aurora is under an oval shaped region between the north and south latitudes of about 60 and 75 degrees."
+        },
+        {
+          "source": "nasa-space-place",
+          "quote": "If you're near the North Pole, it is called an aurora borealis or northern lights."
+        }
+      ]
+    },
+    {
+      "text": "They are part of space weather, an intricate dance of particles and magnetism between the Sun and Earth.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "an intricate dance of particles and magnetism between the Sun and Earth called space weather."
+        }
+      ]
+    },
+    {
+      "text": "The Sun continuously produces an outflow of charged particles into the solar system, known as the solar wind.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "The Sun continuously produces an outflow of charged particles into the solar system known as the solar wind."
+        }
+      ]
+    },
+    {
+      "text": "During a geomagnetic storm, much of the energy accumulated in Earth's magnetosphere flows down along the planet's magnetic field lines.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "During a geomagnetic storm, much of the accumulated energy in the magnetosphere flows down along Earth's magnetic field lines"
+        }
+      ]
+    },
+    {
+      "text": "Accelerated electrons follow Earth's magnetic field down to the polar regions, where the aurora forms two ovals roughly centred on the magnetic poles.",
+      "citations": [
+        {
+          "source": "s2",
+          "quote": "The accelerated electrons follow the magnetic field of Earth down to the Polar Regions"
+        },
+        {
+          "source": "s2",
+          "quote": "the aurora forms two ovals approximately centered at the magnetic poles"
+        },
+        {
+          "source": "nasa-space-place",
+          "quote": "traveling down magnetic field lines near the North and South Poles into Earth's atmosphere"
+        }
+      ]
+    },
+    {
+      "text": "There, the electrons collide with oxygen and nitrogen atoms and molecules in the upper atmosphere.",
+      "citations": [
+        {
+          "source": "s2",
+          "quote": "where they collide with oxygen and nitrogen atoms and molecules in Earth’s upper atmosphere"
+        }
+      ]
+    },
+    {
+      "text": "The gases then release this extra energy as tiny specks of light.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "That extra energy is then released as tiny specks of light."
+        }
+      ]
+    },
+    {
+      "text": "The aurora typically forms 80 to 500 kilometres above Earth's surface.",
+      "citations": [
+        {
+          "source": "s2",
+          "quote": "The aurora typically forms 80 to 500 km above Earth’s surface."
+        }
+      ]
+    },
+    {
+      "text": "The most common colour is green, produced when oxygen is excited by electrons, while excited nitrogen can give off pink and blue light.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "The most common color is green, which is produced when oxygen is excited by electrons"
+        },
+        {
+          "source": "s1",
+          "quote": "nitrogen can give off both pink and blue light"
+        },
+        {
+          "source": "nasa-space-place",
+          "quote": "Oxygen gives off green and red light. Nitrogen glows blue and purple."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Aurora is the Latin word for \"dawn\".",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "Aurora is the Latin word for \"dawn\""
+        }
+      ]
+    },
+    {
+      "text": "Auroras have also been seen on Saturn, Jupiter, Mars and Venus.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "have been seen on places like Saturn and Jupiter"
+        },
+        {
+          "source": "s1",
+          "quote": "MAVEN (Mars Atmosphere and Volatile Evolution) found them on Mars"
+        },
+        {
+          "source": "s1",
+          "quote": "discovered them on Venus"
+        }
+      ]
+    },
+    {
+      "text": "NASA's Aurorasaurus citizen science project encourages people to report their aurora sightings.",
+      "citations": [
+        {
+          "source": "s1",
+          "quote": "NASA's Aurorasaurus citizen science project encourages people to report their aurora sightings."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "czMh3BnHFHQ",
+    "url": "https://www.youtube.com/watch?v=czMh3BnHFHQ",
+    "title": "What is an aurora? - Michael Molina",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 4
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "Aurora",
+    "publisher": "NOAA / NWS Space Weather Prediction Center",
+    "url": "https://www.swpc.noaa.gov/phenomena/aurora",
+    "doi": null,
+    "whyRead": "The US space weather forecasters explain where and when auroras can be seen, with live forecasts.",
+    "source": "s2"
+  },
+  "quiz": [
+    {
+      "question": "What produces the light we see in an aurora?",
+      "options": [
+        "Gases in the upper atmosphere releasing extra energy after being hit by energetic particles",
+        "Sunlight reflecting off polar ice and snow",
+        "Lightning flashing high above the clouds",
+        "Moonlight scattered by thin polar clouds"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Energetic particles from space collide with atoms and molecules in the atmosphere, which then release the extra energy as light.",
+        "citations": [
+          {
+            "source": "s1",
+            "quote": "When energetic particles from space collide with atoms and molecules in the atmosphere"
+          },
+          {
+            "source": "s1",
+            "quote": "That extra energy is then released as tiny specks of light."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which gas produces the most common aurora colour, green?",
+      "options": [
+        "Nitrogen",
+        "Helium",
+        "Oxygen",
+        "Carbon dioxide"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Green, the most common colour, is produced when oxygen is excited by electrons.",
+        "citations": [
+          {
+            "source": "s1",
+            "quote": "The most common color is green, which is produced when oxygen is excited by electrons"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why do auroras usually appear around the polar regions?",
+      "options": [
+        "Because the poles are closer to the Sun",
+        "Because accelerated electrons follow Earth's magnetic field down to the polar regions",
+        "Because polar nights are long enough for the sky to store light",
+        "Because the air at the poles contains no nitrogen"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Accelerated electrons follow Earth's magnetic field down to the polar regions, where the aurora forms two ovals around the magnetic poles.",
+        "citations": [
+          {
+            "source": "s2",
+            "quote": "The accelerated electrons follow the magnetic field of Earth down to the Polar Regions"
+          },
+          {
+            "source": "s2",
+            "quote": "the aurora forms two ovals approximately centered at the magnetic poles"
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the solar wind?",
+      "options": [
+        "A current of warm air that blows over the poles",
+        "The magnetic field that surrounds Earth",
+        "A storm on the surface of the Moon",
+        "A continuous outflow of charged particles from the Sun"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "The Sun continuously produces an outflow of charged particles into the solar system, called the solar wind.",
+        "citations": [
+          {
+            "source": "s1",
+            "quote": "The Sun continuously produces an outflow of charged particles into the solar system known as the solar wind."
+          }
+        ]
+      }
+    },
+    {
+      "question": "At about what height above Earth's surface does the aurora typically form?",
+      "options": [
+        "1 to 5 kilometres",
+        "10 to 20 kilometres",
+        "80 to 500 kilometres",
+        "5,000 to 10,000 kilometres"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "The aurora typically forms 80 to 500 km above Earth's surface.",
+        "citations": [
+          {
+            "source": "s2",
+            "quote": "The aurora typically forms 80 to 500 km above Earth’s surface."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Auroras",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/sun/auroras/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "s2",
+      "title": "Aurora",
+      "publisher": "NOAA / NWS Space Weather Prediction Center",
+      "url": "https://www.swpc.noaa.gov/phenomena/aurora",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "nasa-space-place",
+      "title": "What Is an Aurora?",
+      "publisher": "NASA Space Place",
+      "url": "https://spaceplace.nasa.gov/aurora/en/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Aurora visibility 'between about 60 and 75 degrees latitude' (NOAA): the exact quote found lacks the context word 'best viewing', so it was not used.",
+      "'The aurora extends equatorward' during strong space weather (NOAA): the short quote found does not mention strong events, so it was not used."
+    ],
+    "uncertainties": [
+      "s2 quotes were read on the NOAA mirror host swpc-drupal.woc.noaa.gov (same page, canonical URL given); the validator must confirm them on www.swpc.noaa.gov.",
+      "s3 quotes were read on Britannica's print view (britannica.com/print/article/43410) of the same article.",
+      "Video: id taken from the TED-Ed lesson page (og:video); duration 4:10 from Lesson Planet; YouTube title and channel URL not opened directly — confirm with the YouTube oEmbed check.",
+      "v-next (2026-12-03): Britannica s3 (403-blocked) removed; NASA Space Place \"What Is an Aurora?\" (tier B) added as a supporting citation for summary[0], [4] and [8] so the topic keeps 3 sources. summary[0] 'a glow in Earth's upper atmosphere, seen mainly at high latitudes' → best observed between latitudes of about 60 and 75 degrees (NOAA s2); summary[7] and quiz Q5 'about 100 km' → 'typically forms 80 to 500 km above Earth's surface' (NOAA s2), options changed to ranges; facts[1] no longer mentions Jupiter's moon Io."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

@@ -1,0 +1,83 @@
+/**
+ * Composition root: the only place that connects the domain (use cases) to the data layer.
+ * The UI imports use cases from here, never from src/data.
+ */
+import { appStateStore, clock } from '@/data/appStateStore';
+import { topicCache } from '@/data/cache';
+import { expoNotifier, installNotificationHandler, subscribeToReminderTaps } from '@/data/notifier';
+import { reportQueue } from '@/data/reportQueue';
+import { firestoreTopicSource } from '@/data/topicRepository';
+import { asyncStorageProgressStore } from '@/data/progressStore';
+import { todayDay } from '@/domain/calendar';
+import { localDate } from '@/domain/dates';
+import type { ActionKind } from '@/domain/ports';
+import type { Topic } from '@/domain/types';
+import {
+  addDebugXp,
+  recordAction,
+  submitQuiz,
+  summarize,
+  type ProgressSummary,
+} from '@/domain/useCases/progress';
+import {
+  afterQuiz,
+  dismissReminderOffer,
+  getReminder,
+  refreshReminder,
+  setReminder,
+} from '@/domain/useCases/reminder';
+import { reportError } from '@/domain/useCases/report';
+import { getArchive, getToday, openTopic } from '@/domain/useCases/topics';
+
+const deps = {
+  topics: firestoreTopicSource,
+  progress: asyncStorageProgressStore,
+  appState: appStateStore,
+  notifier: expoNotifier,
+  reports: reportQueue,
+};
+
+async function getProgress(): Promise<ProgressSummary> {
+  return summarize(await deps.progress.load(), clock.now());
+}
+
+export const useCases = {
+  /** Load persisted app state (demo date shift). Call once at start-up. */
+  init: async () => {
+    await appStateStore.getDayOffset();
+    installNotificationHandler();
+    // Background chores: never block the start-up on them.
+    refreshReminder(deps, clock.now()).catch(() => undefined);
+    reportQueue.flush().catch(() => undefined);
+    topicCache.dropLegacy().catch(() => undefined);
+  },
+  /** Opens today's topic when a reminder is tapped; returns an unsubscribe function. */
+  onReminderTap: (open: (day: number) => void) =>
+    subscribeToReminderTaps(() => {
+      const day = todayDay(clock.now());
+      if (day !== null) open(day);
+    }),
+  now: () => clock.now(),
+  today: () => localDate(clock.now()),
+  openTopic: (day: number) => openTopic(deps, day, clock.now()),
+  getArchive: () => getArchive(deps, clock.now()),
+  getToday: () => getToday(deps, clock.now()),
+  getProgress,
+  recordAction: (day: number, kind: ActionKind) => recordAction(deps, day, kind, clock.now()),
+  submitQuiz: (topic: Topic, answers: number[]) => submitQuiz(deps, topic, answers, clock.now()),
+  resetProgress: () => deps.progress.reset(),
+  addDebugXp: (xp: number) => addDebugXp(deps, xp, clock.now()),
+  isOnboarded: () => appStateStore.isOnboarded(),
+  finishOnboarding: () => appStateStore.setOnboarded(),
+  getDayOffset: () => appStateStore.getDayOffset(),
+  setDayOffset: (days: number) => appStateStore.setDayOffset(days),
+  getReminder: () => getReminder(deps),
+  setReminder: (change: { enabled: boolean; hour: number; minute: number }) =>
+    setReminder(deps, change, clock.now()),
+  /** After a completed quiz; true = offer the daily reminder now. */
+  afterQuiz: () => afterQuiz(deps, clock.now()),
+  dismissReminderOffer: () => dismissReminderOffer(deps),
+  reportError: (day: number, path: string, message: string) =>
+    reportError(deps, day, path, message),
+  flushReports: () => reportQueue.flush(),
+};

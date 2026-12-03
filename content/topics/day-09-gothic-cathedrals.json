@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "day": 9,
+  "slug": "gothic-cathedrals",
+  "title": "Gothic cathedrals",
+  "category": "arts",
+  "hook": {
+    "text": "Gothic builders traded round arches and thick walls for pointed arches, rib vaults and flying buttresses, turning upper walls into translucent membranes of glass.",
+    "citations": [
+      {
+        "source": "columbia-gothic-lecture",
+        "quote": "Gothic architecture may be distinguished from Romanesque in its use of pointed arches rather than round;"
+      },
+      {
+        "source": "columbia-gothic-lecture",
+        "quote": "a skeletal system with exposed supports (flying buttresses) rather than thick walls;"
+      },
+      {
+        "source": "columbia-gothic-lecture",
+        "quote": "rib vaults rather than barrel or groin vaults"
+      },
+      {
+        "source": "columbia-gothic-lecture",
+        "quote": "the upper edifice (clerestory windows) is turned into a translucent membrane."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "Renaissance thinkers used the name 'Gothic' to show disapproval of a style they thought crude, uncivilized and barbaric.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "conveyed the disapproval of thinkers of the Renaissance for a style that was thought to be crude, uncivilized and barbaric"
+        }
+      ]
+    },
+    {
+      "text": "Gothic buildings used pointed arches instead of round ones, and rib vaults instead of barrel or groin vaults.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "Gothic architecture may be distinguished from Romanesque in its use of pointed arches rather than round;"
+        },
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "rib vaults rather than barrel or groin vaults"
+        }
+      ]
+    },
+    {
+      "text": "Instead of thick walls, they relied on a skeleton of exposed supports called flying buttresses.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "a skeletal system with exposed supports (flying buttresses) rather than thick walls;"
+        }
+      ]
+    },
+    {
+      "text": "The upper walls, filled with clerestory windows, were turned into a translucent membrane.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "the upper edifice (clerestory windows) is turned into a translucent membrane."
+        }
+      ]
+    },
+    {
+      "text": "The abbey church of Saint-Denis, just outside Paris, was partly rebuilt under Abbot Suger between the late 1130s and the mid-1140s.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "the monastery of Saint-Denis, just outside Paris, partially rebuilt under the famous abbot Suger between the late 1130's and the mid 1140's."
+        }
+      ]
+    },
+    {
+      "text": "Its east end, begun in 1140, combined the pointed arch with the rib vault, so large stained-glass windows could filter in coloured light.",
+      "citations": [
+        {
+          "source": "columbia-saint-denis",
+          "quote": "The east end of the current church, begun in 1140 by Abbot Suger, combines the elements of the pointed arch with the rib vault,"
+        },
+        {
+          "source": "columbia-saint-denis",
+          "quote": "enabling large stained-glass windows to filter in colored light"
+        }
+      ]
+    },
+    {
+      "text": "Notre-Dame of Paris, rebuilt after 1160, is the first surviving building known to be designed entirely for flying buttresses.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "Notre-Dame of Paris, entirely rebuilt after 1160."
+        },
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "This is the first surviving building (as far as we know) entirely designed for flying buttresses."
+        }
+      ]
+    },
+    {
+      "text": "This revolution made possible a string of great cathedrals, including Chartres, Reims, Amiens and Beauvais.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "This revolution made possible a string of great cathedrals including Chartres (after 1194), Reims (1210), Amiens (1220) and Beauvais (1225)."
+        }
+      ]
+    },
+    {
+      "text": "UNESCO describes Chartres Cathedral as the high point of French Gothic art.",
+      "citations": [
+        {
+          "source": "unesco-chartres",
+          "quote": "Chartres Cathedral marks the high point of French Gothic art."
+        }
+      ]
+    },
+    {
+      "text": "Amiens Cathedral, mainly built between 1220 and 1288, is one of the largest 'classic' Gothic churches of the 13th century.",
+      "citations": [
+        {
+          "source": "unesco-amiens",
+          "quote": "Amiens Cathedral, mainly built between 1220 to 1288, is a masterpiece of Gothic architecture"
+        },
+        {
+          "source": "unesco-amiens",
+          "quote": "Amiens Cathedral, in the heart of Picardy, is one of the largest 'classic' Gothic churches of the 13th century."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "After a fire in 1194, Chartres Cathedral was reconstructed over a 26-year period.",
+      "citations": [
+        {
+          "source": "unesco-chartres",
+          "quote": "Partly built starting in 1145, and then reconstructed over a 26-year period after the fire of 1194,"
+        }
+      ]
+    },
+    {
+      "text": "Chartres still has magnificent 12th- and 13th-century stained-glass windows, all in remarkable condition.",
+      "citations": [
+        {
+          "source": "unesco-chartres",
+          "quote": "the magnificent 12th- and 13th-century stained-glass windows, all in remarkable condition,"
+        }
+      ]
+    },
+    {
+      "text": "Notre-Dame of Paris was the first northern building to rise above one hundred feet, held up by flying buttresses more than thirty feet long.",
+      "citations": [
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "This was the first northern building to surpass a height of one hundred feet."
+        },
+        {
+          "source": "columbia-gothic-lecture",
+          "quote": "flying buttresses more than thirty feet long support the main vessel."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "0wDlLwLIFeI",
+    "url": "https://www.youtube.com/watch?v=0wDlLwLIFeI",
+    "title": "Cathedrals and Universities: Crash Course History of Science #11",
+    "channelName": "CrashCourse",
+    "channelUrl": "https://www.youtube.com/channel/UCX6b17PVsYBQ0ip5gyeme-Q",
+    "durationMinutes": 12
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "Chartres Cathedral",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/81",
+    "doi": null,
+    "whyRead": "UNESCO's World Heritage entry explains why Chartres, with its rebuilt nave, sculpted porches and original stained glass, is a Gothic masterpiece.",
+    "source": "unesco-chartres"
+  },
+  "quiz": [
+    {
+      "question": "Which features set Gothic architecture apart from Romanesque?",
+      "options": [
+        "Pointed arches, rib vaults and flying buttresses",
+        "Domes, minarets and courtyards",
+        "Steel beams, glass walls and lifts",
+        "Round arches, thick walls and tiny windows"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Gothic used pointed arches rather than round ones, flying buttresses rather than thick walls, and rib vaults rather than barrel or groin vaults.",
+        "citations": [
+          {
+            "source": "columbia-gothic-lecture",
+            "quote": "Gothic architecture may be distinguished from Romanesque in its use of pointed arches rather than round;"
+          },
+          {
+            "source": "columbia-gothic-lecture",
+            "quote": "a skeletal system with exposed supports (flying buttresses) rather than thick walls;"
+          },
+          {
+            "source": "columbia-gothic-lecture",
+            "quote": "rib vaults rather than barrel or groin vaults"
+          }
+        ]
+      }
+    },
+    {
+      "question": "What did flying buttresses replace in Gothic buildings?",
+      "options": [
+        "Stained-glass windows",
+        "Thick walls",
+        "Bell towers",
+        "Wooden roofs"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Gothic builders used a skeleton of exposed supports, flying buttresses, rather than thick walls.",
+        "citations": [
+          {
+            "source": "columbia-gothic-lecture",
+            "quote": "a skeletal system with exposed supports (flying buttresses) rather than thick walls;"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which church had an east end, begun in 1140, that combined the pointed arch with the rib vault?",
+      "options": [
+        "Amiens Cathedral",
+        "The Colosseum",
+        "The abbey church of Saint-Denis",
+        "The Taj Mahal"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "The east end of Saint-Denis, begun in 1140 by Abbot Suger, combined the pointed arch with the rib vault.",
+        "citations": [
+          {
+            "source": "columbia-saint-denis",
+            "quote": "The east end of the current church, begun in 1140 by Abbot Suger, combines the elements of the pointed arch with the rib vault,"
+          }
+        ]
+      }
+    },
+    {
+      "question": "How long did the reconstruction of Chartres Cathedral take after the fire of 1194?",
+      "options": [
+        "About 2 years",
+        "About 260 years",
+        "About 6 months",
+        "About 26 years"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "Chartres was reconstructed over a 26-year period after the fire of 1194.",
+        "citations": [
+          {
+            "source": "unesco-chartres",
+            "quote": "Partly built starting in 1145, and then reconstructed over a 26-year period after the fire of 1194,"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Between which years was Amiens Cathedral mainly built?",
+      "options": [
+        "1220 and 1288",
+        "1135 and 1144",
+        "1500 and 1600",
+        "1850 and 1900"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Amiens Cathedral was mainly built between 1220 and 1288.",
+        "citations": [
+          {
+            "source": "unesco-amiens",
+            "quote": "Amiens Cathedral, mainly built between 1220 to 1288, is a masterpiece of Gothic architecture"
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "columbia-gothic-lecture",
+      "title": "Lectures 11&14. Gothic (two sessions)",
+      "publisher": "Columbia University, Media Center for Art History",
+      "url": "https://projects.mcah.columbia.edu/courses/medmil/pages/non-mma-pages/syllabus/lecture-10-11",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "columbia-saint-denis",
+      "title": "The Abbey Church of Saint-Denis",
+      "publisher": "Columbia University, Media Center for Art History",
+      "url": "https://projects.mcah.columbia.edu/courses/medmil/pages/non-mma-pages/text_links/abbeychurchdenis",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "unesco-chartres",
+      "title": "Chartres Cathedral",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/81",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    },
+    {
+      "id": "unesco-amiens",
+      "title": "Amiens Cathedral",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/162",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Abbot Suger as the initiator at Saint-Denis: the Britannica text does not name him.",
+      "Why the style is called 'Gothic' (a Renaissance term): the relevant Britannica sentence was cut off in the fetched text.",
+      "Amiens nave vault height of 42.3 m: given only in UNESCO's Japanese text, not in the English text; cut.",
+      "Beauvais Cathedral collapse: not on any opened page.",
+      "Flying buttresses let walls be thinner with larger windows: no opened page says this explicitly."
+    ],
+    "uncertainties": [
+      "brit-gothic: the fetch tool could not confirm whether the full Britannica article is free; all quotes come from the visible introduction. For that reason the deepDive points to UNESCO, not Britannica.",
+      "brit-flying: the opening definition sentence was only partly returned, so it is not quoted; quotes come from the full sentences that were returned.",
+      "unesco-amiens: the page itself writes 'between 1220 to 1288'; quoted as published, written 'between 1220 and 1288' in the text.",
+      "Video: id, title, channel and channel URL confirmed on the YouTube watch page and YouTube oEmbed (public, embeddable; publish date 2018-06-25). The video covers both Gothic cathedrals and medieval universities, so only part of it is about this topic. YouTube did not show the duration (bot-protection page). Unofficial listings disagree (Plex 10 min, rosetta.to 12:29, another mirror 13:21), so 12 min is an estimate.",
+      "v-next (2026-12-03): replaced Britannica sources brit-gothic and brit-flying (blocked by Cloudflare) with two Columbia University Media Center for Art History pages (Gothic lecture notes; Abbey Church of Saint-Denis). Rewrote hook, summary[0]-[7], facts[2] and quiz[0]-[2] to match the new sources: dates 12th-16th century, 'cavernous spaces/tracery', 'feats of engineering', High Gothic 1250-1300 and the flying-buttress definition (thrust to a distant pier) were dropped; added the Renaissance origin of the name 'Gothic', Notre-Dame of Paris as the first building designed for flying buttresses and the cathedrals it made possible. Columbia notes that recent scholarship downplays Suger's role, so the text only says Saint-Denis was rebuilt under him."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

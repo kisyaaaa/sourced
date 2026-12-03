@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "day": 11,
+  "slug": "penicillin",
+  "title": "Penicillin: the mould that changed medicine",
+  "category": "science",
+  "hook": {
+    "text": "In 1928, a chance event in a London laboratory, a mould spoiling a bacterial culture plate, changed the course of medicine.",
+    "citations": [
+      {
+        "source": "cdc-eid-gaynes",
+        "quote": "A chance event in a London laboratory in 1928 changed the course of medicine."
+      },
+      {
+        "source": "cdc-eid-gaynes",
+        "quote": "he noticed a zone around an invading fungus on an agar plate in which the bacteria did not grow"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "Penicillin was the first antibiotic, and its clinical use changed forever the therapy for infectious diseases.",
+      "citations": [
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "provides new insights into the story of the first antibiotic"
+        },
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "its clinical use changed forever the therapy for infectious diseases"
+        }
+      ]
+    },
+    {
+      "text": "In 1928, Alexander Fleming, a bacteriologist at St. Mary's Hospital in London, noticed a zone around an invading fungus on an agar plate in which bacteria did not grow.",
+      "citations": [
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "A chance event in a London laboratory in 1928 changed the course of medicine."
+        },
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "Alexander Fleming, a bacteriologist at St. Mary’s Hospital"
+        },
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "he noticed a zone around an invading fungus on an agar plate in which the bacteria did not grow"
+        }
+      ]
+    },
+    {
+      "text": "He identified the mould as a Penicillium and named its active agent penicillin.",
+      "citations": [
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "After isolating the mold and identifying it as belonging to the Penicillium genus, Fleming obtained an extract from the mold, naming its active agent penicillin."
+        }
+      ]
+    },
+    {
+      "text": "Penicillin acted against staphylococci and other pathogens, but Fleming could not purify the unstable compound.",
+      "citations": [
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "He determined that penicillin had an antibacterial effect on staphylococci and other gram-positive pathogens."
+        },
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "his efforts to purify the unstable compound from the extract proved beyond his capabilities"
+        }
+      ]
+    },
+    {
+      "text": "In 1939 at Oxford, Howard Florey assembled a team in which Norman Heatley grew the mould in large amounts and Ernst Chain purified penicillin.",
+      "citations": [
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "At Oxford University, Ernst Chain found Fleming’s 1929 article on penicillin"
+        },
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "In 1939, Howard Florey assembled a team, including a fungal expert, Norman Heatley, who worked on growing Penicillium spp. in large amounts, and Chain, who successfully purified penicillin from an extract from the mold."
+        }
+      ]
+    },
+    {
+      "text": "In 1941, the United States did not have enough penicillin to treat a single patient, but by September 1943 its stock could meet the demands of the Allied armed forces.",
+      "citations": [
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "In 1941 the United States did not have sufficient stock of penicillin to treat a single patient."
+        },
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "By September 1943, however, the stock was sufficient to satisfy the demands of the Allied Armed Forces"
+        }
+      ]
+    },
+    {
+      "text": "Fleming, Chain and Florey shared the 1945 Nobel Prize in Physiology or Medicine for the discovery of penicillin and its curative effect in various infectious diseases.",
+      "citations": [
+        {
+          "source": "s2",
+          "quote": "The Nobel Prize in Physiology or Medicine 1945"
+        },
+        {
+          "source": "s2",
+          "quote": "Sir Alexander Fleming, Ernst Boris Chain and Sir Howard Walter Florey"
+        },
+        {
+          "source": "s2",
+          "quote": "for the discovery of penicillin and its curative effect in various infectious diseases"
+        }
+      ]
+    },
+    {
+      "text": "Penicillins belong to the β-lactam antibiotics, which bind to cell-wall-building enzymes called penicillin-binding proteins; this weakens the bacterial cell wall and often kills the cell.",
+      "citations": [
+        {
+          "source": "davies-mmbr",
+          "quote": "β-Lactams Penicillins (ampicillin), cephalosporins (cephamycin)"
+        },
+        {
+          "source": "rice-mayo",
+          "quote": "β-Lactam antibiotics act by binding to cell wall synthesis enzymes known as penicillin-binding proteins (PBPs)"
+        },
+        {
+          "source": "rice-mayo",
+          "quote": "Inhibition of PBPs weakens the cell wall, resulting in inhibition of cell growth and frequently in cell death."
+        }
+      ]
+    },
+    {
+      "text": "Bacteria can resist by producing β-lactamases (penicillinases), enzymes that destroy the drug; one was identified as early as 1940.",
+      "citations": [
+        {
+          "source": "rice-mayo",
+          "quote": "destruction of the antibiotic through the expression of β-lactamase (enzymes that bind and hydrolyze β-lactams)"
+        },
+        {
+          "source": "davies-mmbr",
+          "quote": "in 1940, several years before the introduction of penicillin as a therapeutic, a bacterial penicillinase was identified by two members of the penicillin discovery team"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "The Penicillium strain used for mass production was found on a mouldy cantaloupe in a market, and it made 6 times more penicillin than Fleming's strain.",
+      "citations": [
+        {
+          "source": "cdc-eid-gaynes",
+          "quote": "The strain that was eventually used in mass production was a third strain, P. chrysogenum, found in a moldy cantaloupe in a market, which produced 6 times more penicillin than Fleming’s strain."
+        }
+      ]
+    },
+    {
+      "text": "Fleming himself warned that people who underdose expose their microbes to non-lethal quantities of the drug and make them resistant.",
+      "citations": [
+        {
+          "source": "s3",
+          "quote": "the ignorant man may easily underdose himself and by exposing his microbes to non-lethal quantities"
+        },
+        {
+          "source": "s3",
+          "quote": "of the drug make them resistant."
+        }
+      ]
+    },
+    {
+      "text": "Fleming was cremated and his ashes were interred at St Paul's Cathedral.",
+      "citations": [
+        {
+          "source": "s3",
+          "quote": "He was cremated and his ashes were interred at St Paul’s Cathedral."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "CNbnLgetqHs",
+    "url": "https://www.youtube.com/watch?v=CNbnLgetqHs",
+    "title": "The accident that changed the world - Allison Ramsey and Mary Staicu",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 5
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "The Discovery of Penicillin—New Insights After More Than 75 Years of Clinical Use",
+    "publisher": "Emerging Infectious Diseases (CDC)",
+    "url": "https://wwwnc.cdc.gov/eid/article/23/5/16-1556_article",
+    "doi": "10.3201/eid2305.161556",
+    "whyRead": "A short, readable history of how penicillin went from a lucky accident to a mass-produced medicine, including the little-known wartime story in the Netherlands.",
+    "source": "cdc-eid-gaynes"
+  },
+  "quiz": [
+    {
+      "question": "What did Alexander Fleming notice on a culture plate in 1928?",
+      "options": [
+        "That his culture plates had frozen overnight",
+        "A zone around an invading mould where the bacteria did not grow",
+        "A virus visible under a light microscope",
+        "Bacteria growing faster near a green mould"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "Fleming noticed a zone around an invading fungus on an agar plate in which the bacteria did not grow.",
+        "citations": [
+          {
+            "source": "cdc-eid-gaynes",
+            "quote": "he noticed a zone around an invading fungus on an agar plate in which the bacteria did not grow"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Where does penicillin come from?",
+      "options": [
+        "The Penicillium mould",
+        "A tropical plant root",
+        "Human white blood cells",
+        "Sea water"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "Fleming identified the mould as belonging to the Penicillium genus and named its active agent penicillin.",
+        "citations": [
+          {
+            "source": "cdc-eid-gaynes",
+            "quote": "After isolating the mold and identifying it as belonging to the Penicillium genus, Fleming obtained an extract from the mold, naming its active agent penicillin."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How does penicillin act on bacteria?",
+      "options": [
+        "It makes bacteria grow faster until they burst",
+        "It stops bacteria from taking in water",
+        "It boosts the human immune system",
+        "It binds to the enzymes that build the cell wall, weakening the wall"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "β-lactam antibiotics such as penicillin bind to cell wall synthesis enzymes called penicillin-binding proteins, which weakens the cell wall.",
+        "citations": [
+          {
+            "source": "rice-mayo",
+            "quote": "β-Lactam antibiotics act by binding to cell wall synthesis enzymes known as penicillin-binding proteins (PBPs)"
+          },
+          {
+            "source": "rice-mayo",
+            "quote": "Inhibition of PBPs weakens the cell wall"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Where was the high-yield Penicillium strain used for mass production found?",
+      "options": [
+        "In a soil sample from Oxford",
+        "On stale bread in a bakery",
+        "On a mouldy cantaloupe in a market",
+        "On Fleming's original culture plate"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "The strain used in mass production, P. chrysogenum, was found in a mouldy cantaloupe in a market and produced 6 times more penicillin than Fleming's strain.",
+        "citations": [
+          {
+            "source": "cdc-eid-gaynes",
+            "quote": "The strain that was eventually used in mass production was a third strain, P. chrysogenum, found in a moldy cantaloupe in a market, which produced 6 times more penicillin than Fleming’s strain."
+          }
+        ]
+      }
+    },
+    {
+      "question": "How do some bacteria resist penicillin?",
+      "options": [
+        "By hiding inside the Penicillium mould",
+        "By producing β-lactamases, enzymes that destroy the antibiotic",
+        "By turning into viruses",
+        "By growing a thicker layer of fat"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "One resistance mechanism is the destruction of the antibiotic by β-lactamases, enzymes that bind and break down β-lactams.",
+        "citations": [
+          {
+            "source": "rice-mayo",
+            "quote": "destruction of the antibiotic through the expression of β-lactamase (enzymes that bind and hydrolyze β-lactams)"
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s2",
+      "title": "The Nobel Prize in Physiology or Medicine 1945",
+      "publisher": "Nobel Prize Outreach (nobelprize.org)",
+      "url": "https://www.nobelprize.org/prizes/medicine/1945/summary/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "s3",
+      "title": "Sir Alexander Fleming – Questions and answers",
+      "publisher": "Nobel Prize Outreach (nobelprize.org)",
+      "url": "https://www.nobelprize.org/prizes/medicine/1945/fleming/questions-and-answers/",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-18"
+    },
+    {
+      "id": "cdc-eid-gaynes",
+      "title": "The Discovery of Penicillin—New Insights After More Than 75 Years of Clinical Use",
+      "publisher": "Emerging Infectious Diseases (CDC)",
+      "url": "https://wwwnc.cdc.gov/eid/article/23/5/16-1556_article",
+      "tier": "B",
+      "language": "en",
+      "doi": "10.3201/eid2305.161556",
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "rice-mayo",
+      "title": "Mechanisms of Resistance and Clinical Relevance of Resistance to β-Lactams, Glycopeptides, and Fluoroquinolones",
+      "publisher": "Mayo Clinic Proceedings (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3498059/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1016/j.mayocp.2011.12.003",
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "davies-mmbr",
+      "title": "Origins and Evolution of Antibiotic Resistance",
+      "publisher": "Microbiology and Molecular Biology Reviews (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2937522/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1128/MMBR.00016-10",
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Mass production of penicillin during World War II: not found in the opened free sources.",
+      "Mechanism details (peptidoglycan, penicillin-binding proteins): the NIH StatPearls page was blocked by a browser check, so they were left out.",
+      "'In his Nobel lecture': the quote found does not name the lecture, so the fact only says 'Fleming himself warned'."
+    ],
+    "uncertainties": [
+      "s3 was read at the legacy address nobelprize.org/nobel_prizes/medicine/laureates/1945/fleming-faq.html; the canonical URL is given — the validator must confirm the quotes there.",
+      "Video: id from the TED-Ed lesson page (og:video); duration (~5 min) not confirmed on YouTube — confirm with the oEmbed check and adjust durationMinutes.",
+      "Day 62 is outside the planned 60-topic calendar.",
+      "v-next (2026-12-03): Britannica s1 (403-blocked) and the Britannica deepDive replaced by CDC Emerging Infectious Diseases (Gaynes 2017, tier B) plus two PMC reviews (Rice 2012, Davies & Davies 2010, tier A). Hook, quiz Q1 explanation and summary rewritten around the EID account (Fleming's 'zone' observation, Oxford team, US production 1941–1943); mechanism now via penicillin-binding proteins; resistance via β-lactamases (first penicillinase identified in 1940). Fact 'penicillin does not harm human cells (no cell walls)' and its quiz question dropped (no fetchable tier A/B source with a DOI found) and replaced by the cantaloupe P. chrysogenum strain."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

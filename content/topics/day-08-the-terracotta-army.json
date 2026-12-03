@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "day": 8,
+  "slug": "the-terracotta-army",
+  "title": "The Terracotta Army",
+  "category": "history",
+  "hook": {
+    "text": "First excavated in 1974, the Terracotta Army's largest pit is one of the most important archaeological discoveries of the 20th century.",
+    "citations": [
+      {
+        "source": "scirep-restoration",
+        "quote": "Since the excavation of the terracotta warriors in 1974,"
+      },
+      {
+        "source": "iscience-pit1",
+        "quote": "Pit No. 1 of the Terracotta Army, the largest and most representative burial pit within the mausoleum complex of Emperor Qin Shi Huang, is one of the most important archaeological discoveries of the 20th century."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "The Terracotta Army of Xi’an is an array of life-size, realistic ceramic warriors standing in three large pits within the mausoleum of Qin Shihuang.",
+      "citations": [
+        {
+          "source": "scirep-weapons",
+          "quote": "The Qin Terracotta Army of Xi’an is an array of life-sized, realistic ceramic figures representing warriors, stationed in three large pits within the mausoleum of Qin Shihuang"
+        }
+      ]
+    },
+    {
+      "text": "Qin Shihuang founded the first unified empire in Chinese history and died in 210 BCE.",
+      "citations": [
+        {
+          "source": "unesco-qin",
+          "quote": "is the tomb of Emperor Qinshihuang, founder of the first unified empire in Chinese history during the 3rd century BCE."
+        },
+        {
+          "source": "unesco-qin",
+          "quote": "Qin (d. 210 B.C.), the first unifier of China,"
+        }
+      ]
+    },
+    {
+      "text": "He is buried at the centre of a complex designed to mirror the urban plan of the capital.",
+      "citations": [
+        {
+          "source": "unesco-qin",
+          "quote": "Qin (d. 210 B.C.), the first unifier of China, is buried, surrounded by the famous terracotta warriors, at the centre"
+        },
+        {
+          "source": "unesco-qin",
+          "quote": "of a complex designed to mirror the urban plan of the capital, Xianyan."
+        }
+      ]
+    },
+    {
+      "text": "Begun in 246 BCE, the grave mound still survives to a height of 51.3 metres.",
+      "citations": [
+        {
+          "source": "unesco-qin",
+          "quote": "Begun in 246 BCE the grave mound survives to a height of 51.3 meters within a rectangular, double-walled"
+        }
+      ]
+    },
+    {
+      "text": "Historical records say the emperor's palace and mausoleum were burned in 206 BC, and the collapsed roof crushed the figures into fragments.",
+      "citations": [
+        {
+          "source": "scirep-restoration",
+          "quote": "According to the historical records, Emperor Qin palace and his mausoleum were burned in 206 BC."
+        },
+        {
+          "source": "scirep-restoration",
+          "quote": "The collapsed roof pressed the terracotta warriors and horses into fragments"
+        }
+      ]
+    },
+    {
+      "text": "No figure was complete when unearthed: the most damaged were in as many as 200 pieces, and all those on display have been restored.",
+      "citations": [
+        {
+          "source": "scirep-restoration",
+          "quote": "None of them was completed when unearthed. The most severely damaged terracotta figures contain as many as 200 pieces."
+        },
+        {
+          "source": "scirep-restoration",
+          "quote": "all terracotta figures in the military array we see have been restored"
+        }
+      ]
+    },
+    {
+      "text": "The warriors were coated with one or more layers of lacquer and then painted with pigments.",
+      "citations": [
+        {
+          "source": "scirep-weapons",
+          "quote": "The terracotta warriors and other elements of the mausoleum were coated with one or more layers of lacquer before being painted with pigments"
+        }
+      ]
+    },
+    {
+      "text": "The army that watches over the dead emperor faces outward from the tomb.",
+      "citations": [
+        {
+          "source": "unesco-qin",
+          "quote": "the army which watches over the dead emperor faces outward from the tomb"
+        }
+      ]
+    },
+    {
+      "text": "The warriors carried fully functional bronze weapons: part of Pit 1 alone has yielded as many as 40,000 arrowheads.",
+      "citations": [
+        {
+          "source": "scirep-weapons",
+          "quote": "These warriors were armed with fully functional weapons made primarily of bronze."
+        },
+        {
+          "source": "scirep-weapons",
+          "quote": "From the partial excavation of Pit 1 alone,"
+        },
+        {
+          "source": "scirep-weapons",
+          "quote": "as many as 40,000 arrowheads"
+        }
+      ]
+    },
+    {
+      "text": "According to UNESCO, thousands of statues no doubt still remain to be unearthed at the site.",
+      "citations": [
+        {
+          "source": "unesco-qin",
+          "quote": "No doubt thousands of statues still remain to be unearthed at this archaeological site,"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "Nearly 200 pits, along with tombs and architectural remains, make up over 600 sites across an area of 56.25 square kilometres.",
+      "citations": [
+        {
+          "source": "unesco-qin",
+          "quote": "Nearly 200 accompanying pits containing thousands of life-size terra cotta soldiers, terra cotta horses"
+        },
+        {
+          "source": "unesco-qin",
+          "quote": "and bronze chariots and weapons - a world-renowned discovery - together with burial tombs and architectural"
+        },
+        {
+          "source": "unesco-qin",
+          "quote": "remains total over 600 sites within the property area of  56.25 square kilometers."
+        }
+      ]
+    },
+    {
+      "text": "Since 1974, epoxy resin has been the main glue used to restore the broken warriors and horses.",
+      "citations": [
+        {
+          "source": "scirep-restoration",
+          "quote": "Since the excavation of the terracotta warriors in 1974, the main adhesive used for the restoration of the terracotta warriors and horses has been epoxy resin."
+        }
+      ]
+    },
+    {
+      "text": "For decades people believed the Qin used a chromium anti-rust coating on the weapons, but the chromium came from nearby lacquer after burial.",
+      "citations": [
+        {
+          "source": "scirep-weapons",
+          "quote": "For forty years, there has been a widely held belief that over 2,000 years ago the Chinese Qin developed an advanced chromate conversion coating technology (CCC) to prevent metal corrosion."
+        },
+        {
+          "source": "scirep-weapons",
+          "quote": "we demonstrate that chromium on the metals is contamination from nearby lacquer after burial."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "mP5p4QbvPtc",
+    "url": "https://www.youtube.com/watch?v=mP5p4QbvPtc",
+    "title": "The incredible history of China's terracotta warriors - Megan Campisi and Pen-Pen Chen",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 5
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "Mausoleum of the First Qin Emperor",
+    "publisher": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/441",
+    "doi": null,
+    "whyRead": "UNESCO's World Heritage entry describes the mausoleum's layout, the grave mound, the pits and why the site matters.",
+    "source": "unesco-qin"
+  },
+  "quiz": [
+    {
+      "question": "In which year did the excavation of the terracotta warriors begin?",
+      "options": [
+        "210 BCE",
+        "1974",
+        "1994",
+        "246 BCE"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The terracotta warriors have been excavated since 1974.",
+        "citations": [
+          {
+            "source": "scirep-restoration",
+            "quote": "Since the excavation of the terracotta warriors in 1974,"
+          }
+        ]
+      }
+    },
+    {
+      "question": "What broke the terracotta figures into fragments?",
+      "options": [
+        "An earthquake in 1974",
+        "The roof collapsing after a fire in 206 BC",
+        "Farmers' tools",
+        "Modern tourists"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The palace and mausoleum were burned in 206 BC, and the collapsed roof pressed the warriors and horses into fragments.",
+        "citations": [
+          {
+            "source": "scirep-restoration",
+            "quote": "According to the historical records, Emperor Qin palace and his mausoleum were burned in 206 BC."
+          },
+          {
+            "source": "scirep-restoration",
+            "quote": "The collapsed roof pressed the terracotta warriors and horses into fragments"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Which way does the army that watches over the dead emperor face?",
+      "options": [
+        "Inward, towards the tomb",
+        "Outward from the tomb",
+        "Down into the ground",
+        "Up towards the sky"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The army that watches over the dead emperor faces outward from the tomb.",
+        "citations": [
+          {
+            "source": "unesco-qin",
+            "quote": "the army which watches over the dead emperor faces outward from the tomb"
+          }
+        ]
+      }
+    },
+    {
+      "question": "How tall is Qin Shi Huang's grave mound today?",
+      "options": [
+        "5.13 metres",
+        "513 metres",
+        "1.5 metres",
+        "51.3 metres"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "The grave mound, begun in 246 BCE, survives to a height of 51.3 metres.",
+        "citations": [
+          {
+            "source": "unesco-qin",
+            "quote": "Begun in 246 BCE the grave mound survives to a height of 51.3 meters within a rectangular, double-walled"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Where did the chromium found on some of the army's bronze weapons come from?",
+      "options": [
+        "An ancient anti-rust coating",
+        "The soil of the pits",
+        "Nearby lacquer, after burial",
+        "Modern cleaning products"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Chromium on the metals is contamination from nearby lacquer after burial, not an ancient anti-rust treatment.",
+        "citations": [
+          {
+            "source": "scirep-weapons",
+            "quote": "we demonstrate that chromium on the metals is contamination from nearby lacquer after burial."
+          },
+          {
+            "source": "scirep-weapons",
+            "quote": "The chromium anti-rust treatment theory should therefore be abandoned."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "unesco-qin",
+      "title": "Mausoleum of the First Qin Emperor",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/441",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    },
+    {
+      "id": "scirep-weapons",
+      "title": "Surface chromium on Terracotta Army bronze weapons is neither an ancient anti-rust treatment nor the reason for their good preservation",
+      "publisher": "Scientific Reports (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6449376/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1038/s41598-019-40613-7",
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "scirep-restoration",
+      "title": "Assessment of chemical degradation of epoxy resin binder used in the service of the Qin terracotta warriors",
+      "publisher": "Scientific Reports (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11289444/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1038/s41598-024-68442-3",
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "iscience-pit1",
+      "title": "Microbial succession and microclimatic fluctuation in purple chromatic anomaly on Terracotta Warriors Pit 1",
+      "publisher": "iScience (via PubMed Central)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13380436/",
+      "tier": "A",
+      "language": "en",
+      "doi": "10.1016/j.isci.2026.116717",
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Over 720,000 labourers built the complex: comes only from the video transcript, not from an opened whitelisted page.",
+      "Chariots, silk, jade and weapons found with the army (Britannica): seen only in a search snippet; the fetched print view did not return that sentence.",
+      "Qin Shi Huang standardized writing, weights and measures and built the Great Wall: beyond the free 100-word Britannica preview.",
+      "The emperor's own tomb has not been opened: no opened page says so.",
+      "UNESCO calls the figures 'masterpieces of realism': cut to avoid repeating the individual-faces sentence."
+    ],
+    "uncertainties": [
+      "Calendar change: day 8 was planned as gutenbergs-printing-press and was blocked (no tier-D video). At the user's request it is replaced by the-terracotta-army (history); the slug and title were chosen by the editor.",
+      "brit-army: the canonical page britannica.com/topic/terra-cotta-army returned an error; all quotes were read from Britannica's print view of the same article, https://www.britannica.com/print/article/588125.",
+      "brit-qin: preview-cut (100 of 1,168 words); only the visible first sentence is quoted.",
+      "unesco-qin: one sentence spells the capital 'Xianyan', so the topic text does not name the capital. The page writes 'meters' and has a double space in 'area of  56.25'; both are kept in the quotes.",
+      "Video: YouTube id from the official ed.ted.com lesson page; title, channel and channel URL confirmed by YouTube oEmbed (public, embeddable). Duration 4:32 comes from the TED team's amara.org page (rounded to 5), not from YouTube or ted.com.",
+      "v-next (2026-12-03): Britannica sources brit-army and brit-qin removed (HTTP 403 for scripts) and replaced by three open-access papers on PubMed Central (scirep-weapons PMC6449376, scirep-restoration PMC11289444, iscience-pit1 PMC13380436); unesco-qin kept. Rewritten: hook (farmers drilling a well, 8,000 soldiers -> 1974 excavation, Pit 1 one of the 20th century's most important discoveries), summary[0] (array of ceramic warriors in three pits), [1] (emperor founder of the first unified empire, d. 210 BCE), [4] (separately fired sections -> fire of 206 BC crushed the figures), [5] (painted colours -> none complete, up to 200 pieces, restored), [6] (military formation -> lacquer then pigments), [7] (faces east -> faces outward from the tomb, UNESCO), [8] (former adversaries -> bronze weapons, 40,000 arrowheads), facts[1] (Xi'an digs museum -> epoxy resin restoration), facts[2] (empire collapse -> chromium anti-rust myth); quiz[0], [1], [2], [4] rewritten to match. Video unchanged."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}

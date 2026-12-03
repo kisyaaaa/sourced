@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "day": 7,
+  "slug": "how-vaccines-work",
+  "title": "How vaccines work",
+  "category": "science",
+  "hook": {
+    "text": "After years of worldwide immunization, WHO declared smallpox eradicated in 1980, the only infectious disease to achieve this.",
+    "citations": [
+      {
+        "source": "who-smallpox",
+        "quote": "Widespread immunization and surveillance were conducted around the world for several years."
+      },
+      {
+        "source": "who-smallpox",
+        "quote": "In 1980 WHO declared smallpox eradicated – the only infectious disease to achieve this distinction."
+      }
+    ]
+  },
+  "summary": [
+    {
+      "text": "A pathogen is a bacterium, virus, parasite or fungus that can cause disease within the body.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "A pathogen is a bacterium, virus, parasite or fungus that can cause disease within the body."
+        }
+      ]
+    },
+    {
+      "text": "Skin, mucus and cilia work as physical barriers that prevent pathogens from entering the body in the first place.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "Skin, mucus, and cilia (microscopic hairs that move debris away from the lungs) all work as physical"
+        },
+        {
+          "source": "who-vaccines",
+          "quote": "barriers to prevent pathogens from entering the body in the first place."
+        }
+      ]
+    },
+    {
+      "text": "The part of a pathogen that causes the formation of antibodies is called an antigen.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "The subpart of a pathogen that causes the formation of antibodies is called an antigen."
+        }
+      ]
+    },
+    {
+      "text": "On first exposure to an antigen, the immune system takes time to respond and produce antibodies specific to it.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "When the human body is exposed to an antigen for the first time, it takes time for the immune system"
+        },
+        {
+          "source": "who-vaccines",
+          "quote": "to respond and produce antibodies specific to that antigen."
+        }
+      ]
+    },
+    {
+      "text": "The body also creates antibody-producing memory cells, which remain alive even after the pathogen is defeated.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "Once the body produces antibodies in its primary response to an antigen, it also creates antibody-producing"
+        },
+        {
+          "source": "who-vaccines",
+          "quote": "memory cells, which remain alive even after the pathogen is defeated by the antibodies. If the body is exposed"
+        }
+      ]
+    },
+    {
+      "text": "If the same pathogen returns, the antibody response is much faster and more effective than the first time.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "to the same pathogen more than once, the antibody response is much faster and more effective than the first"
+        }
+      ]
+    },
+    {
+      "text": "Vaccines work by imitating an infection to engage the body's natural defenses.",
+      "citations": [
+        {
+          "source": "cdc-vaccines",
+          "quote": "Vaccines work by imitating an infection"
+        },
+        {
+          "source": "cdc-vaccines",
+          "quote": "—the presence of a disease-causing organism in the body—to engage the body's natural defenses."
+        }
+      ]
+    },
+    {
+      "text": "Many contain weakened or inactive parts of an organism, while newer vaccines contain a DNA or RNA blueprint for producing antigens.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "Vaccines contain weakened or inactive parts of a particular organism (antigen) that triggers an immune response"
+        },
+        {
+          "source": "who-vaccines",
+          "quote": "Newer vaccines contain the blueprint for producing antigens (DNA or RNA) rather than the antigen itself."
+        }
+      ]
+    },
+    {
+      "text": "Because immunity can take weeks to develop, it is possible to become infected in the weeks right after vaccination.",
+      "citations": [
+        {
+          "source": "cdc-vaccines",
+          "quote": "Because immunity can take weeks to develop after vaccination,"
+        },
+        {
+          "source": "cdc-vaccines",
+          "quote": "it is possible to become infected in the weeks immediately following vaccination."
+        }
+      ]
+    },
+    {
+      "text": "When many people in a community are vaccinated, a pathogen has a hard time circulating because most people it meets are immune.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "When a lot of people in a community are vaccinated, the pathogen has a hard time circulating because most of the"
+        },
+        {
+          "source": "who-vaccines",
+          "quote": "people it encounters are immune."
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": "The first successful vaccine was created by Edward Jenner in 1796, after he saw that milkmaids who had caught cowpox did not catch smallpox.",
+      "citations": [
+        {
+          "source": "who-smallpox",
+          "quote": "The smallpox vaccine, created by Edward Jenner in 1796, was the first successful vaccine to be developed."
+        },
+        {
+          "source": "who-smallpox",
+          "quote": "He observed that milkmaids who previously had caught cowpox did not catch smallpox"
+        }
+      ]
+    },
+    {
+      "text": "In 1885, Louis Pasteur prevented rabies through vaccination after exposure, giving his patient Joseph Meister a course of 13 injections.",
+      "citations": [
+        {
+          "source": "who-vaccine-history",
+          "quote": "In 1885, Louis Pasteur successfully prevents rabies through post-exposure vaccination."
+        },
+        {
+          "source": "who-vaccine-history",
+          "quote": "he begins a course of 13 injections with patient Joseph Meister"
+        }
+      ]
+    },
+    {
+      "text": "No single vaccine provides 100% protection, and herd immunity does not fully protect people who cannot safely be vaccinated.",
+      "citations": [
+        {
+          "source": "who-vaccines",
+          "quote": "No single vaccine provides 100% protection, and herd immunity does not provide full protection to those who"
+        },
+        {
+          "source": "who-vaccines",
+          "quote": "cannot safely be vaccinated."
+        }
+      ]
+    }
+  ],
+  "video": {
+    "youtubeId": "rb7TVW77ZCs",
+    "url": "https://www.youtube.com/watch?v=rb7TVW77ZCs",
+    "title": "How do vaccines work? - Kelwalin Dhanasarnsombut",
+    "channelName": "TED-Ed",
+    "channelUrl": "https://www.youtube.com/@TEDEd",
+    "durationMinutes": 5
+  },
+  "deepDive": {
+    "type": "article",
+    "title": "How do vaccines work?",
+    "publisher": "World Health Organization (WHO)",
+    "url": "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work",
+    "doi": null,
+    "whyRead": "WHO's illustrated explainer on pathogens, antigens, antibodies, memory cells, vaccine types and herd immunity.",
+    "source": "who-vaccines"
+  },
+  "quiz": [
+    {
+      "question": "What is the part of a pathogen that causes antibodies to form?",
+      "options": [
+        "A cilium",
+        "An antigen",
+        "A red blood cell",
+        "A mucus layer"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "The subpart of a pathogen that causes the formation of antibodies is called an antigen.",
+        "citations": [
+          {
+            "source": "who-vaccines",
+            "quote": "The subpart of a pathogen that causes the formation of antibodies is called an antigen."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why is the second response to the same pathogen faster?",
+      "options": [
+        "Memory cells are ready to produce antibodies",
+        "The skin becomes thicker",
+        "The pathogen becomes weaker on its own",
+        "Mucus stops all infections"
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "text": "On a repeat exposure, the response is much faster because memory cells are ready to pump out antibodies.",
+        "citations": [
+          {
+            "source": "who-vaccines",
+            "quote": "to the same pathogen more than once, the antibody response is much faster and more effective than the first"
+          },
+          {
+            "source": "who-vaccines",
+            "quote": "time around because the memory cells are at the ready to pump out antibodies against that antigen."
+          }
+        ]
+      }
+    },
+    {
+      "question": "In which year did Edward Jenner use cowpox to protect against smallpox?",
+      "options": [
+        "1980",
+        "1881",
+        "1885",
+        "1796"
+      ],
+      "correctIndex": 3,
+      "explanation": {
+        "text": "The smallpox vaccine, created by Edward Jenner in 1796, was the first successful vaccine.",
+        "citations": [
+          {
+            "source": "who-smallpox",
+            "quote": "The smallpox vaccine, created by Edward Jenner in 1796, was the first successful vaccine to be developed."
+          }
+        ]
+      }
+    },
+    {
+      "question": "In which year did WHO declare smallpox eradicated?",
+      "options": [
+        "1796",
+        "1980",
+        "1900",
+        "2020"
+      ],
+      "correctIndex": 1,
+      "explanation": {
+        "text": "In 1980, WHO declared smallpox eradicated, the only infectious disease to achieve this distinction.",
+        "citations": [
+          {
+            "source": "who-smallpox",
+            "quote": "In 1980 WHO declared smallpox eradicated – the only infectious disease to achieve this distinction."
+          }
+        ]
+      }
+    },
+    {
+      "question": "Why can a person still become infected in the weeks right after vaccination?",
+      "options": [
+        "Vaccines contain the full-strength disease",
+        "Memory cells die straight away",
+        "Immunity can take weeks to develop",
+        "Antibodies are never produced"
+      ],
+      "correctIndex": 2,
+      "explanation": {
+        "text": "Because immunity can take weeks to develop, infection is possible in the weeks immediately following vaccination.",
+        "citations": [
+          {
+            "source": "cdc-vaccines",
+            "quote": "Because immunity can take weeks to develop after vaccination,"
+          },
+          {
+            "source": "cdc-vaccines",
+            "quote": "it is possible to become infected in the weeks immediately following vaccination."
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "who-vaccines",
+      "title": "How do vaccines work?",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    },
+    {
+      "id": "cdc-vaccines",
+      "title": "Explaining How Vaccines Work",
+      "publisher": "US Centers for Disease Control and Prevention (CDC)",
+      "url": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-11-19"
+    },
+    {
+      "id": "who-smallpox",
+      "title": "Smallpox",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/health-topics/smallpox",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    },
+    {
+      "id": "who-vaccine-history",
+      "title": "A brief history of vaccination",
+      "publisher": "World Health Organization (WHO)",
+      "url": "https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination",
+      "tier": "B",
+      "language": "en",
+      "doi": null,
+      "accessedOn": "2026-12-03"
+    }
+  ],
+  "authoringNotes": {
+    "droppedClaims": [
+      "Herd-immunity thresholds (e.g. 95% for measles): not given on any opened page.",
+      "The word 'vaccine' comes from Latin vacca (cow): not on the opened Britannica text.",
+      "T- and B-lymphocytes: not mentioned on the CDC page; the WHO page speaks only of antibodies and memory cells, so no cell types are named.",
+      "Polio cases declined by 99 percent (Britannica): no date or baseline given in the sentence, so it was not used as a fact.",
+      "Side effects (tiredness and discomfort for a day or two, CDC): cut; health topics explain and never advise."
+    ],
+    "uncertainties": [
+      "Video: YouTube id from the official ed.ted.com lesson page; title, channel and channel URL confirmed by YouTube oEmbed (public, embeddable). Duration 4:36 from the TED team's project page on amara.org (rounded to 5), not confirmed on YouTube or ted.com.",
+      "v-next (2026-12-03): replaced Britannica 'brit-vaccine' (script-blocked) with WHO pages 'who-smallpox' (health topic Smallpox) and 'who-vaccine-history' (A brief history of vaccination), both tier B. Rewritten: hook (now 'after years of worldwide immunization, WHO declared smallpox eradicated in 1980, the only infectious disease to achieve this'), facts[0] (Jenner 1796, now with the milkmaid observation instead of 'cowpox virus (vaccinia)'), facts[1] (Pasteur: the 1881 anthrax sheep demonstration is not on the WHO page, replaced by the 1885 rabies vaccination of Joseph Meister with 13 injections), quiz[2] and quiz[3] explanations re-cited; quiz[3] question reworded to 'In which year did WHO declare smallpox eradicated?' (answer still 1980)."
+    ]
+  },
+  "verification": {
+    "checkedOn": "2026-12-03",
+    "status": "pass"
+  }
+}
