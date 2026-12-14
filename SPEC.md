@@ -95,7 +95,9 @@ Computer Science and Engineering, Dr. Phan Tran Minh Khue. The project must visi
   content validation script.
 - **Major Projects — later:** accounts and sync · Vietnamese/French content · personalised topics.
 - **Fill-ins:** listen to the summary (`expo-speech`) · share topic as image · bookmarks · home-screen widget.
-- **Thankless — never:** public leaderboards · AI-generated topics at runtime · chat.
+- **Thankless — never:** public leaderboards · AI-generated *daily topics* at runtime (daily topics stay human-checked JSON).
+- **Added 2026-12-04 (professor's feedback: "what if the user is driving?"):** an **assistant mode** — a voice
+  companion the user can talk to freely, with a personalised avatar (§16). It replaces "chat" in the old Thankless list.
 
 ---
 
@@ -364,6 +366,7 @@ service cloud.firestore {
 
 ### 10.2 Local storage (AsyncStorage, JSON)
 - `cache:v2:topic:{day}` (v2 since the renumbering) for today + last 10 open topics; refresh when online and the app comes to foreground.
+- `settings:assistant` → `{ avatar: 'luna'|'pip'|'sprout'|'mochi', voice: string|null, chosen: boolean }` (assistant mode).
 - `progress:v1` → `{ actions: {[day]: {summary, facts, video, deepDive}}, quizAttempts: {[day]: [{at, answers, score}]}, completionDates: string[], xpEvents: {at, day, kind, xp}[], garden: Plant[] }` (`Plant` in `DESIGN.md` §4.2).
 - Topic images are bundled in the app (`content/images/`, `DESIGN.md` §5), not stored in Firestore.
 - Firebase JS SDK has no persistent offline cache in React Native → our own cache above is the offline strategy.
@@ -451,6 +454,39 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   *Test: set the reminder 2 min ahead; tap → today's topic; watch 70 % → XP.*
 - **M6 — Polish, tests, usability:** all states, a11y pass, README (run, architecture diagram, screenshots, sources
   policy, limitations), usability test with 5 classmates (time to finish a topic, quiz completion, citation taps).
+- **M7 — Assistant logic (done 2026-12-04):** `src/domain/sourceTrust.ts` (trust score, shared with the validator) and
+  `src/domain/assistant.ts` (conversation state machine), ports `AssistantApi` · `Speaker` · `Listener`, Jest tests.
+- **M8 — Voice on the phone:** development build (EAS; **an iPhone build needs a paid Apple Developer account** — Expo docs,
+  read 2026-12-14 — so the route for listening is the owner's decision), `expo-speech` (speak) + `expo-speech-recognition` (listen),
+  mode switch button, a fake `AssistantApi` that answers from the 13 verified topics. *Test: say "something fun" → it
+  answers aloud; say "stop".*
+  **Part 1 done 2026-12-14 (works in Expo Go):** `expo-speech` adapter (`src/data/speaker.ts`), the offline companion
+  `src/domain/topicAssistant.ts` + `useCases/assistant.ts` (answers only from the open verified topics, in parts, with
+  their sources), screen `app/assistant.tsx` (SCR-10): greeting, big question buttons (Something fun · Tell me more ·
+  Where's it from? · Repeat), very large Stop, transcript sheet. Headphones button on Today, card in Settings.
+  Speech is paced (phone test 2026-12-14: "too fast, not enough pauses"): one sentence at a time, rate 0.9, 550 ms
+  pause between sentences (`SPEECH` in `src/domain/config.ts`). iOS joke voices (Bad News, Bells…) are never offered.
+  **Part 2 left:** listening (`expo-speech-recognition`, development build); until then the learner taps the questions.
+- **M9 — Assistant server (100 % free, decided 2026-12-14):** `server/` = Cloudflare Worker (Free plan) holding
+  `GEMINI_API_KEY`; Gemini 2.5 Flash-Lite on the Gemini API free tier with Grounding with Google Search (the only free
+  option found with web search + sources, 500 grounded requests/day on 2026-12-14). **Google's grounding terms (read
+  2026-12-14) forbid modifying, sorting or analysing grounded results and require showing Google's Search Suggestions
+  with them → owner's decision 2026-12-14: Google Search without sorting** (§16.3): answer, links and suggestions shown
+  unchanged, labelled "AI answer · Google Search · not verified". No server-side cap: without billing, Google's free
+  quota is the daily limit. Until listening exists, questions are typed in the transcript.
+  **Then (same day): Google Search is not free for new accounts** — Gemini 2.5 is closed to new users ("no longer
+  available to new users"), and the pricing page lists Grounding with Google Search as "Not available" on the free tier
+  of every Gemini 3+ model (a test call got 429 at once). **Owner's decision 2026-12-14 (option A):** Gemini 3.5
+  Flash-Lite on the free tier *without* search (`GEMINI_SEARCH = "off"` in `server/wrangler.toml`): the model answers
+  from memory, the companion says "Here is an AI answer. I found no source for it." and the transcript labels it
+  "AI answer · no source found · not verified". The Google Search code path stays (switch "on" if it ever becomes free).
+  **Deployed and working on an iPhone, 2026-12-14** (the Worker URL is in `.env`, not in Git). **No paid model, ever:** no billing account on the Google project and no paid Cloudflare plan, so a used-up
+  quota can only return an error (the companion then says so and offers the verified topics), never a bill.
+  The owner created the Google AI Studio key and the Cloudflare account on 2026-12-14.
+- **M10 — Avatar (done 2026-12-14, web-checked):** 4 companions (Luna, Pip, Sprout, Mochi — `src/ui/companions.ts`,
+  `CompanionAvatar.tsx`) with 4 visibly different states (idle · listening · thinking · speaking, static with Reduce
+  Motion); picker `app/companion.tsx` (SCR-11): companion + the phone's English voices (≤ 4) + "Phone default", sample ▶,
+  shown before the first use and reachable from Settings. *Test: pick a companion and a voice, press ▶, Start.*
 
 ## 14. Quality bar
 - TypeScript strict, no `any` in domain/data; ESLint + Prettier.
@@ -465,3 +501,49 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
 - Progress is local: deleting the app loses it (stated in Settings).
 - YouTube videos can disappear; the topic still works without its video.
 - Some source sites block scripts; those links are verified in a browser and noted in the report.
+
+---
+
+## 16. Assistant mode (decided 2026-12-04)
+
+Why: the professor asked what happens when the user cannot look at the screen (driving, cooking, sport). Assistant mode
+is hands-free and eyes-free. It also helps people with low vision (Chapter 2 accessibility).
+
+### 16.1 What the user gets
+- A **mode switch** (headphones icon) on Today and in Settings: *Reading mode* (the app as before) ↔ *Assistant mode*.
+- A friendly spoken companion with an avatar: it greets the user ("Hey, how are you today?"), talks freely, and can
+  - pick something fun to learn (first from the verified topics, else a subject it chooses);
+  - research a subject the user names ("I want to know more about the clarinet");
+  - say where each answer comes from, aloud ("Source: Britannica").
+- Commands handled on the phone: "stop", "repeat". A large Stop button is always on screen.
+- The user starts the mode before driving; nothing on screen needs reading.
+
+### 16.2 Architecture (three layers kept)
+- Domain: `assistant.ts` state machine (idle → listening → thinking → speaking → listening; error → retry; stop from
+  anywhere), `sourceTrust.ts`. Pure TS, tested.
+- Data: `Speaker` (expo-speech), `Listener` (expo-speech-recognition — not in Expo Go, needs a development build),
+  `AssistantApi` (HTTPS call to our server).
+- Server (`server/`, Cloudflare Worker, free tier): holds the API key (never in the app), calls Gemini 3.5 Flash-Lite
+  (free tier, model set in `wrangler.toml`), without Google Search since 2026-12-14 (not free for new accounts; see M9),
+  and returns its answer (with search "on": also its links and Google's Search Suggestions, as Google gave them).
+  Nothing is stored. Only the server knows the provider: the app talks
+  to the `AssistantApi` port. Routing (`routeQuestion`): buttons, short requests and questions naming an open topic →
+  verified topics; any other question → Google Search.
+
+### 16.3 Source trust score (0–100, keep ≥ 80)
+Whitelist tier A 100 · B 90 · C 80; else government/international 70, university 65, other 40. Quote found on the
+page: +15 for a site outside the whitelist; quote not found −40; page not checked −20; login/paywall −30; not https −10.
+Daily topics keep the stricter rule of §9 (whitelist + exact quote = 100 %). Assistant answers are always presented as
+AI answers, never as verified topics.
+**Google Search answers are not scored** (decided 2026-12-14): Google's terms for Grounding with Google Search forbid
+modifying, filtering or analysing grounded results and require showing Google's Search Suggestions with them. They are
+announced aloud ("Here is what Google Search found."), labelled "AI answer · Google Search · not verified" in the
+transcript, and shown with their links and suggestions unchanged. The trust score stays in the validator.
+
+### 16.4 Limits
+- Free only: the Gemini free tier has a daily quota (the server caps requests below it) and may change; free-tier
+  content is used by Google to improve its products, so the server sends only the question — no name, no progress,
+  no location — and the app says so. The app sends only the learner's last 3 questions, never the answers.
+- Speech recognition quality depends on the phone and on noise (a car).
+- Whether speech continues with the screen locked must be tested on a real phone.
+

@@ -7,7 +7,7 @@ module.exports = defineConfig([
   expoConfig,
   prettierConfig,
   {
-    ignores: ['dist/*', '.expo/*', 'node_modules/*'],
+    ignores: ['dist/*', '.expo/*', 'node_modules/*', '**/.wrangler/*'],
   },
   {
     // Three-layer rule (§8): presentation never talks to storage/services directly.

@@ -54,3 +54,7 @@ firebase-debug.log
 firestore-debug.log
 .firebase/
 
+
+# Assistant server (Cloudflare Worker): local key file and Wrangler cache
+.dev.vars
+.wrangler/

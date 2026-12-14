@@ -1,6 +1,7 @@
 /**
  * Interfaces the domain depends on; implemented in src/data (and by fakes in tests).
  */
+import type { AssistantReply, AssistantTurn, VoiceOption } from './assistant';
 import type { Plant } from './garden';
 import type { Topic } from './types';
 
@@ -97,4 +98,42 @@ export class TopicUnavailableError extends Error {
     super(message);
     this.name = 'TopicUnavailableError';
   }
+}
+
+/**
+ * Assistant mode (SPEC.md §16): who answers the learner. The verified topics (on the phone), or the
+ * assistant server (Gemini; Google Search when switched on). The server keeps the AI key; the phone never sees it.
+ * A failure rejects with an Error whose message can be said aloud.
+ */
+export interface AssistantApi {
+  /** Next reply for the conversation so far. */
+  reply(turns: AssistantTurn[]): Promise<AssistantReply>;
+}
+
+/** Text-to-speech. `speak` resolves when the phone has finished speaking (or was stopped). */
+export interface Speaker {
+  /** `voice` = id from voices(); null = the phone's default English voice. `rate`: 1 = normal speed. */
+  speak(text: string, voice?: string | null, rate?: number): Promise<void>;
+  stop(): void;
+  voices(): Promise<VoiceOption[]>;
+}
+
+/** The 4 companions of assistant mode (FR-18); their look lives in src/ui/companions.ts. */
+export const AVATARS = ['luna', 'pip', 'sprout', 'mochi'] as const;
+export type AvatarId = (typeof AVATARS)[number];
+
+/** Chosen companion, stored on the phone (`settings:assistant`). `chosen` = the picker was used once. */
+export type AssistantSettings = { avatar: AvatarId; voice: string | null; chosen: boolean };
+
+export const DEFAULT_ASSISTANT: AssistantSettings = { avatar: 'luna', voice: null, chosen: false };
+
+export interface AssistantSettingsStore {
+  get(): Promise<AssistantSettings>;
+  set(settings: AssistantSettings): Promise<void>;
+}
+
+/** Speech-to-text. Resolves with what the person said ('' if nothing was heard). */
+export interface Listener {
+  listen(): Promise<string>;
+  stop(): void;
 }

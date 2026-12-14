@@ -4,50 +4,18 @@
  */
 import { topicSchema, wordCount, type Topic } from '../../content/schema';
 
+// Shared with the assistant server: the source rules live in the domain layer.
+import {
+  looksLikeLoginOrPaywall,
+  normalizeText,
+  quoteInText,
+  tiersForUrl,
+  type Whitelist,
+} from '../../src/domain/sourceTrust';
+
+export { looksLikeLoginOrPaywall, normalizeText, quoteInText, tiersForUrl, type Whitelist };
+
 export type Issue = { file: string; path: string; reason: string };
-
-export type Whitelist = { A: string[]; B: string[]; C: string[]; D: string[] };
-
-/** Lowercase, unify quotes/dashes/spaces, drop soft hyphens, collapse whitespace. */
-export function normalizeText(s: string): string {
-  return s
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/­/g, '')
-    .replace(/[‘’‚‛′`´]/g, "'")
-    .replace(/[“”„‟″«»]/g, '"')
-    .replace(/[‐‑‒–—―−]/g, '-')
-    .replace(/…/g, '...')
-    .replace(/[\s   ]+/g, ' ')
-    .trim();
-}
-
-/**
- * Is the quote in the page text? Exact match after normalisation; as a fallback, also without any
- * whitespace (HTML extraction sometimes glues words across tags or PDF line breaks).
- */
-export function quoteInText(quote: string, pageText: string): boolean {
-  const q = normalizeText(quote);
-  const t = normalizeText(pageText);
-  if (t.includes(q)) return true;
-  const strip = (s: string) => s.replace(/\s+/g, '');
-  return strip(t).includes(strip(q));
-}
-
-/** Which tier(s) list this URL's domain. Subdomains of a listed domain match. */
-export function tiersForUrl(url: string, whitelist: Whitelist): ('A' | 'B' | 'C')[] {
-  let u: URL;
-  try {
-    u = new URL(url);
-  } catch {
-    return [];
-  }
-  const host = u.hostname.replace(/^www\./, '');
-  const hostPath = `${host}${u.pathname}`;
-  const matches = (entry: string) =>
-    entry.includes('/') ? hostPath.startsWith(entry) : host === entry || host.endsWith(`.${entry}`);
-  return (['A', 'B', 'C'] as const).filter((t) => whitelist[t].some(matches));
-}
 
 const UNIVERSITY_ENTRIES = new Set([
   'edu',
@@ -57,11 +25,6 @@ const UNIVERSITY_ENTRIES = new Set([
   'ox.ac.uk',
   'cam.ac.uk',
 ]);
-
-/** URLs that look like a login or paywall page. */
-export function looksLikeLoginOrPaywall(url: string): boolean {
-  return /login|signin|sign-in|subscribe|paywall/i.test(url);
-}
 
 export function isWhitelistedChannel(name: string, whitelist: Whitelist): boolean {
   const n = normalizeText(name);

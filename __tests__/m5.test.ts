@@ -17,6 +17,12 @@ import {
   setReminder,
 } from '@/domain/useCases/reminder';
 import { REPORT_MAX_CHARS, reportError, reportTargets } from '@/domain/useCases/report';
+import { reconnectListener } from '@/data/reconnect';
+
+jest.mock('@react-native-community/netinfo', () => ({
+  addEventListener: jest.fn(),
+  fetch: jest.fn(),
+}));
 
 const today = publishAt(10); // today's topic = day 10
 const noon = new Date(today.getTime() + 5 * 3600 * 1000);
@@ -114,6 +120,19 @@ describe('report an error', () => {
       ok: false,
       reason: 'tooLong',
     });
+  });
+
+  it('sends the queue when the connection comes back, not on every network event', () => {
+    let sends = 0;
+    const listen = reconnectListener(() => sends++);
+    listen({ isConnected: true, isInternetReachable: true }); // start-up: already sent once
+    listen({ isConnected: false, isInternetReachable: false }); // airplane mode
+    listen({ isConnected: true, isInternetReachable: null }); // back online (reachability unknown)
+    listen({ isConnected: true, isInternetReachable: true }); // still online: no second send
+    expect(sends).toBe(1);
+    listen({ isConnected: true, isInternetReachable: false }); // Wi-Fi without internet
+    listen({ isConnected: true, isInternetReachable: true });
+    expect(sends).toBe(2);
   });
 
   it('lists every sentence and question with the validator paths', () => {

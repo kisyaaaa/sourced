@@ -80,6 +80,8 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="topic/[day]" />
           <Stack.Screen name="quiz/[day]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="assistant" options={{ animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="companion" />
           <Stack.Screen name="dev/gallery" />
         </Stack>
         <OfflineBanner />

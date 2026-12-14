@@ -20,6 +20,10 @@ cp .env.example .env        # fill in the Firebase web config (public values, pr
 npx expo start              # scan the QR code with Expo Go
 ```
 
+The assistant's AI answers need the assistant server (`server/`, see *Assistant mode*): set `EXPO_PUBLIC_ASSISTANT_URL`
+in `.env` to its address, then restart with `npx expo start -c`. Without it, the companion answers from the verified
+topics only.
+
 | Command | What it does |
 | --- | --- |
 | `npm test` | Jest: domain rules (calendar, XP, levels, streak, quiz, garden, reminder, reports), topic files, validator checks |
@@ -28,6 +32,7 @@ npx expo start              # scan the QR code with Expo Go
 | `npm run validate [day…]` | Checks every topic against its sources (see *Content pipeline*) |
 | `npm run upload [--dry-run] [--prune]` | Publishes verified topics to Firestore (needs the service-account key, never committed) |
 | `npm run images` | Rebuilds `src/ui/topicImages.ts` from `content/images/manifest.json` |
+| `cd server && npx wrangler deploy` | Deploys the assistant server (Cloudflare Worker); see `server/README.md` |
 
 Demo tools (development builds only): long-press the version number in **Settings** to shift the date by days;
 **Settings → Developer** has the design gallery and a "+300 XP" button to show a level-up.
@@ -48,11 +53,13 @@ Demo tools (development builds only): long-press the version number in **Setting
           ▲ implemented by                    ─┘
           │                                   ─┐
  src/data/  topicRepository (Firestore +       │  DATA
-            offline cache) · progressStore ·   │  AsyncStorage, Firebase, expo-notifications
-            notifier · reportQueue · firebase  │
+            offline cache) · progressStore ·   │  AsyncStorage, Firebase, expo-notifications,
+            notifier · reportQueue · firebase  │  expo-speech, HTTPS to the assistant server
+            speaker · assistantServer          │
                                               ─┘
  content/  schema.ts (zod) · topics/*.json · images/ · whitelist.json
  tools/    validate-topics · upload-topics · deploy-rules · build-image-map
+ server/   assistant server: Cloudflare Worker that holds the Gemini key (never in the app)
 ```
 
 ESLint rejects any import of Firebase, AsyncStorage, expo-notifications or `src/data` from `app/` or `src/ui`, and any
@@ -69,8 +76,26 @@ React/Expo/Firebase import from `src/domain`.
 
 Local daily reminder (expo-notifications, no server) · offline cache and offline banner (NetInfo) · haptics on quiz
 feedback, fact reveal and level-up (expo-haptics) · embedded YouTube player with a 70 % watch rule
-(react-native-youtube-iframe) · in-app browser for sources (expo-web-browser). No background work besides the
-OS-scheduled reminders.
+(react-native-youtube-iframe) · in-app browser for sources (expo-web-browser) · text-to-speech for the assistant
+(expo-speech). No background work besides the OS-scheduled reminders.
+
+## Assistant mode
+
+A spoken companion for when the learner cannot look at the screen (headphones button on Today). Four large buttons
+(Something fun · Tell me more · Where's it from? · Repeat) and a very large Stop. The learner picks a companion (4
+avatars) and one of the phone's voices; the companion speaks one sentence at a time, with pauses.
+
+- **Verified topics first.** The buttons, and any question that names an open topic, are answered on the phone from the
+  verified topics, with their sources said aloud ("Source: NASA").
+- **AI answers on other subjects.** A question typed in the transcript (when parked) that names no topic goes to the
+  assistant server (`server/`, Cloudflare Workers Free), which asks Gemini 3.5 Flash-Lite on the free tier. Google
+  Search is **off** (not free for new accounts), so these answers come from the model's memory, **without sources**:
+  the companion says "Here is an AI answer. I found no source for it." and the transcript labels them
+  "AI answer · no source found · not verified".
+- **Free only.** No billing account: a used-up quota returns an error, never a bill. Only the last 3 questions are sent
+  (never the answers, a name or the progress); the server stores nothing.
+- **Not listening yet.** Speech recognition needs a development build; on an iPhone that needs a paid Apple Developer
+  account, so the route is still open (`SPEC.md` M8).
 
 ## Sources policy
 
@@ -91,6 +116,8 @@ OS-scheduled reminders.
 - YouTube videos can disappear; the topic still works without its video.
 - Some source sites block scripts; those pages are verified in a browser and noted in the validation report.
 - English only in v1; light theme only.
+- The assistant's AI answers (outside the verified topics) have no sources and can be wrong; they are always labelled
+  as unverified. Google may use the questions on the free tier, so the app asks never to type personal details.
 - Reminders are local notifications scheduled one week ahead; they are rebuilt each time the app opens.
 
 ## Project documents

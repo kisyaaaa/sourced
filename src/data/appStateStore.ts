@@ -2,8 +2,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
+  AVATARS,
+  DEFAULT_ASSISTANT,
   DEFAULT_REMINDER,
   type AppStateStore,
+  type AssistantSettings,
+  type AssistantSettingsStore,
   type Clock,
   type ReminderSettings,
 } from '@/domain/ports';
@@ -11,6 +15,7 @@ import {
 const ONBOARDED = 'app:onboarded';
 const OFFSET = 'debug:dayOffset';
 const REMINDER = 'settings:reminder';
+const ASSISTANT = 'settings:assistant';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Kept in memory so the clock stays synchronous; loaded once at start-up.
@@ -46,6 +51,30 @@ export const appStateStore: AppStateStore = {
   },
   async setReminder(settings) {
     await AsyncStorage.setItem(REMINDER, JSON.stringify(settings));
+  },
+};
+
+/** Assistant mode: chosen companion and voice. */
+export const assistantSettingsStore: AssistantSettingsStore = {
+  async get() {
+    try {
+      const raw = JSON.parse(
+        (await AsyncStorage.getItem(ASSISTANT)) ?? 'null',
+      ) as Partial<AssistantSettings> | null;
+      if (!raw || typeof raw !== 'object') return DEFAULT_ASSISTANT;
+      return {
+        avatar: AVATARS.includes(raw.avatar as never)
+          ? (raw.avatar as AssistantSettings['avatar'])
+          : 'luna',
+        voice: typeof raw.voice === 'string' ? raw.voice : null,
+        chosen: raw.chosen === true,
+      };
+    } catch {
+      return DEFAULT_ASSISTANT;
+    }
+  },
+  async set(settings) {
+    await AsyncStorage.setItem(ASSISTANT, JSON.stringify(settings));
   },
 };
 

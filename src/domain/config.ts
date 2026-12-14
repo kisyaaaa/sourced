@@ -19,6 +19,12 @@ export const XP = {
   perfectBonus: 15,
 } as const;
 
+/**
+ * How the companion speaks in assistant mode: `rate` 1 = the phone's normal speed; a pause after
+ * each sentence so a listener (driving, cooking) can follow.
+ */
+export const SPEECH = { rate: 0.9, sentencePauseMs: 550 } as const;
+
 /** Reading condition for the summary XP. */
 export const SUMMARY_MIN_SECONDS = 20;
 /** Share of the video that must be played. */

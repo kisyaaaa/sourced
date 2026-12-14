@@ -54,7 +54,7 @@ export function CitedText({ topic, claims, onCitePress, variant = 'body', style 
                   {' '}
                   <Pressable
                     onPress={() => onCitePress(claim, id)}
-                    hitSlop={8}
+                    hitSlop={15} // 18 dp badge + 2 × 15 = 48 dp touch target (SPEC §11.3)
                     accessibilityRole="link"
                     accessibilityLabel={`Source ${n}: ${publisher}`}
                   >
