@@ -136,24 +136,81 @@ export function spokenReply(turn: AssistantTurn): string {
   return `${turn.text} Source: ${names.join(' and ')}.`;
 }
 
+// A sentence end that is not one: an initial ("J. R. R."), a title, a saint, a mountain…
+const ABBREVIATION = /(?:^|[\s("])(?:[a-z]|mr|mrs|ms|dr|prof|st|mt|jr|sr|vs|approx|ca)\.$/i;
+
+/**
+ * Splits what the companion says into sentences, so the voice can pause between them.
+ * "3.5 million", "e.g. the" and "J. R. R. Tolkien" stay in one piece.
+ */
+export function speechParts(text: string): string[] {
+  const parts: string[] = [];
+  for (const raw of text.match(/[^.!?]+(?:[.!?]+["”’)\]]*|$)/g) ?? []) {
+    const piece = raw.trim();
+    if (!piece) continue;
+    const prev = parts[parts.length - 1];
+    if (prev !== undefined && (/^[a-z0-9]/.test(piece) || ABBREVIATION.test(prev))) {
+      parts[parts.length - 1] = prev + raw.trimEnd();
+    } else {
+      parts.push(piece);
+    }
+  }
+  return parts;
+}
+
 /** What the companion says when the mode starts. */
 export function greeting(companionName: string): string {
   return `Hey, how are you today? I'm ${companionName}. Ask me for something fun, and I'll tell you about a topic where every fact has a source.`;
 }
 
-/** A text-to-speech voice installed on the phone. */
-export type VoiceOption = { id: string; name: string; language: string };
+/** A text-to-speech voice installed on the phone. `enhanced`: a higher-quality voice the phone reports. */
+export type VoiceOption = { id: string; name: string; language: string; enhanced?: boolean };
 
-/** Voices offered in the companion picker: English only, one per name, US and UK first, at most `max`. */
+// iOS lists joke voices (Bad News sings, Bells rings…) and old robotic ones (Fred, Eloquence's Grandma…)
+// next to the real ones. They are unusable for reading facts aloud, so the picker never offers them.
+const NOVELTY_VOICE_ID = /com\.apple\.speech\.synthesis\.voice\.|com\.apple\.eloquence\./i;
+const NOVELTY_VOICE_NAMES = new Set(
+  [
+    'Albert',
+    'Bad News',
+    'Bahh',
+    'Bells',
+    'Boing',
+    'Bubbles',
+    'Cellos',
+    'Good News',
+    'Jester',
+    'Organ',
+    'Pipe Organ',
+    'Superstar',
+    'Trinoids',
+    'Whisper',
+    'Wobble',
+    'Zarvox',
+  ].map((n) => n.toLowerCase()),
+);
+
+export function isNoveltyVoice(v: VoiceOption): boolean {
+  return NOVELTY_VOICE_ID.test(v.id) || NOVELTY_VOICE_NAMES.has(v.name.toLowerCase());
+}
+
+/**
+ * Voices offered in the companion picker: English only, no joke voices, one per name, at most `max`.
+ * Best sound first (premium, then enhanced), then US and UK accents.
+ */
 export function chooseVoices(all: VoiceOption[], max = 4): VoiceOption[] {
-  const rank = (v: VoiceOption) => {
+  const quality = (v: VoiceOption) =>
+    /premium/i.test(v.id) ? 0 : v.enhanced || /enhanced/i.test(v.id) ? 1 : 2;
+  const accent = (v: VoiceOption) => {
     const lang = v.language.toLowerCase().replace('_', '-');
     return lang === 'en-us' ? 0 : lang === 'en-gb' ? 1 : 2;
   };
   const seen = new Set<string>();
   return all
-    .filter((v) => /^en([-_]|$)/i.test(v.language))
-    .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name))
+    .filter((v) => /^en([-_]|$)/i.test(v.language) && !isNoveltyVoice(v))
+    .sort(
+      (a, b) => quality(a) - quality(b) || accent(a) - accent(b) || a.name.localeCompare(b.name),
+    )
     .filter((v) => (seen.has(v.name) ? false : (seen.add(v.name), true)))
     .slice(0, max);
 }

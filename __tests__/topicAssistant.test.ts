@@ -6,12 +6,13 @@ import {
   chooseVoices,
   greeting,
   initialAssistant,
+  speechParts,
   spokenReply,
   type AssistantEvent,
   type AssistantState,
 } from '@/domain/assistant';
 import { publishAt } from '@/domain/calendar';
-import type { TopicSource } from '@/domain/ports';
+import type { AssistantSettings, Speaker, TopicSource } from '@/domain/ports';
 import { TRUST_THRESHOLD } from '@/domain/sourceTrust';
 import {
   freshMemory,
@@ -22,7 +23,12 @@ import {
   type TalkMemory,
 } from '@/domain/topicAssistant';
 import type { Topic } from '@/domain/types';
-import { createTopicAssistant } from '@/domain/useCases/assistant';
+import { SPEECH } from '@/domain/config';
+import {
+  createPacedVoice,
+  createTopicAssistant,
+  getAssistantSettings,
+} from '@/domain/useCases/assistant';
 
 const dir = path.join(__dirname, '..', 'content', 'topics');
 const topics: Topic[] = fs
@@ -186,5 +192,120 @@ describe('assistant mode: greeting, repeat, voices', () => {
       v('Moira', 'en-IE'),
     ]);
     expect(chosen.map((x) => x.name)).toEqual(['Samantha', 'Daniel', 'Karen', 'Moira']);
+  });
+
+  // The list an iPhone really returned (Albert, Bad News, Bahh, Bells were offered before this fix).
+  const iphone = [
+    { id: 'com.apple.speech.synthesis.voice.Albert', name: 'Albert', language: 'en-US' },
+    { id: 'com.apple.speech.synthesis.voice.BadNews', name: 'Bad News', language: 'en-US' },
+    { id: 'com.apple.speech.synthesis.voice.Bahh', name: 'Bahh', language: 'en-US' },
+    { id: 'com.apple.speech.synthesis.voice.Bells', name: 'Bells', language: 'en-US' },
+    { id: 'com.apple.eloquence.en-US.Grandma', name: 'Grandma', language: 'en-US' },
+    { id: 'com.apple.voice.compact.en-US.Samantha', name: 'Samantha', language: 'en-US' },
+    {
+      id: 'com.apple.voice.enhanced.en-US.Samantha',
+      name: 'Samantha',
+      language: 'en-US',
+      enhanced: true,
+    },
+    { id: 'com.apple.voice.compact.en-GB.Daniel', name: 'Daniel', language: 'en-GB' },
+    {
+      id: 'com.apple.voice.enhanced.en-GB.Serena',
+      name: 'Serena',
+      language: 'en-GB',
+      enhanced: true,
+    },
+    { id: 'com.apple.voice.premium.en-US.Zoe', name: 'Zoe', language: 'en-US' },
+    { id: 'other-engine-bubbles', name: 'Bubbles', language: 'en-US' },
+  ];
+
+  it('never offers the joke or robotic iOS voices, and puts the best-sounding voices first', () => {
+    const chosen = chooseVoices(iphone);
+    expect(chosen.map((x) => x.name)).toEqual(['Zoe', 'Samantha', 'Serena', 'Daniel']);
+    expect(chosen[1]?.id).toBe('com.apple.voice.enhanced.en-US.Samantha');
+  });
+
+  it('falls back to the phone default when the saved voice is no longer offered', async () => {
+    const speaker: Speaker = { speak: async () => {}, stop: () => {}, voices: async () => iphone };
+    const store = (voice: string | null) => {
+      const saved: AssistantSettings = { avatar: 'mochi', voice, chosen: true };
+      return { get: async () => saved, set: async () => {} };
+    };
+    const badNews = await getAssistantSettings(
+      store('com.apple.speech.synthesis.voice.BadNews'),
+      speaker,
+    );
+    expect(badNews.voice).toBeNull();
+    expect(badNews.avatar).toBe('mochi');
+    const zoe = await getAssistantSettings(store('com.apple.voice.premium.en-US.Zoe'), speaker);
+    expect(zoe.voice).toBe('com.apple.voice.premium.en-US.Zoe');
+  });
+});
+
+describe('paced speech', () => {
+  it('splits an answer into sentences, keeping numbers, initials and titles whole', () => {
+    expect(
+      speechParts(
+        'In 2005, the U.S. lost half of its reefs. Did you know? It is 51.3 metres high! ' +
+          "Fleming worked at St. Mary's Hospital. P. chrysogenum, e.g. this one, grew. Source: Britannica.",
+      ),
+    ).toEqual([
+      'In 2005, the U.S. lost half of its reefs.',
+      'Did you know?',
+      'It is 51.3 metres high!',
+      "Fleming worked at St. Mary's Hospital.",
+      'P. chrysogenum, e.g. this one, grew.',
+      'Source: Britannica.',
+    ]);
+    expect(speechParts('An IP address such as 142.250.190.78.')).toEqual([
+      'An IP address such as 142.250.190.78.',
+    ]);
+  });
+
+  it('loses no word of any topic sentence', () => {
+    for (const t of topics) {
+      for (const claim of [t.hook, ...t.summary, ...t.facts]) {
+        expect(speechParts(claim.text).join(' ')).toBe(claim.text.replace(/\s+/g, ' ').trim());
+      }
+    }
+  });
+
+  it('says one sentence at a time, slower, with a pause between sentences', async () => {
+    const said: string[] = [];
+    const rates: (number | undefined)[] = [];
+    const pauses: number[] = [];
+    const speaker: Speaker = {
+      speak: async (text, _voice, rate) => {
+        said.push(text);
+        rates.push(rate);
+      },
+      stop: () => {},
+      voices: async () => [],
+    };
+    const voice = createPacedVoice(speaker, async (ms) => {
+      pauses.push(ms);
+    });
+    await voice.speak('Hey, how are you today? I am Mochi.', null);
+    expect(said).toEqual(['Hey, how are you today?', 'I am Mochi.']);
+    expect(rates).toEqual([SPEECH.rate, SPEECH.rate]);
+    expect(pauses).toEqual([SPEECH.sentencePauseMs]);
+  });
+
+  it('stops before the next sentence when Stop is pressed', async () => {
+    const said: string[] = [];
+    let stops = 0;
+    const speaker: Speaker = {
+      speak: async (text) => {
+        said.push(text);
+      },
+      stop: () => {
+        stops += 1;
+      },
+      voices: async () => [],
+    };
+    const voice = createPacedVoice(speaker, async () => voice.stop()); // Stop during the first pause
+    await voice.speak('One. Two. Three.', null);
+    expect(said).toEqual(['One.']);
+    expect(stops).toBe(1);
   });
 });

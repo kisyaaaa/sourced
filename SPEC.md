@@ -463,10 +463,16 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   `src/domain/topicAssistant.ts` + `useCases/assistant.ts` (answers only from the open verified topics, in parts, with
   their sources), screen `app/assistant.tsx` (SCR-10): greeting, big question buttons (Something fun · Tell me more ·
   Where's it from? · Repeat), very large Stop, transcript sheet. Headphones button on Today, card in Settings.
+  Speech is paced (phone test 2026-12-14: "too fast, not enough pauses"): one sentence at a time, rate 0.9, 550 ms
+  pause between sentences (`SPEECH` in `src/domain/config.ts`). iOS joke voices (Bad News, Bells…) are never offered.
   **Part 2 left:** listening (`expo-speech-recognition`, development build); until then the learner taps the questions.
-- **M9 — Assistant server:** `server/` = Cloudflare Worker holding `ANTHROPIC_API_KEY`; Claude Opus 5.5 with web search;
-  every cited page fetched and scored (§16.3); daily request limit. *Test: "I want to learn about the clarinet" → answer
-  with a source ≥ 80.* Needs the API account (owner's decision, not yet).
+- **M9 — Assistant server (100 % free, decided 2026-12-14):** `server/` = Cloudflare Worker (Free plan) holding
+  `GEMINI_API_KEY`; Gemini 2.5 Flash-Lite on the Gemini API free tier with Grounding with Google Search (the only free
+  option found with web search + sources, 500 grounded requests/day on 2026-12-14); every cited page fetched and scored
+  (§16.3); daily request limit below the free quota. *Test: "I want to learn about the clarinet" → answer with a source
+  ≥ 80.* **No paid model, ever:** no billing account on the Google project and no paid Cloudflare plan, so a used-up
+  quota can only return an error (the companion then says so and offers the verified topics), never a bill.
+  The owner creates the Google account and key (aistudio.google.com) — not yet.
 - **M10 — Avatar (done 2026-12-14, web-checked):** 4 companions (Luna, Pip, Sprout, Mochi — `src/ui/companions.ts`,
   `CompanionAvatar.tsx`) with 4 visibly different states (idle · listening · thinking · speaking, static with Reduce
   Motion); picker `app/companion.tsx` (SCR-11): companion + the phone's English voices (≤ 4) + "Phone default", sample ▶,
@@ -507,8 +513,9 @@ is hands-free and eyes-free. It also helps people with low vision (Chapter 2 acc
   anywhere), `sourceTrust.ts`. Pure TS, tested.
 - Data: `Speaker` (expo-speech), `Listener` (expo-speech-recognition — not in Expo Go, needs a development build),
   `AssistantApi` (HTTPS call to our server).
-- Server (`server/`, Cloudflare Worker, free tier): holds the API key (never in the app), calls Claude Opus 5.5 with the
-  web search tool, fetches every cited page, scores it, drops sources < 80, limits requests per day.
+- Server (`server/`, Cloudflare Worker, free tier): holds the API key (never in the app), calls Gemini 2.5 Flash-Lite
+  (free tier) with Grounding with Google Search, fetches every cited page, scores it, drops sources < 80, limits
+  requests per day. Only the server knows the provider: the app talks to the `AssistantApi` port.
 
 ### 16.3 Source trust score (0–100, keep ≥ 80)
 Whitelist tier A 100 · B 90 · C 80; else government/international 70, university 65, other 40. Quote found on the
@@ -517,7 +524,9 @@ Daily topics keep the stricter rule of §9 (whitelist + exact quote = 100 %). As
 AI answers, never as verified topics.
 
 ### 16.4 Limits
-- Each answer costs a few cents of API use; the server caps requests per day.
+- Free only: the Gemini free tier has a daily quota (the server caps requests below it) and may change; free-tier
+  content is used by Google to improve its products, so the server sends only the question — no name, no progress,
+  no location — and the app says so.
 - Speech recognition quality depends on the phone and on noise (a car).
 - Whether speech continues with the screen locked must be tested on a real phone.
 

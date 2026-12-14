@@ -108,8 +108,8 @@ export interface AssistantApi {
 
 /** Text-to-speech. `speak` resolves when the phone has finished speaking (or was stopped). */
 export interface Speaker {
-  /** `voice` = id from voices(); null = the phone's default English voice. */
-  speak(text: string, voice?: string | null): Promise<void>;
+  /** `voice` = id from voices(); null = the phone's default English voice. `rate`: 1 = normal speed. */
+  speak(text: string, voice?: string | null, rate?: number): Promise<void>;
   stop(): void;
   voices(): Promise<VoiceOption[]>;
 }

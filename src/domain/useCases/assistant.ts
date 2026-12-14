@@ -2,7 +2,8 @@
  * Assistant mode use cases (SPEC.md §16). Until the assistant server exists (milestone M9), the
  * companion answers from the verified topics that are open (offline: the ones saved on the phone).
  */
-import { chooseVoices, type VoiceOption } from '../assistant';
+import { chooseVoices, speechParts, type VoiceOption } from '../assistant';
+import { SPEECH } from '../config';
 import { isOpen } from '../calendar';
 import type {
   AssistantApi,
@@ -54,8 +55,19 @@ export async function listVoices(speaker: Speaker): Promise<VoiceOption[]> {
   }
 }
 
-export function getAssistantSettings(store: AssistantSettingsStore): Promise<AssistantSettings> {
-  return store.get();
+/**
+ * The saved settings, with a voice the picker no longer offers (removed from the phone, or a joke
+ * voice saved by an older version) replaced by the phone default: iOS refuses to speak with a
+ * voice it cannot find.
+ */
+export async function getAssistantSettings(
+  store: AssistantSettingsStore,
+  speaker: Speaker,
+): Promise<AssistantSettings> {
+  const settings = await store.get();
+  if (settings.voice === null) return settings;
+  const offered = await listVoices(speaker);
+  return offered.some((v) => v.id === settings.voice) ? settings : { ...settings, voice: null };
 }
 
 export function saveAssistantSettings(
@@ -63,4 +75,29 @@ export function saveAssistantSettings(
   change: Pick<AssistantSettings, 'avatar' | 'voice'>,
 ): Promise<void> {
   return store.set({ ...change, chosen: true });
+}
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * The companion's voice: speaks one sentence at a time, a little slower than the phone default,
+ * with a pause between sentences (SPEECH in config.ts). A new `speak` or `stop` ends the one before.
+ */
+export function createPacedVoice(speaker: Speaker, wait: (ms: number) => Promise<void> = sleep) {
+  let generation = 0;
+  return {
+    async speak(text: string, voice: string | null): Promise<void> {
+      const mine = ++generation;
+      const parts = speechParts(text);
+      for (let i = 0; i < parts.length; i++) {
+        if (i > 0) await wait(SPEECH.sentencePauseMs);
+        if (generation !== mine) return;
+        await speaker.speak(parts[i] as string, voice, SPEECH.rate);
+      }
+    },
+    stop(): void {
+      generation++;
+      speaker.stop();
+    },
+  };
 }

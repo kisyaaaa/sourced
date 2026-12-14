@@ -28,6 +28,7 @@ import {
   setReminder,
 } from '@/domain/useCases/reminder';
 import {
+  createPacedVoice,
   createTopicAssistant,
   getAssistantSettings,
   listVoices,
@@ -43,6 +44,9 @@ const deps = {
   notifier: expoNotifier,
   reports: reportQueue,
 };
+
+/** Assistant mode's voice: one sentence at a time, with pauses (SPEECH in domain/config.ts). */
+const companionVoice = createPacedVoice(expoSpeaker);
 
 async function getProgress(): Promise<ProgressSummary> {
   return summarize(await deps.progress.load(), clock.now());
@@ -90,10 +94,10 @@ export const useCases = {
   // Assistant mode (SPEC.md §16)
   /** A new conversation with the companion (answers from the verified topics). */
   newAssistant: () => createTopicAssistant(deps, () => clock.now()),
-  speak: (text: string, voice: string | null) => expoSpeaker.speak(text, voice),
-  stopSpeaking: () => expoSpeaker.stop(),
+  speak: (text: string, voice: string | null) => companionVoice.speak(text, voice),
+  stopSpeaking: () => companionVoice.stop(),
   listVoices: () => listVoices(expoSpeaker),
-  getAssistantSettings: () => getAssistantSettings(assistantSettingsStore),
+  getAssistantSettings: () => getAssistantSettings(assistantSettingsStore, expoSpeaker),
   saveAssistantSettings: (change: Pick<AssistantSettings, 'avatar' | 'voice'>) =>
     saveAssistantSettings(assistantSettingsStore, change),
 };
