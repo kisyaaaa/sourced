@@ -4,12 +4,13 @@
  */
 import { todayDay } from '../calendar';
 import type { AppStateStore, Notifier, ProgressStore, ReminderSettings } from '../ports';
+import { getSeasonStart } from './season';
 
 export type ReminderDeps = { appState: AppStateStore; notifier: Notifier; progress: ProgressStore };
 
 /** Today's topic quiz has been completed at least once. */
 async function todayQuizDone(deps: ReminderDeps, now: Date): Promise<boolean> {
-  const day = todayDay(now);
+  const day = todayDay(now, await getSeasonStart(deps, now));
   if (day === null) return false;
   const data = await deps.progress.load();
   return (data.quizAttempts[day]?.length ?? 0) > 0;

@@ -16,6 +16,7 @@ const ONBOARDED = 'app:onboarded';
 const OFFSET = 'debug:dayOffset';
 const REMINDER = 'settings:reminder';
 const ASSISTANT = 'settings:assistant';
+const SEASON_START = 'season:start';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Kept in memory so the clock stays synchronous; loaded once at start-up.
@@ -51,6 +52,13 @@ export const appStateStore: AppStateStore = {
   },
   async setReminder(settings) {
     await AsyncStorage.setItem(REMINDER, JSON.stringify(settings));
+  },
+  async getSeasonStart() {
+    const v = await AsyncStorage.getItem(SEASON_START);
+    return v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+  },
+  async setSeasonStart(date) {
+    await AsyncStorage.setItem(SEASON_START, date);
   },
 };
 

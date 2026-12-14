@@ -136,14 +136,21 @@ describe('companion use case', () => {
   });
 
   it('never talks about a locked topic', async () => {
-    const api = createTopicAssistant({ topics: source(topics) }, () => publishAt(6), first);
+    const api = createTopicAssistant(
+      { topics: source(topics), seasonStart: async () => '2026-11-28' },
+      () => publishAt(6),
+      first,
+    );
     const r = await api.reply([{ role: 'user', text: 'Tell me about auroras' }]);
     // Day 13 is locked on launch day: the companion does not recognise it.
     expect(r.text).not.toContain('Auroras');
   });
 
   it('fails clearly when no topic is saved on the phone', async () => {
-    const api = createTopicAssistant({ topics: source([]) }, () => publishAt(13));
+    const api = createTopicAssistant(
+      { topics: source([]), seasonStart: async () => '2026-11-28' },
+      () => publishAt(13),
+    );
     await expect(api.reply([{ role: 'user', text: 'Something fun' }])).rejects.toThrow(
       /No topic is saved/,
     );

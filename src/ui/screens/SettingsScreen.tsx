@@ -135,7 +135,7 @@ export function SettingsScreen() {
       <ConfirmDialog
         visible={confirmReset}
         title="Reset your progress?"
-        message="Your XP, streak, quiz results and garden will be deleted from this phone. This cannot be undone."
+        message="Your XP, streak, quiz results and garden will be deleted from this phone, and the season starts again at day 1 today. This cannot be undone."
         confirmLabel="Reset"
         cancelLabel="Keep my progress"
         onCancel={() => setConfirmReset(false)}

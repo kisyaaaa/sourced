@@ -81,8 +81,10 @@ Computer Science and Engineering, Dr. Phan Tran Minh Khue. The project must visi
   plan of `TOPIC_AUTHORING.md` §9 is the backlog (its day numbers are not the app's). English only in v1.
 - **A topic** = hook · summary (150–200 words) · 3 "Did you know?" facts · 1 YouTube video · 1 "Go deeper"
   article or study · 5-question quiz · sources. Every factual sentence carries citations (§7).
-- **Calendar:** shared calendar; **launch day = day 6 (2026-12-03)**, so days 1–5 are already open on first launch; past
-  topics never close; future topics are locked until their date; after day 13 → "Season 1 complete".
+- **Calendar (changed 2026-12-14, owner's decision):** each learner's season starts when the app is first opened:
+  **day 1 = the first topic, on the day of the first launch**, then one new topic a day; past topics never close; future
+  topics are locked until their date; after day 13 → "Season 1 complete". (Before: one shared calendar, launch day =
+  day 6 on 2026-12-03.)
 - **Gamification** (rewards understanding, not clicks): XP, 6 levels, daily streak (§6).
 
 ---
@@ -106,7 +108,7 @@ Computer Science and Engineering, Dr. Phan Tran Minh Khue. The project must visi
 1. **As a learner**, I want one topic a day, so that learning becomes a habit.
    - Today tab opens on today's topic with date and category; cached → instant; otherwise skeleton then content < 2 s on 4G.
 2. **As a new user**, I want past topics available, so that I learn from day one.
-   - First launch shows 6 open topics (5 past + today) in the Archive (newest first), each "Done" or "Not done".
+   - First launch opens day 1; each following day adds one topic to the Archive (newest first), each "Done" or "Not done".
 3. **As a learner who missed a day**, I want to catch up, so that I don't lose the topic.
    - Past topics never lock and give the same XP; future topics show a lock + their date and cannot be opened.
 4. **As a learner**, I want to check where a fact comes from, so that I can trust it.
@@ -136,8 +138,8 @@ Computer Science and Engineering, Dr. Phan Tran Minh Khue. The project must visi
 **The look of every screen, the Garden and the topic images are specified in `DESIGN.md` (same folder), which
 replaces §11 below.**
 
-1. **Onboarding (first launch, 3 cards):** what Sourced is · "Every fact has a source — tap the numbers" · "10 topics
-   are already waiting for you" → Start.
+1. **Onboarding (first launch, 3 cards):** what Sourced is · "Every fact has a source — tap the numbers" · "Day 1 starts
+   today, one new topic every day" → Start.
 2. **Today:** header (date, streak icon + count, level chip); topic card (category label, title, hook,
    reading time, status). Tap → Topic.
 3. **Topic (`/topic/[day]`):** title + category · hook · summary with citation numbers · "Did you know?" (3 cards,
@@ -160,10 +162,14 @@ replaces §11 below.**
 ## 6. Business rules (pure TypeScript in `src/domain`)
 
 ### 6.1 Calendar (`calendar.ts`)
-- Config: `LAUNCH_DATE` (YYYY-MM-DD, Asia/Ho_Chi_Minh) in `src/domain/config.ts`. **Day `LAUNCH_DAY` (6) publishes on LAUNCH_DATE**; `SEASON_LENGTH` = 13.
-- `publishAt(day) = LAUNCH_DATE 00:00 (UTC+7) + (day − LAUNCH_DAY) days`. Days 1–5 are therefore in the past at launch.
+- **Per learner (since 2026-12-14):** `start` = the date (Asia/Ho_Chi_Minh, UTC+7) of the first launch, saved on the
+  phone (`season:start`, `useCases/season.ts`). `opensAt(day, start) = start 00:00 (UTC+7) + (day − 1) days`.
+  A phone that already had progress keeps every day it used open (start moved back). "Reset progress" restarts at day 1 today.
+- **Server schedule** (unchanged, Firestore `publishAt`): `LAUNCH_DATE` / `LAUNCH_DAY` in `src/domain/config.ts`,
+  `publishAt(day) = LAUNCH_DATE 00:00 (UTC+7) + (day − LAUNCH_DAY) days`; Season 1 is fully published since 2026-12-10.
   Adding topics: append days 14, 15… and raise `SEASON_LENGTH` and `SEASON_CATEGORY_COUNTS` (a test checks them).
-- `isOpen(day, now) = now ≥ publishAt(day)`; `todayDay(now)` = largest open day ≤ 63.
+- `isOpen(day, now, start) = now ≥ opensAt(day, start) and now ≥ publishAt(day)`; `todayDay(now, start)` = largest
+  open day ≤ `SEASON_LENGTH`.
 - For demos: a hidden debug setting can shift "now" (long-press the version number in Settings, dev builds only).
 
 ### 6.2 XP (`xp.ts`) — each action pays once per topic
@@ -362,10 +368,12 @@ service cloud.firestore {
 - Commands: `npm run test:rules` (emulator, needs Java) · `npm run deploy:rules` (service-account key, no login) ·
   `npm run upload [--dry-run] [--prune]` · `npx tsx tools/firebase-info.ts` (database location, anonymous auth).
 - Project: `sourced-mob-app`, Firestore native, `asia-southeast1`. Topics are no longer bundled in the app: Firestore
-  (+ the offline cache) is the only topic source, so a locked topic cannot be read by inspecting the app.
+  (+ the offline cache) is the only topic source, so a topic the server has not published cannot be read by inspecting
+  the app. Since the per-learner calendar (2026-12-14), the daily locks of published topics are set by the app.
 
 ### 10.2 Local storage (AsyncStorage, JSON)
 - `cache:v2:topic:{day}` (v2 since the renumbering) for today + last 10 open topics; refresh when online and the app comes to foreground.
+- `season:start` → `YYYY-MM-DD`, the learner's day 1 (date of the first launch, §6.1).
 - `settings:assistant` → `{ avatar: 'luna'|'pip'|'sprout'|'mochi', voice: string|null, chosen: boolean }` (assistant mode).
 - `progress:v1` → `{ actions: {[day]: {summary, facts, video, deepDive}}, quizAttempts: {[day]: [{at, answers, score}]}, completionDates: string[], xpEvents: {at, day, kind, xp}[], garden: Plant[] }` (`Plant` in `DESIGN.md` §4.2).
 - Topic images are bundled in the app (`content/images/`, `DESIGN.md` §5), not stored in Firestore.
@@ -457,7 +465,8 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
 - **M7 — Assistant logic (done 2026-12-04):** `src/domain/sourceTrust.ts` (trust score, shared with the validator) and
   `src/domain/assistant.ts` (conversation state machine), ports `AssistantApi` · `Speaker` · `Listener`, Jest tests.
 - **M8 — Voice on the phone:** development build (EAS; **an iPhone build needs a paid Apple Developer account** — Expo docs,
-  read 2026-12-14 — so the route for listening is the owner's decision), `expo-speech` (speak) + `expo-speech-recognition` (listen),
+  read 2026-12-14 — and the owner has no Android phone, so listening is **not built**: see Part 2 below),
+  `expo-speech` (speak) + `expo-speech-recognition` (listen),
   mode switch button, a fake `AssistantApi` that answers from the 13 verified topics. *Test: say "something fun" → it
   answers aloud; say "stop".*
   **Part 1 done 2026-12-14 (works in Expo Go):** `expo-speech` adapter (`src/data/speaker.ts`), the offline companion
@@ -466,7 +475,9 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   Where's it from? · Repeat), very large Stop, transcript sheet. Headphones button on Today, card in Settings.
   Speech is paced (phone test 2026-12-14: "too fast, not enough pauses"): one sentence at a time, rate 0.9, 550 ms
   pause between sentences (`SPEECH` in `src/domain/config.ts`). iOS joke voices (Bad News, Bells…) are never offered.
-  **Part 2 left:** listening (`expo-speech-recognition`, development build); until then the learner taps the questions.
+  **Part 2 not built (owner's decision 2026-12-14):** listening (`expo-speech-recognition`) is not in Expo Go and needs a
+  development build; an iPhone build needs a paid Apple Developer account (excluded: free only) and the owner has no
+  Android phone to test an Android build. The learner taps the question buttons (or types when parked) instead.
 - **M9 — Assistant server (100 % free, decided 2026-12-14):** `server/` = Cloudflare Worker (Free plan) holding
   `GEMINI_API_KEY`; Gemini 2.5 Flash-Lite on the Gemini API free tier with Grounding with Google Search (the only free
   option found with web search + sources, 500 grounded requests/day on 2026-12-14). **Google's grounding terms (read

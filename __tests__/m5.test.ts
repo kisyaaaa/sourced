@@ -39,6 +39,9 @@ function fakes(progress: ProgressData = emptyProgress(), granted = true) {
     setReminder: async (s) => {
       reminder = s;
     },
+    // Day 1 on 28 Nov: the same dates as the server schedule (publishAt).
+    getSeasonStart: async () => '2026-11-28',
+    setSeasonStart: async () => undefined,
   };
   const notifier: Notifier = {
     requestPermission: async () => granted,

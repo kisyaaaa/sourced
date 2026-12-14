@@ -22,8 +22,15 @@ import {
 } from '../topicAssistant';
 import type { Topic } from '../types';
 
-/** `web`: the assistant server (AI answers); null when this build has no server URL. */
-export type AssistantDeps = { topics: TopicSource; web?: AssistantApi | null };
+/**
+ * `web`: the assistant server (AI answers); null when this build has no server URL.
+ * `seasonStart`: the learner's day 1 (only the open topics are talked about).
+ */
+export type AssistantDeps = {
+  topics: TopicSource;
+  seasonStart: () => Promise<string>;
+  web?: AssistantApi | null;
+};
 
 /**
  * One conversation: a new companion keeps its own memory of what it has already told. Verified
@@ -40,7 +47,8 @@ export function createTopicAssistant(
     async reply(turns) {
       if (!topics || topics.length === 0) {
         const at = now();
-        topics = (await deps.topics.listPublished(at)).filter((t) => isOpen(t.day, at));
+        const start = await deps.seasonStart();
+        topics = (await deps.topics.listPublished(at)).filter((t) => isOpen(t.day, at, start));
       }
       const lastUser = [...turns].reverse().find((t) => t.role === 'user');
       const lastAnswer = [...turns].reverse().find((t) => t.role === 'assistant');
