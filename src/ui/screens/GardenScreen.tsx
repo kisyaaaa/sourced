@@ -30,7 +30,7 @@ import { Sheet } from '@/ui/components/Sheet';
 import { Skeleton } from '@/ui/components/Skeleton';
 import { useProgress } from '@/ui/hooks/useProgress';
 import { useArchive } from '@/ui/hooks/useTopic';
-import { formatFullDate, weekdayInitial } from '@/ui/format';
+import { countOf, formatFullDate, weekdayInitial } from '@/ui/format';
 import {
   FALLS_WIDTH,
   RIVER_TILE_WIDTH,
@@ -108,7 +108,7 @@ function GardenContent({
           </View>
         </View>
         <AppText variant="uiStrong">
-          Streak: {streak.current} {streak.current === 1 ? 'day' : 'days'} · best {streak.best}
+          Streak: {countOf(streak.current, 'day')} · best {streak.best}
         </AppText>
         <DayDots
           dots={week.map((d) => ({
@@ -147,7 +147,7 @@ function GardenContent({
             label={`${CATEGORY_META[c].short} ${summary.categories[c].grown}/${summary.categories[c].total}`}
             icon={CATEGORY_META[c].icon}
             background={categoryColors[c].pastel}
-            accessibilityLabel={`${CATEGORY_META[c].label}: ${summary.categories[c].grown} plants out of ${summary.categories[c].total} topics`}
+            accessibilityLabel={`${CATEGORY_META[c].label}: ${countOf(summary.categories[c].grown, 'plant')} out of ${countOf(summary.categories[c].total, 'topic')}`}
           />
         ))}
       </View>

@@ -20,7 +20,7 @@ import { Scallop } from '@/ui/components/Shape';
 import { Skeleton } from '@/ui/components/Skeleton';
 import { StatTile } from '@/ui/components/StatTile';
 import { TopicImage } from '@/ui/components/TopicImage';
-import { formatDay, formatLongDate, weekdayInitial } from '@/ui/format';
+import { countOf, formatDay, formatLongDate, weekdayInitial } from '@/ui/format';
 import { useProgress } from '@/ui/hooks/useProgress';
 import { useToday } from '@/ui/hooks/useTopic';
 import { categoryColors, colors, radius, space } from '@/ui/theme';
@@ -162,7 +162,7 @@ function Stats({ summary }: { summary: ProgressSummary }) {
           value={`${streak.current}`}
           sub={`best ${streak.best}`}
           background={colors.butter}
-          accessibilityLabel={`Streak: ${streak.current} days, best ${streak.best}`}
+          accessibilityLabel={`Streak: ${countOf(streak.current, 'day')}, best ${streak.best}`}
         >
           <DayDots
             size={14}
@@ -190,6 +190,7 @@ function Stats({ summary }: { summary: ProgressSummary }) {
           value={`${garden.length}`}
           sub={garden.length === 1 ? 'plant' : 'plants'}
           background={colors.pink}
+          accessibilityLabel={`Garden: ${countOf(garden.length, 'plant')}`}
           onPress={() => router.push('/garden')}
         />
       </View>

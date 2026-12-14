@@ -6,6 +6,7 @@ import type { LevelInfo } from '@/domain/levels';
 import { AppText } from '@/ui/components/AppText';
 import { PillButton } from '@/ui/components/PillButton';
 import { Scallop } from '@/ui/components/Shape';
+import { withArticle } from '@/ui/format';
 import { colors, radius, space } from '@/ui/theme';
 
 type Props = { level: LevelInfo | null; onClose: () => void };
@@ -28,7 +29,7 @@ export function LevelUpModal({ level, onClose }: Props) {
           </View>
           <AppText variant="caption">NEW LEVEL</AppText>
           <AppText variant="h1" style={styles.centerText} accessibilityRole="header">
-            You are now a {level?.name}
+            You are now {withArticle(level?.name ?? '')}
           </AppText>
           {level?.nextName ? (
             <AppText muted style={styles.centerText}>
