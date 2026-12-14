@@ -13,7 +13,7 @@ import {
   type AssistantTurn,
 } from '@/domain/assistant';
 import type { AssistantApi, TopicSource } from '@/domain/ports';
-import { routeQuestion, WEB_SOURCE_REPLY } from '@/domain/topicAssistant';
+import { routeQuestion, WEB_SOURCE_REPLY, WEB_SOURCE_REPLY_NO_LINK } from '@/domain/topicAssistant';
 import type { Topic } from '@/domain/types';
 import { createTopicAssistant } from '@/domain/useCases/assistant';
 import { createServerAssistant, parseServerReply } from '@/data/assistantServer';
@@ -294,8 +294,19 @@ describe('who answers: verified topics or Google Search', () => {
       { role: 'assistant', text: r.text, sources: [], web: r.web },
       user('Where is that from?'),
     ]);
-    expect(where.text).toBe(WEB_SOURCE_REPLY);
+    // Google Search off: no link, so the companion must not claim Google or links.
+    expect(where.text).toBe(WEB_SOURCE_REPLY_NO_LINK);
     expect(asked).toHaveLength(1);
+    const linked = {
+      links: [{ title: 'britannica.com', url: 'https://x.org' }],
+      suggestionsHtml: null,
+    };
+    const whereLinked = await api.reply([
+      user('I want to learn about the clarinet'),
+      { role: 'assistant', text: r.text, sources: [], web: linked },
+      user('Where is that from?'),
+    ]);
+    expect(whereLinked.text).toBe(WEB_SOURCE_REPLY);
   });
 });
 

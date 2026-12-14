@@ -456,7 +456,8 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   policy, limitations), usability test with 5 classmates (time to finish a topic, quiz completion, citation taps).
 - **M7 — Assistant logic (done 2026-12-04):** `src/domain/sourceTrust.ts` (trust score, shared with the validator) and
   `src/domain/assistant.ts` (conversation state machine), ports `AssistantApi` · `Speaker` · `Listener`, Jest tests.
-- **M8 — Voice on the phone:** development build (EAS, free), `expo-speech` (speak) + `expo-speech-recognition` (listen),
+- **M8 — Voice on the phone:** development build (EAS; **an iPhone build needs a paid Apple Developer account** — Expo docs,
+  read 2026-12-14 — so the route for listening is the owner's decision), `expo-speech` (speak) + `expo-speech-recognition` (listen),
   mode switch button, a fake `AssistantApi` that answers from the 13 verified topics. *Test: say "something fun" → it
   answers aloud; say "stop".*
   **Part 1 done 2026-12-14 (works in Expo Go):** `expo-speech` adapter (`src/data/speaker.ts`), the offline companion

@@ -1,6 +1,7 @@
 /**
  * Assistant server adapter (milestone M9): asks our Cloudflare Worker (server/), which asks Gemini
- * with Google Search. The phone never holds the AI key; it only knows the server's public URL.
+ * (with Google Search only when the server switches it on). The phone never holds the AI key; it
+ * only knows the server's public URL.
  *
  * Privacy: only the learner's last questions are sent (no answers, no name, no progress).
  */

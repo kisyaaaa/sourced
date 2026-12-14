@@ -141,7 +141,9 @@ function Conversation({ settings }: { settings: AssistantSettings }) {
           </AppText>
           {last?.web ? (
             <AppText variant="caption" muted style={styles.center}>
-              Last answer · Google Search, not verified
+              {last.web.links.length > 0
+                ? 'Last answer · Google Search, not verified'
+                : 'Last answer · AI, no source, not verified'}
             </AppText>
           ) : lastSource ? (
             <AppText variant="caption" muted style={styles.center}>
@@ -227,7 +229,7 @@ function Conversation({ settings }: { settings: AssistantSettings }) {
         <AppText variant="caption" muted>
           Read and type only when you are parked. The buttons answer from the verified topics
           {useCases.webSearchAvailable
-            ? '; other questions are searched with Google Search (AI answers, not verified). Google may use these questions to improve its products: never type personal details.'
+            ? '; other questions get an AI answer from Google Gemini: not verified, and it can be wrong. Google may use these questions to improve its products: never type personal details.'
             : '.'}
         </AppText>
         {state.turns.map((turn, i) => (

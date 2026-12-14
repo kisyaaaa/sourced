@@ -234,21 +234,24 @@ export function replyFromTopics(
   }
 }
 
-/** Who answers what the learner said: the verified topics, Google Search, or a fixed reply. */
+/** Who answers what the learner said: the verified topics, the AI (assistant server), or a fixed reply. */
 export type Route = 'topics' | 'web' | 'web-source';
 
 /** Up to this many words, a request is a short command ("something fun", "tell me more", "history"). */
 const SHORT_REQUEST_WORDS = 4;
 
-/** Said for "where's it from?" after a Google Search answer. */
+/** Said for "where's it from?" after a Google Search answer (with links). */
 export const WEB_SOURCE_REPLY =
   'That answer came from Google Search, so it is not one of the verified topics. Its links are in the transcript.';
+/** Said for "where's it from?" after an AI answer without any link (Google Search off). */
+export const WEB_SOURCE_REPLY_NO_LINK =
+  "That answer came from the AI model's memory, not from a source, so it may be wrong. It is not one of the verified topics.";
 
 /**
  * Verified topics first: a short request (the buttons, "history", "hello") or a question that names
- * an open topic. Any other question ("I want to learn about the clarinet") goes to Google Search
- * when the assistant server is set up. After a Google answer, "tell me more" searches again and
- * "where's it from?" says that it came from Google Search.
+ * an open topic. Any other question ("I want to learn about the clarinet") goes to the assistant
+ * server (an AI answer) when it is set up. After an AI answer, "tell me more" asks the server again
+ * and "where's it from?" says where that answer came from (WEB_SOURCE_REPLY…).
  */
 export function routeQuestion(
   text: string,

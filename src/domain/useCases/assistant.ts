@@ -13,15 +13,21 @@ import type {
   Speaker,
   TopicSource,
 } from '../ports';
-import { freshMemory, replyFromTopics, routeQuestion, WEB_SOURCE_REPLY } from '../topicAssistant';
+import {
+  freshMemory,
+  replyFromTopics,
+  routeQuestion,
+  WEB_SOURCE_REPLY,
+  WEB_SOURCE_REPLY_NO_LINK,
+} from '../topicAssistant';
 import type { Topic } from '../types';
 
-/** `web`: the assistant server (Google Search); null when this build has no server URL. */
+/** `web`: the assistant server (AI answers); null when this build has no server URL. */
 export type AssistantDeps = { topics: TopicSource; web?: AssistantApi | null };
 
 /**
  * One conversation: a new companion keeps its own memory of what it has already told. Verified
- * topics answer first; other questions go to Google Search (routeQuestion in topicAssistant.ts).
+ * topics answer first; other questions go to the assistant server (routeQuestion in topicAssistant.ts).
  */
 export function createTopicAssistant(
   deps: AssistantDeps,
@@ -41,7 +47,10 @@ export function createTopicAssistant(
       const text = lastUser?.text ?? '';
       const route = routeQuestion(text, topics, !!lastAnswer?.web, !!deps.web);
       if (route === 'web' && deps.web) return deps.web.reply(turns);
-      if (route === 'web-source') return { text: WEB_SOURCE_REPLY, sources: [] };
+      if (route === 'web-source') {
+        const linked = (lastAnswer?.web?.links.length ?? 0) > 0;
+        return { text: linked ? WEB_SOURCE_REPLY : WEB_SOURCE_REPLY_NO_LINK, sources: [] };
+      }
       if (topics.length === 0) {
         throw new Error(
           'No topic is saved on this phone yet. Connect to the internet once, then retry.',

@@ -7,6 +7,7 @@ import { assistantServer } from '@/data/assistantServer';
 import { topicCache } from '@/data/cache';
 import { expoNotifier, installNotificationHandler, subscribeToReminderTaps } from '@/data/notifier';
 import { reportQueue } from '@/data/reportQueue';
+import { onReconnect } from '@/data/reconnect';
 import { expoSpeaker } from '@/data/speaker';
 import { firestoreTopicSource } from '@/data/topicRepository';
 import { asyncStorageProgressStore } from '@/data/progressStore';
@@ -49,6 +50,8 @@ const deps = {
 /** Assistant mode's voice: one sentence at a time, with pauses (SPEECH in domain/config.ts). */
 const companionVoice = createPacedVoice(expoSpeaker);
 
+let stopReconnect: (() => void) | null = null;
+
 async function getProgress(): Promise<ProgressSummary> {
   return summarize(await deps.progress.load(), clock.now());
 }
@@ -61,6 +64,9 @@ export const useCases = {
     // Background chores: never block the start-up on them.
     refreshReminder(deps, clock.now()).catch(() => undefined);
     reportQueue.flush().catch(() => undefined);
+    // A report written offline is sent as soon as the connection comes back (not at the next start).
+    if (!stopReconnect)
+      stopReconnect = onReconnect(() => void reportQueue.flush().catch(() => undefined));
     topicCache.dropLegacy().catch(() => undefined);
   },
   /** Opens today's topic when a reminder is tapped; returns an unsubscribe function. */
@@ -93,9 +99,9 @@ export const useCases = {
     reportError(deps, day, path, message),
   flushReports: () => reportQueue.flush(),
   // Assistant mode (SPEC.md §16)
-  /** true when this build knows the assistant server: typed questions can go to Google Search. */
+  /** true when this build knows the assistant server: typed questions can get an AI answer. */
   webSearchAvailable: assistantServer !== null,
-  /** A new conversation: verified topics first, other questions to Google Search (server). */
+  /** A new conversation: verified topics first, other questions to the assistant server (AI). */
   newAssistant: () =>
     createTopicAssistant({ topics: deps.topics, web: assistantServer }, () => clock.now()),
   speak: (text: string, voice: string | null) => companionVoice.speak(text, voice),

@@ -152,17 +152,17 @@ export const WEB_INTRO = 'Here is what Google Search found.';
 /** Said before an AI answer that came back without any web source. */
 export const WEB_INTRO_NO_LINK = 'Here is an AI answer. I found no source for it.';
 
-/** Why a Google Search answer could not come back. The companion says the message aloud. */
+/** Why an AI answer (assistant server) could not come back. The companion says the message aloud. */
 export type WebSearchFailure = 'not-configured' | 'offline' | 'quota' | 'no-answer' | 'failed';
 
 export const WEB_SEARCH_MESSAGES: Record<WebSearchFailure, string> = {
   'not-configured':
-    'Google Search is not working on the server yet. Ask me about a verified topic instead.',
-  offline: 'I need an internet connection to search. Ask me about a verified topic instead.',
+    'My AI answers are not working on the server yet. Ask me about a verified topic instead.',
+  offline: 'I need an internet connection for that. Ask me about a verified topic instead.',
   quota:
-    "I've used up today's free Google searches. Ask me about a verified topic, or try again tomorrow.",
+    "I've used up today's free AI answers. Ask me about a verified topic, or try again tomorrow.",
   'no-answer': "I couldn't find an answer to that. Try asking another way.",
-  failed: "The search didn't work this time. Try again, or ask me about a verified topic.",
+  failed: "That didn't work this time. Try again, or ask me about a verified topic.",
 };
 
 export function webSearchError(reason: WebSearchFailure): Error {

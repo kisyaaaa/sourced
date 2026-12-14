@@ -102,7 +102,7 @@ export class TopicUnavailableError extends Error {
 
 /**
  * Assistant mode (SPEC.md §16): who answers the learner. The verified topics (on the phone), or the
- * assistant server (Google Search). The server keeps the AI key; the phone never sees it.
+ * assistant server (Gemini; Google Search when switched on). The server keeps the AI key; the phone never sees it.
  * A failure rejects with an Error whose message can be said aloud.
  */
 export interface AssistantApi {
