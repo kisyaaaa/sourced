@@ -11,6 +11,13 @@
       "icon": "./assets/images/icon.png"
     },
     "android": {
+      "package": "com.kolmakova.sourced",
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#FBF4E6",
         "foregroundImage": "./assets/images/adaptive-icon.png"
@@ -37,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "182a7650-edf1-412a-88d3-2e49bf0b78c2"
+      }
+    },
+    "owner": "kisyaaaa"
   }
 }

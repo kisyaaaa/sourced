@@ -10,6 +10,24 @@ shows the source and the exact supporting quote.
 Season 1 has 13 topics (days 1–13). Each learner's season starts when the app is first opened: day 1 opens that day
 (00:00, Ho Chi Minh City time) and one new topic opens each following day. Past topics never close.
 
+## Install on Android (APK)
+
+`Sourced.apk` (handed in with the report) installs on Android 7.0 or later: copy it to the phone, open it and allow the
+install when Android asks. It already holds the public Firebase web config and the assistant address, so it needs no
+computer, and its demo tools are on (see below). It is built in the cloud by EAS Build, on Expo's free plan:
+
+```bash
+npx eas-cli build --platform android --profile preview   # needs a free Expo account; prints the APK's link
+```
+
+`eas.json` holds that profile and turns the demo tools on; `.easignore` sends `.env` (public values only) but never the
+service-account key or the server. There is no iPhone build (it needs a paid Apple Developer account): on an iPhone,
+run the app with Expo Go as below.
+
+The APK was tested on an Android 15 emulator (14 December 2026): every screen, the quiz, offline mode, the daily
+reminder and the assistant worked; YouTube playback and haptics could not be confirmed there. It has not been tried on
+a real Android phone.
+
 ## Run it
 
 Requirements: Node 22.13 or later (Expo SDK 58 does not run on Node 20), the Expo Go app on a phone (same Wi-Fi as the
@@ -35,8 +53,8 @@ topics only.
 | `npm run images` | Rebuilds `src/ui/topicImages.ts` from `content/images/manifest.json` |
 | `cd server && npx wrangler deploy` | Deploys the assistant server (Cloudflare Worker); see `server/README.md` |
 
-Demo tools (development builds only): long-press the version number in **Settings** to shift the date by days;
-**Settings → Developer** has the design gallery and a "+300 XP" button to show a level-up.
+Demo tools (Expo Go and the grader's APK): long-press the version number in **Settings** to shift the date by days;
+**Settings → Demo tools** has the design gallery and a "+300 XP" button to show a level-up.
 
 ## Architecture — three layers
 
@@ -96,8 +114,8 @@ avatars) and one of the phone's voices; the companion speaks one sentence at a t
 - **Free only.** No billing account: a used-up quota returns an error, never a bill. Only the last 3 questions are sent
   (never the answers, a name or the progress); the server stores nothing.
 - **Not listening.** Speech recognition is not available in Expo Go and needs a development build. An iPhone build
-  needs a paid Apple Developer account (excluded: the project stays free), and no Android phone was available to build
-  and test on, so listening was not built (`SPEC.md` M8). The learner taps the buttons, or types when parked.
+  needs a paid Apple Developer account (excluded: the project stays free), and no Android phone was available to test
+  on, so listening was not built (`SPEC.md` M8). The learner taps the buttons, or types when parked.
 
 ## Sources policy
 

@@ -42,7 +42,7 @@ export function SettingsScreen() {
 
   const debugXp = async () => {
     const g = await useCases.addDebugXp(300);
-    toast.show(`+${g.xp} XP (dev)`);
+    toast.show(`+${g.xp} XP (demo)`);
     if (g.leveledUp) setLevelUp(g.levelAfter);
   };
 
@@ -55,8 +55,8 @@ export function SettingsScreen() {
         <ReminderCard onMessage={toast.show} />
         <Card title="Assistant mode">
           <AppText muted>
-            For when you can&apos;t look at the screen: your companion reads the verified topics aloud,
-            with their sources.
+            For when you can&apos;t look at the screen: your companion reads the verified topics
+            aloud, with their sources.
           </AppText>
           <PillButton
             label="Open assistant mode"
@@ -102,8 +102,8 @@ export function SettingsScreen() {
             and reference works. Wikipedia, blogs and social media are never used as sources.
           </AppText>
         </Card>
-        {__DEV__ ? (
-          <Card title="Developer">
+        {useCases.demoTools ? (
+          <Card title="Demo tools">
             <PillButton
               label="Design gallery"
               icon={Palette}
@@ -114,9 +114,9 @@ export function SettingsScreen() {
           </Card>
         ) : null}
         <Pressable
-          onLongPress={__DEV__ ? () => setDateShift(true) : undefined}
-          accessibilityRole={__DEV__ ? 'button' : 'text'}
-          accessibilityHint={__DEV__ ? 'Long press to change the demo date' : undefined}
+          onLongPress={useCases.demoTools ? () => setDateShift(true) : undefined}
+          accessibilityRole={useCases.demoTools ? 'button' : 'text'}
+          accessibilityHint={useCases.demoTools ? 'Long press to change the demo date' : undefined}
           style={styles.version}
         >
           <AppText variant="caption" muted>

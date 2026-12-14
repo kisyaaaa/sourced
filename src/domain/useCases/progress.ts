@@ -150,7 +150,7 @@ export function summarize(data: ProgressData, now: Date): ProgressSummary {
   };
 }
 
-/** Dev-only: add XP to test the level-up modal. */
+/** Demo tool: add XP to show the level-up modal. */
 export async function addDebugXp(
   deps: ProgressDeps,
   xp: number,
