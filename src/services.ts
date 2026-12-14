@@ -2,15 +2,16 @@
  * Composition root: the only place that connects the domain (use cases) to the data layer.
  * The UI imports use cases from here, never from src/data.
  */
-import { appStateStore, clock } from '@/data/appStateStore';
+import { appStateStore, assistantSettingsStore, clock } from '@/data/appStateStore';
 import { topicCache } from '@/data/cache';
 import { expoNotifier, installNotificationHandler, subscribeToReminderTaps } from '@/data/notifier';
 import { reportQueue } from '@/data/reportQueue';
+import { expoSpeaker } from '@/data/speaker';
 import { firestoreTopicSource } from '@/data/topicRepository';
 import { asyncStorageProgressStore } from '@/data/progressStore';
 import { todayDay } from '@/domain/calendar';
 import { localDate } from '@/domain/dates';
-import type { ActionKind } from '@/domain/ports';
+import type { ActionKind, AssistantSettings } from '@/domain/ports';
 import type { Topic } from '@/domain/types';
 import {
   addDebugXp,
@@ -26,6 +27,12 @@ import {
   refreshReminder,
   setReminder,
 } from '@/domain/useCases/reminder';
+import {
+  createTopicAssistant,
+  getAssistantSettings,
+  listVoices,
+  saveAssistantSettings,
+} from '@/domain/useCases/assistant';
 import { reportError } from '@/domain/useCases/report';
 import { getArchive, getToday, openTopic } from '@/domain/useCases/topics';
 
@@ -80,4 +87,13 @@ export const useCases = {
   reportError: (day: number, path: string, message: string) =>
     reportError(deps, day, path, message),
   flushReports: () => reportQueue.flush(),
+  // Assistant mode (SPEC.md §16)
+  /** A new conversation with the companion (answers from the verified topics). */
+  newAssistant: () => createTopicAssistant(deps, () => clock.now()),
+  speak: (text: string, voice: string | null) => expoSpeaker.speak(text, voice),
+  stopSpeaking: () => expoSpeaker.stop(),
+  listVoices: () => listVoices(expoSpeaker),
+  getAssistantSettings: () => getAssistantSettings(assistantSettingsStore),
+  saveAssistantSettings: (change: Pick<AssistantSettings, 'avatar' | 'voice'>) =>
+    saveAssistantSettings(assistantSettingsStore, change),
 };

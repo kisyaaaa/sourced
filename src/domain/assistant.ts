@@ -31,12 +31,15 @@ export type AssistantState = {
 };
 
 export type AssistantEvent =
-  | { type: 'start' }
+  /** With a greeting, the assistant speaks first (SPEC.md §16.1: "Hey, how are you today?"). */
+  | { type: 'start'; greeting?: string }
   | { type: 'heard'; text: string }
   | { type: 'replied'; text: string; sources: AssistantSource[] }
   | { type: 'spoken' }
   | { type: 'failed'; message: string }
   | { type: 'retry' }
+  /** Say the last answer again, without a new request (AC11.3). */
+  | { type: 'repeat' }
   | { type: 'stop' };
 
 /** Spoken commands handled on the phone, without calling the server. */
@@ -67,7 +70,14 @@ export function keepTrusted(sources: AssistantSource[]): AssistantSource[] {
 export function assistantReducer(state: AssistantState, event: AssistantEvent): AssistantState {
   switch (event.type) {
     case 'start':
-      return state.phase === 'idle' ? { ...state, phase: 'listening', error: null } : state;
+      if (state.phase !== 'idle') return state;
+      return event.greeting
+        ? {
+            phase: 'speaking',
+            error: null,
+            turns: [...state.turns, { role: 'assistant', text: event.greeting }],
+          }
+        : { ...state, phase: 'listening', error: null };
     case 'heard': {
       if (state.phase !== 'listening') return state;
       const text = event.text.trim();
@@ -94,6 +104,10 @@ export function assistantReducer(state: AssistantState, event: AssistantEvent): 
       return state.phase === 'idle' ? state : { ...state, phase: 'error', error: event.message };
     case 'retry':
       return state.phase === 'error' ? { ...state, phase: 'listening', error: null } : state;
+    case 'repeat':
+      return (state.phase === 'listening' || state.phase === 'speaking') && lastReply(state)
+        ? { ...state, phase: 'speaking' }
+        : state;
     case 'stop':
       return { ...state, phase: 'idle', error: null };
   }
@@ -109,10 +123,37 @@ export function turnsToSend(state: AssistantState): AssistantTurn[] {
   return state.turns.slice(-MAX_TURNS_SENT);
 }
 
+/** Publisher name as it is said aloud: without the details in brackets. */
+export function spokenPublisher(publisher: string): string {
+  return publisher.replace(/\s*\([^)]*\)/g, '').trim();
+}
+
 /** How a reply is read aloud: the answer, then where it comes from. */
 export function spokenReply(turn: AssistantTurn): string {
   const sources = turn.sources ?? [];
   if (sources.length === 0) return turn.text;
-  const names = [...new Set(sources.map((s) => s.publisher))].slice(0, 2);
+  const names = [...new Set(sources.map((s) => spokenPublisher(s.publisher)))].slice(0, 2);
   return `${turn.text} Source: ${names.join(' and ')}.`;
+}
+
+/** What the companion says when the mode starts. */
+export function greeting(companionName: string): string {
+  return `Hey, how are you today? I'm ${companionName}. Ask me for something fun, and I'll tell you about a topic where every fact has a source.`;
+}
+
+/** A text-to-speech voice installed on the phone. */
+export type VoiceOption = { id: string; name: string; language: string };
+
+/** Voices offered in the companion picker: English only, one per name, US and UK first, at most `max`. */
+export function chooseVoices(all: VoiceOption[], max = 4): VoiceOption[] {
+  const rank = (v: VoiceOption) => {
+    const lang = v.language.toLowerCase().replace('_', '-');
+    return lang === 'en-us' ? 0 : lang === 'en-gb' ? 1 : 2;
+  };
+  const seen = new Set<string>();
+  return all
+    .filter((v) => /^en([-_]|$)/i.test(v.language))
+    .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name))
+    .filter((v) => (seen.has(v.name) ? false : (seen.add(v.name), true)))
+    .slice(0, max);
 }

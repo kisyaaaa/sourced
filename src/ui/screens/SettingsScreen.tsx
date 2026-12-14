@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { Flag, Palette, Trash2, Zap } from 'lucide-react-native';
+import { Flag, Headphones, Palette, Trash2, UserRound, Zap } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
@@ -53,6 +53,23 @@ export function SettingsScreen() {
           Settings
         </AppText>
         <ReminderCard onMessage={toast.show} />
+        <Card title="Assistant mode">
+          <AppText muted>
+            For when you can&apos;t look at the screen: your companion reads the verified topics aloud,
+            with their sources.
+          </AppText>
+          <PillButton
+            label="Open assistant mode"
+            icon={Headphones}
+            onPress={() => router.push('/assistant')}
+          />
+          <PillButton
+            label="Change companion and voice"
+            icon={UserRound}
+            variant="secondary"
+            onPress={() => router.push('/companion')}
+          />
+        </Card>
         <Card title="Your progress">
           <AppText muted>
             Your progress is stored on this phone only. Deleting the app deletes your progress.

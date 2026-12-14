@@ -366,6 +366,7 @@ service cloud.firestore {
 
 ### 10.2 Local storage (AsyncStorage, JSON)
 - `cache:v2:topic:{day}` (v2 since the renumbering) for today + last 10 open topics; refresh when online and the app comes to foreground.
+- `settings:assistant` → `{ avatar: 'luna'|'pip'|'sprout'|'mochi', voice: string|null, chosen: boolean }` (assistant mode).
 - `progress:v1` → `{ actions: {[day]: {summary, facts, video, deepDive}}, quizAttempts: {[day]: [{at, answers, score}]}, completionDates: string[], xpEvents: {at, day, kind, xp}[], garden: Plant[] }` (`Plant` in `DESIGN.md` §4.2).
 - Topic images are bundled in the app (`content/images/`, `DESIGN.md` §5), not stored in Firestore.
 - Firebase JS SDK has no persistent offline cache in React Native → our own cache above is the offline strategy.
@@ -458,10 +459,18 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
 - **M8 — Voice on the phone:** development build (EAS, free), `expo-speech` (speak) + `expo-speech-recognition` (listen),
   mode switch button, a fake `AssistantApi` that answers from the 13 verified topics. *Test: say "something fun" → it
   answers aloud; say "stop".*
+  **Part 1 done 2026-12-14 (works in Expo Go):** `expo-speech` adapter (`src/data/speaker.ts`), the offline companion
+  `src/domain/topicAssistant.ts` + `useCases/assistant.ts` (answers only from the open verified topics, in parts, with
+  their sources), screen `app/assistant.tsx` (SCR-10): greeting, big question buttons (Something fun · Tell me more ·
+  Where's it from? · Repeat), very large Stop, transcript sheet. Headphones button on Today, card in Settings.
+  **Part 2 left:** listening (`expo-speech-recognition`, development build); until then the learner taps the questions.
 - **M9 — Assistant server:** `server/` = Cloudflare Worker holding `ANTHROPIC_API_KEY`; Claude Opus 5.5 with web search;
   every cited page fetched and scored (§16.3); daily request limit. *Test: "I want to learn about the clarinet" → answer
   with a source ≥ 80.* Needs the API account (owner's decision, not yet).
-- **M10 — Avatar:** 3–4 avatars in the DESIGN.md style, states idle / listening / thinking / speaking, voice choice.
+- **M10 — Avatar (done 2026-12-14, web-checked):** 4 companions (Luna, Pip, Sprout, Mochi — `src/ui/companions.ts`,
+  `CompanionAvatar.tsx`) with 4 visibly different states (idle · listening · thinking · speaking, static with Reduce
+  Motion); picker `app/companion.tsx` (SCR-11): companion + the phone's English voices (≤ 4) + "Phone default", sample ▶,
+  shown before the first use and reachable from Settings. *Test: pick a companion and a voice, press ▶, Start.*
 
 ## 14. Quality bar
 - TypeScript strict, no `any` in domain/data; ESLint + Prettier.

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Check, Info, Library, Trophy, WifiOff } from 'lucide-react-native';
+import { Check, Headphones, Info, Library, Trophy, WifiOff } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { readingMinutes } from '@/domain/topic';
@@ -42,6 +42,11 @@ export function TodayScreen() {
             {formatLongDate(useCases.now())}
           </AppText>
         </View>
+        <IconCircle
+          icon={Headphones}
+          label="Assistant mode: listen instead of reading"
+          onPress={() => router.push('/assistant')}
+        />
         <IconCircle
           icon={Info}
           label="How Sourced works"

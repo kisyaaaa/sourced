@@ -59,7 +59,8 @@ export function looksLikeLoginOrPaywall(url: string): boolean {
 /** A source is used by the assistant only from this score (out of 100). */
 export const TRUST_THRESHOLD = 80;
 
-const TIER_SCORE: Record<Tier, number> = { A: 100, B: 90, C: 80 };
+/** Base score of a whitelisted source. A verified topic source (quote found on the page) keeps it. */
+export const TIER_SCORE: Record<Tier, number> = { A: 100, B: 90, C: 80 };
 
 export type TrustInput = {
   url: string;

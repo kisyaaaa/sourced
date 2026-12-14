@@ -1,7 +1,7 @@
 /**
  * Interfaces the domain depends on; implemented in src/data (and by fakes in tests).
  */
-import type { AssistantSource, AssistantTurn } from './assistant';
+import type { AssistantSource, AssistantTurn, VoiceOption } from './assistant';
 import type { Plant } from './garden';
 import type { Topic } from './types';
 
@@ -106,10 +106,26 @@ export interface AssistantApi {
   reply(turns: AssistantTurn[]): Promise<{ text: string; sources: AssistantSource[] }>;
 }
 
-/** Text-to-speech. Resolves when the phone has finished speaking (or was stopped). */
+/** Text-to-speech. `speak` resolves when the phone has finished speaking (or was stopped). */
 export interface Speaker {
-  speak(text: string): Promise<void>;
+  /** `voice` = id from voices(); null = the phone's default English voice. */
+  speak(text: string, voice?: string | null): Promise<void>;
   stop(): void;
+  voices(): Promise<VoiceOption[]>;
+}
+
+/** The 4 companions of assistant mode (FR-18); their look lives in src/ui/companions.ts. */
+export const AVATARS = ['luna', 'pip', 'sprout', 'mochi'] as const;
+export type AvatarId = (typeof AVATARS)[number];
+
+/** Chosen companion, stored on the phone (`settings:assistant`). `chosen` = the picker was used once. */
+export type AssistantSettings = { avatar: AvatarId; voice: string | null; chosen: boolean };
+
+export const DEFAULT_ASSISTANT: AssistantSettings = { avatar: 'luna', voice: null, chosen: false };
+
+export interface AssistantSettingsStore {
+  get(): Promise<AssistantSettings>;
+  set(settings: AssistantSettings): Promise<void>;
 }
 
 /** Speech-to-text. Resolves with what the person said ('' if nothing was heard). */

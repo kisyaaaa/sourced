@@ -1,0 +1,66 @@
+/**
+ * Assistant mode use cases (SPEC.md §16). Until the assistant server exists (milestone M9), the
+ * companion answers from the verified topics that are open (offline: the ones saved on the phone).
+ */
+import { chooseVoices, type VoiceOption } from '../assistant';
+import { isOpen } from '../calendar';
+import type {
+  AssistantApi,
+  AssistantSettings,
+  AssistantSettingsStore,
+  Speaker,
+  TopicSource,
+} from '../ports';
+import { freshMemory, replyFromTopics } from '../topicAssistant';
+import type { Topic } from '../types';
+
+export type AssistantDeps = { topics: TopicSource };
+
+/** One conversation: a new companion keeps its own memory of what it has already told. */
+export function createTopicAssistant(
+  deps: AssistantDeps,
+  now: () => Date,
+  random: () => number = Math.random,
+): AssistantApi {
+  let memory = freshMemory();
+  let topics: Topic[] | null = null;
+  return {
+    async reply(turns) {
+      if (!topics || topics.length === 0) {
+        const at = now();
+        topics = (await deps.topics.listPublished(at)).filter((t) => isOpen(t.day, at));
+      }
+      if (topics.length === 0) {
+        throw new Error(
+          'No topic is saved on this phone yet. Connect to the internet once, then retry.',
+        );
+      }
+      const lastUser = [...turns].reverse().find((t) => t.role === 'user');
+      const r = replyFromTopics(topics, lastUser?.text ?? '', memory, (n) =>
+        Math.min(n - 1, Math.floor(random() * n)),
+      );
+      memory = r.memory;
+      return { text: r.text, sources: r.sources };
+    },
+  };
+}
+
+/** Voices for the companion picker (English, at most 4). Never throws: no voice list → []. */
+export async function listVoices(speaker: Speaker): Promise<VoiceOption[]> {
+  try {
+    return chooseVoices(await speaker.voices());
+  } catch {
+    return [];
+  }
+}
+
+export function getAssistantSettings(store: AssistantSettingsStore): Promise<AssistantSettings> {
+  return store.get();
+}
+
+export function saveAssistantSettings(
+  store: AssistantSettingsStore,
+  change: Pick<AssistantSettings, 'avatar' | 'voice'>,
+): Promise<void> {
+  return store.set({ ...change, chosen: true });
+}
