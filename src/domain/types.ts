@@ -1,2 +1,2 @@
-export type { Category, Citation, Claim, QuizQuestion, Source, Topic } from '@content/schema';
-export { CATEGORIES, MAX_DAY } from '@content/schema';
+export type { Category, Claim, QuizQuestion, Source, Topic } from '@content/schema';
+export { CATEGORIES } from '@content/schema';

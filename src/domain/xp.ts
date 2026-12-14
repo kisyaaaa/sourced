@@ -6,10 +6,6 @@ export function totalXp(data: Pick<ProgressData, 'xpEvents'>): number {
   return data.xpEvents.reduce((sum, e) => sum + e.xp, 0);
 }
 
-export function xpForDay(data: Pick<ProgressData, 'xpEvents'>, day: number): number {
-  return data.xpEvents.filter((e) => e.day === day).reduce((sum, e) => sum + e.xp, 0);
-}
-
 /** XP event for an action, or null if this action already paid for this topic. */
 export function actionXp(
   data: ProgressData,

@@ -5,9 +5,9 @@ import {
   greeting,
   initialAssistant,
   lastReply,
-  MAX_TURNS_SENT,
   parseCommand,
   spokenReply,
+  turnsToSend,
 } from '@/domain/assistant';
 import type { AssistantSettings } from '@/domain/ports';
 import { useCases } from '@/services';
@@ -50,7 +50,7 @@ export function useAssistant(settings: AssistantSettings) {
     if (!pending) return;
     let cancelled = false;
     const started = Date.now();
-    api.reply(pending.slice(-MAX_TURNS_SENT)).then(
+    api.reply(turnsToSend(pending)).then(
       async (r) => {
         await wait(MIN_THINKING_MS - (Date.now() - started));
         if (!cancelled) dispatch({ type: 'replied', text: r.text, sources: r.sources, web: r.web });
@@ -95,7 +95,7 @@ export function useAssistant(settings: AssistantSettings) {
     dispatch({ type: 'repeat' });
   };
 
-  /** What the learner says: a button, a typed question, later speech recognition (M8 part 2). */
+  /** What the learner asks: a button or a typed question (speech recognition was not built). */
   const ask = (text: string) => {
     const command = parseCommand(text);
     if (command === 'stop') return stop();

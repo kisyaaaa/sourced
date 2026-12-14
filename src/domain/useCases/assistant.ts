@@ -1,7 +1,7 @@
 /**
  * Assistant mode use cases (SPEC.md §16). The companion answers from the verified topics that are
- * open (offline: the ones saved on the phone); other questions go to Google Search through the
- * assistant server (milestone M9), when it is set up.
+ * open (offline: the ones saved on the phone); other questions get an AI answer from the assistant
+ * server (milestone M9), when it is set up: from the model's memory, or with Google Search if it is switched on.
  */
 import { chooseVoices, speechParts, type VoiceOption } from '../assistant';
 import { SPEECH } from '../config';
@@ -48,7 +48,7 @@ export function createTopicAssistant(
       if (!topics || topics.length === 0) {
         const at = now();
         const start = await deps.seasonStart();
-        topics = (await deps.topics.listPublished(at)).filter((t) => isOpen(t.day, at, start));
+        topics = (await deps.topics.listPublished()).filter((t) => isOpen(t.day, at, start));
       }
       const lastUser = [...turns].reverse().find((t) => t.role === 'user');
       const lastAnswer = [...turns].reverse().find((t) => t.role === 'assistant');

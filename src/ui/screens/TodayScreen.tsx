@@ -20,7 +20,7 @@ import { Scallop } from '@/ui/components/Shape';
 import { Skeleton } from '@/ui/components/Skeleton';
 import { StatTile } from '@/ui/components/StatTile';
 import { TopicImage } from '@/ui/components/TopicImage';
-import { formatDay, formatLongDate } from '@/ui/format';
+import { formatDay, formatLongDate, weekdayInitial } from '@/ui/format';
 import { useProgress } from '@/ui/hooks/useProgress';
 import { useToday } from '@/ui/hooks/useTopic';
 import { categoryColors, colors, radius, space } from '@/ui/theme';
@@ -145,8 +145,6 @@ function Hero({ result, done }: { result: TodayResult; done: number[] }) {
   );
 }
 
-const WEEKDAY = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-
 function Stats({ summary }: { summary: ProgressSummary }) {
   const { level, streak, week, garden, doneDays } = summary;
   return (
@@ -174,7 +172,7 @@ function Stats({ summary }: { summary: ProgressSummary }) {
           <View style={styles.weekLabels} importantForAccessibility="no-hide-descendants">
             {week.map((d) => (
               <AppText key={d.date} variant="caption" style={styles.weekLabel}>
-                {WEEKDAY[new Date(`${d.date}T12:00:00`).getDay()]}
+                {weekdayInitial(d.date)}
               </AppText>
             ))}
           </View>

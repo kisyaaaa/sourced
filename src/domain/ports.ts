@@ -30,8 +30,8 @@ export type ProgressData = {
 export interface TopicSource {
   /** Topic for a given day, from cache or network; null if unavailable. */
   getTopic(day: number): Promise<Topic | null>;
-  /** All topics already published at `now`. */
-  listPublished(now: Date): Promise<Topic[]>;
+  /** Topics the server has already published (its rules use the real time), newest first; cached ones offline. */
+  listPublished(): Promise<Topic[]>;
 }
 
 export interface ProgressStore {
@@ -133,10 +133,4 @@ export const DEFAULT_ASSISTANT: AssistantSettings = { avatar: 'luna', voice: nul
 export interface AssistantSettingsStore {
   get(): Promise<AssistantSettings>;
   set(settings: AssistantSettings): Promise<void>;
-}
-
-/** Speech-to-text. Resolves with what the person said ('' if nothing was heard). */
-export interface Listener {
-  listen(): Promise<string>;
-  stop(): void;
 }

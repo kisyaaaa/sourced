@@ -6,7 +6,6 @@
  *   next open); not cached → network; offline and not cached → TopicUnavailableError.
  * - listPublished: network first (and refreshes the cache), cached topics when offline.
  */
-import NetInfo from '@react-native-community/netinfo';
 import { topicSchema } from '@content/schema';
 import {
   Timestamp,
@@ -27,6 +26,7 @@ import type { Topic } from '@/domain/types';
 
 import { topicCache } from './cache';
 import { firestore } from './firebase';
+import { isOnline } from './network';
 
 const TIMEOUT_MS = 8000;
 /**
@@ -41,11 +41,6 @@ function withTimeout<T>(p: Promise<T>): Promise<T> {
     p,
     new Promise<T>((_, reject) => setTimeout(() => reject(new Error('timeout')), TIMEOUT_MS)),
   ]);
-}
-
-async function online(): Promise<boolean> {
-  const s = await NetInfo.fetch();
-  return s.isConnected !== false && s.isInternetReachable !== false;
 }
 
 function toTopic(data: unknown): Topic | null {
@@ -76,12 +71,12 @@ export const firestoreTopicSource: TopicSource = {
     const cached = await topicCache.get(day);
     if (cached) {
       // Refresh in the background; failures are fine (we already have a copy).
-      online()
+      isOnline()
         .then((ok) => (ok ? fetchTopic(day) : null))
         .catch(() => undefined);
       return cached;
     }
-    if (!(await online())) throw new TopicUnavailableError();
+    if (!(await isOnline())) throw new TopicUnavailableError();
     try {
       return await fetchTopic(day);
     } catch {
@@ -90,7 +85,7 @@ export const firestoreTopicSource: TopicSource = {
   },
 
   async listPublished() {
-    if (await online()) {
+    if (await isOnline()) {
       try {
         const bound = Timestamp.fromMillis(Date.now() - CLOCK_MARGIN_MS);
         const snap = await withTimeout(

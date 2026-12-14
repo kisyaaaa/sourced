@@ -138,8 +138,8 @@ Computer Science and Engineering, Dr. Phan Tran Minh Khue. The project must visi
 **The look of every screen, the Garden and the topic images are specified in `DESIGN.md` (same folder), which
 replaces §11 below.**
 
-1. **Onboarding (first launch, 3 cards):** what Sourced is · "Every fact has a source — tap the numbers" · "Day 1 starts
-   today, one new topic every day" → Start.
+1. **Onboarding (first launch, 3 cards):** what Sourced is · "Every fact has a source — tap the numbers" · "Day 1 opens
+   the day you start, then one new topic every day" → Start.
 2. **Today:** header (date, streak icon + count, level chip); topic card (category label, title, hook,
    reading time, status). Tap → Topic.
 3. **Topic (`/topic/[day]`):** title + category · hook · summary with citation numbers · "Did you know?" (3 cards,
@@ -462,8 +462,12 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   *Test: set the reminder 2 min ahead; tap → today's topic; watch 70 % → XP.*
 - **M6 — Polish, tests, usability:** all states, a11y pass, README (run, architecture diagram, screenshots, sources
   policy, limitations), usability test with 5 classmates (time to finish a topic, quiz completion, citation taps).
+  **Usability test not run (2026-12-14):** the app runs only through Expo Go from the owner's computer (no installable
+  build) and the classes ended first; a heuristic review against Nielsen's heuristics stands in for it (report §10.3).
 - **M7 — Assistant logic (done 2026-12-04):** `src/domain/sourceTrust.ts` (trust score, shared with the validator) and
   `src/domain/assistant.ts` (conversation state machine), ports `AssistantApi` · `Speaker` · `Listener`, Jest tests.
+  *Cleanup before hand-in (2026-12-14):* the `Listener` port (listening not built) and `scoreSource()` (the full formula of
+  §16.3, never called once Google Search results could not be scored) were removed as unused code.
 - **M8 — Voice on the phone:** development build (EAS; **an iPhone build needs a paid Apple Developer account** — Expo docs,
   read 2026-12-14 — and the owner has no Android phone, so listening is **not built**: see Part 2 below),
   `expo-speech` (speak) + `expo-speech-recognition` (listen),
@@ -532,24 +536,26 @@ is hands-free and eyes-free. It also helps people with low vision (Chapter 2 acc
 ### 16.2 Architecture (three layers kept)
 - Domain: `assistant.ts` state machine (idle → listening → thinking → speaking → listening; error → retry; stop from
   anywhere), `sourceTrust.ts`. Pure TS, tested.
-- Data: `Speaker` (expo-speech), `Listener` (expo-speech-recognition — not in Expo Go, needs a development build),
-  `AssistantApi` (HTTPS call to our server).
+- Data: `Speaker` (expo-speech) and `AssistantApi` (HTTPS call to our server). A `Listener` (expo-speech-recognition —
+  not in Expo Go, needs a development build) was designed but not built (M8 part 2).
 - Server (`server/`, Cloudflare Worker, free tier): holds the API key (never in the app), calls Gemini 3.5 Flash-Lite
   (free tier, model set in `wrangler.toml`), without Google Search since 2026-12-14 (not free for new accounts; see M9),
   and returns its answer (with search "on": also its links and Google's Search Suggestions, as Google gave them).
   Nothing is stored. Only the server knows the provider: the app talks
   to the `AssistantApi` port. Routing (`routeQuestion`): buttons, short requests and questions naming an open topic →
-  verified topics; any other question → Google Search.
+  verified topics; any other question → the assistant server (AI answer).
 
 ### 16.3 Source trust score (0–100, keep ≥ 80)
 Whitelist tier A 100 · B 90 · C 80; else government/international 70, university 65, other 40. Quote found on the
 page: +15 for a site outside the whitelist; quote not found −40; page not checked −20; login/paywall −30; not https −10.
+*Built today (2026-12-14):* only the tier part. The companion's sources come from verified topics and keep their tier
+score (`TIER_SCORE`, all ≥ 80); the full formula was removed as unused (see M7).
 Daily topics keep the stricter rule of §9 (whitelist + exact quote = 100 %). Assistant answers are always presented as
 AI answers, never as verified topics.
 **Google Search answers are not scored** (decided 2026-12-14): Google's terms for Grounding with Google Search forbid
 modifying, filtering or analysing grounded results and require showing Google's Search Suggestions with them. They are
 announced aloud ("Here is what Google Search found."), labelled "AI answer · Google Search · not verified" in the
-transcript, and shown with their links and suggestions unchanged. The trust score stays in the validator.
+transcript, and shown with their links and suggestions unchanged.
 
 ### 16.4 Limits
 - Free only: the Gemini free tier has a daily quota (the server caps requests below it) and may change; free-tier

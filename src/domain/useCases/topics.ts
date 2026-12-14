@@ -49,7 +49,7 @@ export type Archive = {
 };
 
 export async function getArchive(deps: TopicDeps, now: Date, start: string): Promise<Archive> {
-  const list = await deps.topics.listPublished(now);
+  const list = await deps.topics.listPublished();
   return {
     topics: list.filter((t) => isOpen(t.day, now, start)).sort((a, b) => b.day - a.day),
     upcoming: upcomingDays(now, start, 3).map((day) => ({ day, opensOn: openDate(day, start) })),

@@ -23,6 +23,11 @@ export function formatFullDate(iso: string): string {
   });
 }
 
+/** "M" for a Monday: the weekday initial of a YYYY-MM-DD date (for the week of dots). */
+export function weekdayInitial(isoDate: string): string {
+  return ['S', 'M', 'T', 'W', 'T', 'F', 'S'][new Date(`${isoDate}T12:00:00`).getDay()] ?? '';
+}
+
 /** "19:00" (24-hour clock, as used in Vietnam and Switzerland). */
 export function formatTime(hour: number, minute: number): string {
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;

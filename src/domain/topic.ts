@@ -1,4 +1,6 @@
 /** Pure helpers about a topic's content (numbering of citations, reading time). */
+import { wordCount } from '@content/schema';
+
 import type { Claim, Source, Topic } from './types';
 
 /** Citation number shown to the reader = position of the source in sources[] + 1. */
@@ -17,12 +19,10 @@ export function claimSourceIds(claim: Claim): string[] {
 
 const WORDS_PER_MINUTE = 200;
 
-const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
-
 /** Reading time of hook + summary + facts, in whole minutes (≥ 1). */
 export function readingMinutes(topic: Topic): number {
   const total = [topic.hook, ...topic.summary, ...topic.facts].reduce(
-    (sum, c) => sum + words(c.text),
+    (sum, c) => sum + wordCount(c.text),
     0,
   );
   return Math.max(1, Math.round(total / WORDS_PER_MINUTE));

@@ -10,7 +10,10 @@
  *   onBlack on black 18.9 · accent on bg 4.0 (decorative / bold ≥ 24 px only, never body text)
  */
 
-export type CategoryId = 'science' | 'history' | 'arts' | 'society' | 'technology' | 'planet';
+import type { Category } from '@/domain/types';
+
+/** The six categories of the content schema. */
+export type CategoryId = Category;
 
 export const colors = {
   bg: '#FBF4E6',
@@ -59,16 +62,6 @@ export const categoryColors: Record<
   technology: { pastel: colors.mint, deep: colors.mintDeep, pastelName: 'mint' },
   planet: { pastel: colors.sage, deep: colors.sageDeep, pastelName: 'sage' },
 };
-
-/** Surfaces where inkMuted keeps ≥ 4.5:1. */
-export const mutedSafe = new Set<string>([
-  colors.bg,
-  colors.paper,
-  colors.butter,
-  colors.lavender,
-  colors.peach,
-  colors.mint,
-]);
 
 /** Font family names as registered by useFonts() in app/_layout.tsx. */
 export const fonts = {

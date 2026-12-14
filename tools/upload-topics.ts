@@ -17,33 +17,15 @@ import { Timestamp, getFirestore } from 'firebase-admin/firestore';
 
 import { topicSchema } from '../content/schema';
 import { publishAt } from '../src/domain/calendar';
+import { root, serviceAccountPath } from './lib/serviceAccount';
 
-const root = path.join(__dirname, '..');
 const topicsDir = path.join(root, 'content', 'topics');
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const prune = args.includes('--prune');
 
-function readEnv(): Record<string, string> {
-  const file = path.join(root, '.env');
-  if (!fs.existsSync(file)) return {};
-  return Object.fromEntries(
-    fs
-      .readFileSync(file, 'utf8')
-      .split(/\r?\n/)
-      .map((l) => l.match(/^([A-Z0-9_]+)=(.*)$/))
-      .filter((m): m is RegExpMatchArray => m !== null)
-      .map((m) => [m[1] ?? '', m[2] ?? '']),
-  );
-}
-
 async function main() {
-  const env = readEnv();
-  const keyPath = path.resolve(
-    root,
-    env.FIREBASE_SERVICE_ACCOUNT_PATH ?? './secrets/firebase-service-account.json',
-  );
-  if (!fs.existsSync(keyPath)) throw new Error(`Service-account key not found: ${keyPath}`);
+  const keyPath = serviceAccountPath();
 
   const toUpload: { day: number; file: string; data: Record<string, unknown> }[] = [];
   const skipped: string[] = [];

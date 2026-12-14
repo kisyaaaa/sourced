@@ -2,9 +2,9 @@
  * Pure, network-free checks used by tools/validate-topics.ts (SPEC.md §9 step 3).
  * Kept separate so they can be unit-tested.
  */
-import { topicSchema, wordCount, type Topic } from '../../content/schema';
+import { topicSchema, type Topic } from '../../content/schema';
 
-// Shared with the assistant server: the source rules live in the domain layer.
+// The source rules live in the domain layer (also used by the companion).
 import {
   looksLikeLoginOrPaywall,
   normalizeText,
@@ -61,11 +61,6 @@ export function mechanicalChecks(
   const expected = `day-${String(t.day).padStart(2, '0')}-${t.slug}.json`;
   if (file !== expected) {
     issues.push({ file, path: '(file)', reason: `file name should be ${expected}` });
-  }
-
-  const words = t.summary.reduce((n, c) => n + wordCount(c.text), 0);
-  if (words < 150 || words > 200) {
-    issues.push({ file, path: 'summary', reason: `${words} words (150-200)` });
   }
 
   const publishers = new Set(t.sources.map((s) => s.publisher));

@@ -1,4 +1,4 @@
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 /**
  * Decorative shapes (DESIGN.md §2) — paths from the art batch (assets/shapes/*.svg, viewBox 200),
@@ -14,7 +14,7 @@ export const SHAPE_PATHS = {
     'M81.8 74.9 C58.8 29.3 141.2 29.3 118.2 74.9 C154.5 39.0 180.0 117.4 129.5 109.6 C174.9 133.0 108.2 181.4 100.0 131.0 C91.8 181.4 25.1 133.0 70.5 109.6 C20.0 117.4 45.5 39.0 81.8 74.9 Z',
 } as const;
 
-function ShapeSvg({ color, size = 120, rotate = 0, d }: ShapeProps & { d: string | null }) {
+function ShapeSvg({ color, size = 120, rotate = 0, d }: ShapeProps & { d: string }) {
   return (
     <Svg
       width={size}
@@ -24,7 +24,7 @@ function ShapeSvg({ color, size = 120, rotate = 0, d }: ShapeProps & { d: string
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >
-      {d ? <Path d={d} fill={color} /> : <Circle cx={100} cy={100} r={88} fill={color} />}
+      <Path d={d} fill={color} />
     </Svg>
   );
 }
@@ -41,8 +41,4 @@ export function Scallop(props: ShapeProps) {
 /** 5-lobe flower. */
 export function Flower(props: ShapeProps) {
   return <ShapeSvg {...props} d={SHAPE_PATHS.flower} />;
-}
-
-export function CircleShape(props: ShapeProps) {
-  return <ShapeSvg {...props} d={null} />;
 }

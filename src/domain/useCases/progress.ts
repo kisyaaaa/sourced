@@ -1,9 +1,10 @@
 /** Progress use cases: record actions, submit a quiz, read the progress summary. */
-import { PASS_SCORE, SEASON_CATEGORY_COUNTS, XP } from '../config';
+import { PASS_SCORE, QUIZ_LENGTH, SEASON_CATEGORY_COUNTS, XP } from '../config';
 import { localDate } from '../dates';
 import { categoryFor, plantFromQuiz, type Plant, type PlantChange } from '../garden';
-import { levelFor, type LevelInfo } from '../levels';
+import { crossedLevel, levelFor, type LevelInfo } from '../levels';
 import type { ActionKind, ProgressData, ProgressStore, XpEvent } from '../ports';
+import { scoreAnswers } from '../quiz';
 import { computeStreak, lastDays, type Streak } from '../streak';
 import type { Category, Topic } from '../types';
 import { actionXp, quizXp, totalXp } from '../xp';
@@ -20,9 +21,12 @@ export type XpGain = {
 function gain(before: ProgressData, after: ProgressData): XpGain {
   const b = totalXp(before);
   const a = totalXp(after);
-  const levelBefore = levelFor(b);
-  const levelAfter = levelFor(a);
-  return { xp: a - b, levelBefore, levelAfter, leveledUp: levelAfter.index > levelBefore.index };
+  return {
+    xp: a - b,
+    levelBefore: levelFor(b),
+    levelAfter: levelFor(a),
+    leveledUp: crossedLevel(b, a),
+  };
 }
 
 /** Record a reading action; pays XP once per topic. */
@@ -66,7 +70,7 @@ export async function submitQuiz(
   answers: number[],
   now: Date = new Date(),
 ): Promise<QuizResult> {
-  const score = topic.quiz.reduce((s, q, i) => s + (answers[i] === q.correctIndex ? 1 : 0), 0);
+  const score = scoreAnswers(topic.quiz, answers);
   const at = now.toISOString();
   let before: ProgressData | null = null;
   let events: XpEvent[] = [];
@@ -126,7 +130,7 @@ export function summarize(data: ProgressData, now: Date): ProgressSummary {
   const xp = totalXp(data);
   const today = localDate(now);
   const attempts = Object.values(data.quizAttempts).flat();
-  const answered = attempts.length * 5;
+  const answered = attempts.length * QUIZ_LENGTH;
   const correct = attempts.reduce((s, a) => s + a.score, 0);
   const categories = Object.fromEntries(
     Object.entries(SEASON_CATEGORY_COUNTS).map(([c, total]) => [c, { grown: 0, total }]),

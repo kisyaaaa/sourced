@@ -1,12 +1,12 @@
 # DESIGN.md — Sourced visual design (for the UX/UI implementer)
 
 This file **replaces §11 of `SPEC.md`** and adds two features: the **Garden** (progress) and **topic images**.
-Read it before touching any screen. Answer Thierry in French; code and in-app text in English.
+Read it before touching any screen. Answer Liliana in French; code and in-app text in English.
 
 **Guiding rule: colourful, not complicated.** Pastel colour blocks, big friendly type, rounded shapes, black pill
 buttons. No new navigation, no new data model beyond what is written here, no 3D, no physics, no gestures beyond scroll and tap.
 
-The art direction comes from a reference board Thierry chose (pastel cards on cream, bold geometric sans headlines with an
+The art direction comes from a reference board Liliana chose (pastel cards on cream, bold geometric sans headlines with an
 italic accent word, organic blob and star shapes, black pill buttons, floating black bottom bar). Reproduce its *feel*, not its screens.
 
 ---

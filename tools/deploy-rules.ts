@@ -12,29 +12,10 @@ import path from 'node:path';
 import { cert, initializeApp } from 'firebase-admin/app';
 import { getSecurityRules } from 'firebase-admin/security-rules';
 
-const root = path.join(__dirname, '..');
-
-function readEnv(): Record<string, string> {
-  const file = path.join(root, '.env');
-  if (!fs.existsSync(file)) return {};
-  return Object.fromEntries(
-    fs
-      .readFileSync(file, 'utf8')
-      .split(/\r?\n/)
-      .map((l) => l.match(/^([A-Z0-9_]+)=(.*)$/))
-      .filter((m): m is RegExpMatchArray => m !== null)
-      .map((m) => [m[1] ?? '', m[2] ?? '']),
-  );
-}
+import { root, serviceAccountPath } from './lib/serviceAccount';
 
 async function main() {
-  const env = readEnv();
-  const keyPath = path.resolve(
-    root,
-    env.FIREBASE_SERVICE_ACCOUNT_PATH ?? './secrets/firebase-service-account.json',
-  );
-  if (!fs.existsSync(keyPath)) throw new Error(`Service-account key not found: ${keyPath}`);
-  const key = JSON.parse(fs.readFileSync(keyPath, 'utf8'));
+  const key = JSON.parse(fs.readFileSync(serviceAccountPath(), 'utf8'));
 
   initializeApp({ credential: cert(key), projectId: key.project_id });
   const rules = getSecurityRules();

@@ -4,13 +4,13 @@
  * fields: day, path, message (1–500 chars), createdAt (= server time), appVersion.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import NetInfo from '@react-native-community/netinfo';
 import Constants from 'expo-constants';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 
 import type { ErrorReport, ReportSink } from '@/domain/ports';
 
 import { ensureAnonymousUser, firestore } from './firebase';
+import { isOnline } from './network';
 
 const KEY = 'reports:queue';
 const appVersion = (Constants.expoConfig?.version ?? 'dev').slice(0, 20);
@@ -32,8 +32,7 @@ let flushing: Promise<number> | null = null;
 async function flushOnce(): Promise<number> {
   const queue = await readQueue();
   if (queue.length === 0) return 0;
-  const net = await NetInfo.fetch();
-  if (net.isConnected === false || net.isInternetReachable === false) return queue.length;
+  if (!(await isOnline())) return queue.length;
   try {
     await ensureAnonymousUser();
   } catch {

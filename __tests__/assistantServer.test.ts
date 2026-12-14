@@ -242,7 +242,7 @@ const TOPICS = [
   { day: 3, slug: 'terracotta-army', title: 'The Terracotta Army', category: 'history' },
 ] as unknown as Topic[];
 
-describe('who answers: verified topics or Google Search', () => {
+describe('who answers: verified topics or the assistant server', () => {
   test('buttons and short requests stay on the verified topics', () => {
     for (const q of ['Something fun', 'Tell me more', 'Where is that from?', 'history', 'hello']) {
       expect(routeQuestion(q, TOPICS, false, true)).toBe('topics');
@@ -255,7 +255,7 @@ describe('who answers: verified topics or Google Search', () => {
     ).toBe('topics');
   });
 
-  test('other questions go to Google Search, only when the server is set up', () => {
+  test('other questions go to the assistant server, only when it is set up', () => {
     expect(routeQuestion('I want to learn about the clarinet', TOPICS, false, true)).toBe('web');
     expect(routeQuestion('Teach me about volcanoes', TOPICS, false, true)).toBe('web');
     expect(routeQuestion('Who invented the telephone?', TOPICS, false, true)).toBe('web');
@@ -264,7 +264,7 @@ describe('who answers: verified topics or Google Search', () => {
     );
   });
 
-  test('after a Google answer: "tell me more" searches again, "where is it from" says Google', () => {
+  test('after an AI answer: "tell me more" asks the server again, "where is it from" stays on the phone', () => {
     expect(routeQuestion('Tell me more', TOPICS, true, true)).toBe('web');
     expect(routeQuestion('Where is that from?', TOPICS, true, true)).toBe('web-source');
   });
@@ -313,7 +313,7 @@ describe('who answers: verified topics or Google Search', () => {
   });
 });
 
-describe('a Google answer in the conversation', () => {
+describe('an AI answer in the conversation', () => {
   const source: AssistantSource = { title: 't', publisher: 'p', url: 'https://x.org', score: 10 };
 
   test('kept as returned: no trust filter on it', () => {
@@ -330,7 +330,7 @@ describe('a Google answer in the conversation', () => {
     expect(turn?.sources).toEqual([]);
   });
 
-  test('announced as Google Search, then read without markdown signs', () => {
+  test('announced as an AI answer (as Google Search when it is on), then read without markdown', () => {
     const web = { links: [{ title: 'a', url: 'https://g/a' }], suggestionsHtml: null };
     expect(spokenReply({ role: 'assistant', text: 'It is **loud**.', web })).toBe(
       `${WEB_INTRO} It is loud.`,

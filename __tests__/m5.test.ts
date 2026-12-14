@@ -17,7 +17,7 @@ import {
   setReminder,
 } from '@/domain/useCases/reminder';
 import { REPORT_MAX_CHARS, reportError, reportTargets } from '@/domain/useCases/report';
-import { reconnectListener } from '@/data/reconnect';
+import { reconnectListener } from '@/data/network';
 
 jest.mock('@react-native-community/netinfo', () => ({
   addEventListener: jest.fn(),
