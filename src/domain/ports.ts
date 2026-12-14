@@ -1,7 +1,7 @@
 /**
  * Interfaces the domain depends on; implemented in src/data (and by fakes in tests).
  */
-import type { AssistantSource, AssistantTurn, VoiceOption } from './assistant';
+import type { AssistantReply, AssistantTurn, VoiceOption } from './assistant';
 import type { Plant } from './garden';
 import type { Topic } from './types';
 
@@ -100,10 +100,14 @@ export class TopicUnavailableError extends Error {
   }
 }
 
-/** Assistant mode (SPEC.md §16). The server keeps the AI key; the phone never sees it. */
+/**
+ * Assistant mode (SPEC.md §16): who answers the learner. The verified topics (on the phone), or the
+ * assistant server (Google Search). The server keeps the AI key; the phone never sees it.
+ * A failure rejects with an Error whose message can be said aloud.
+ */
 export interface AssistantApi {
-  /** Next reply for the conversation so far. Sources come back already scored by the server. */
-  reply(turns: AssistantTurn[]): Promise<{ text: string; sources: AssistantSource[] }>;
+  /** Next reply for the conversation so far. */
+  reply(turns: AssistantTurn[]): Promise<AssistantReply>;
 }
 
 /** Text-to-speech. `speak` resolves when the phone has finished speaking (or was stopped). */

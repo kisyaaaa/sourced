@@ -15,11 +15,27 @@ export type AssistantSource = {
   score: number;
 };
 
+/** A link that came with a Google Search answer, exactly as Google gave it (title + URL). */
+export type WebLink = { title: string; url: string };
+
+/**
+ * An answer from Google Search (assistant server, milestone M9). Google's terms for Grounding with
+ * Google Search: the answer is shown and read as Google returned it, together with its Search
+ * Suggestions (`suggestionsHtml`, Google's own HTML); it is never modified, sorted or scored. It is
+ * an AI answer, never a verified topic.
+ */
+export type WebAnswer = { links: WebLink[]; suggestionsHtml: string | null };
+
+/** What the companion answers: verified-topic sources, or (web) a Google Search answer. */
+export type AssistantReply = { text: string; sources: AssistantSource[]; web?: WebAnswer };
+
 export type AssistantTurn = {
   role: 'user' | 'assistant';
   text: string;
   /** Assistant turns only: the sources kept (score ≥ TRUST_THRESHOLD). */
   sources?: AssistantSource[];
+  /** Assistant turns only: the answer came from Google Search (not verified). */
+  web?: WebAnswer;
 };
 
 export type AssistantPhase = 'idle' | 'listening' | 'thinking' | 'speaking' | 'error';
@@ -34,7 +50,7 @@ export type AssistantEvent =
   /** With a greeting, the assistant speaks first (SPEC.md §16.1: "Hey, how are you today?"). */
   | { type: 'start'; greeting?: string }
   | { type: 'heard'; text: string }
-  | { type: 'replied'; text: string; sources: AssistantSource[] }
+  | { type: 'replied'; text: string; sources: AssistantSource[]; web?: WebAnswer }
   | { type: 'spoken' }
   | { type: 'failed'; message: string }
   | { type: 'retry' }
@@ -95,7 +111,10 @@ export function assistantReducer(state: AssistantState, event: AssistantEvent): 
         phase: 'speaking',
         turns: [
           ...state.turns,
-          { role: 'assistant', text: event.text, sources: keepTrusted(event.sources) },
+          event.web
+            ? // Google Search answer: kept as Google returned it (no trust score, no sorting).
+              { role: 'assistant', text: event.text, sources: [], web: event.web }
+            : { role: 'assistant', text: event.text, sources: keepTrusted(event.sources) },
         ],
       };
     case 'spoken':
@@ -128,8 +147,38 @@ export function spokenPublisher(publisher: string): string {
   return publisher.replace(/\s*\([^)]*\)/g, '').trim();
 }
 
-/** How a reply is read aloud: the answer, then where it comes from. */
+/** Said before a Google Search answer, as its own sentence: the answer itself is read unchanged. */
+export const WEB_INTRO = 'Here is what Google Search found.';
+/** Said before an AI answer that came back without any web source. */
+export const WEB_INTRO_NO_LINK = 'Here is an AI answer. I found no source for it.';
+
+/** Why a Google Search answer could not come back. The companion says the message aloud. */
+export type WebSearchFailure = 'not-configured' | 'offline' | 'quota' | 'no-answer' | 'failed';
+
+export const WEB_SEARCH_MESSAGES: Record<WebSearchFailure, string> = {
+  'not-configured':
+    'Google Search is not working on the server yet. Ask me about a verified topic instead.',
+  offline: 'I need an internet connection to search. Ask me about a verified topic instead.',
+  quota:
+    "I've used up today's free Google searches. Ask me about a verified topic, or try again tomorrow.",
+  'no-answer': "I couldn't find an answer to that. Try asking another way.",
+  failed: "The search didn't work this time. Try again, or ask me about a verified topic.",
+};
+
+export function webSearchError(reason: WebSearchFailure): Error {
+  return new Error(WEB_SEARCH_MESSAGES[reason]);
+}
+
+/**
+ * How a reply is read aloud: the answer, then where it comes from. A Google Search answer is
+ * announced first (it is not a verified topic), then read exactly as Google returned it.
+ */
 export function spokenReply(turn: AssistantTurn): string {
+  if (turn.web) {
+    // Markdown signs (*, #, `) are layout, not words: the voice must not read them out.
+    const words = turn.text.replace(/[*#`]+/g, '');
+    return `${turn.web.links.length > 0 ? WEB_INTRO : WEB_INTRO_NO_LINK} ${words}`;
+  }
   const sources = turn.sources ?? [];
   if (sources.length === 0) return turn.text;
   const names = [...new Set(sources.map((s) => spokenPublisher(s.publisher)))].slice(0, 2);

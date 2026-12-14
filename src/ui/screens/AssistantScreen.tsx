@@ -7,15 +7,21 @@ import {
   ExternalLink,
   MessageSquareText,
   RotateCcw,
+  SendHorizontal,
   Sparkles,
   UserRound,
   type LucideIcon,
 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { lastReply, spokenPublisher, type AssistantPhase } from '@/domain/assistant';
+import {
+  lastReply,
+  spokenPublisher,
+  type AssistantPhase,
+  type AssistantTurn,
+} from '@/domain/assistant';
 import type { AssistantSettings } from '@/domain/ports';
 import { useCases } from '@/services';
 import { COMPANIONS } from '@/ui/companions';
@@ -24,11 +30,12 @@ import { Chip } from '@/ui/components/Chip';
 import { CompanionAvatar, type AvatarState } from '@/ui/components/CompanionAvatar';
 import { ErrorState } from '@/ui/components/ErrorState';
 import { IconCircle } from '@/ui/components/IconCircle';
+import { SearchSuggestions } from '@/ui/components/SearchSuggestions';
 import { Sheet } from '@/ui/components/Sheet';
 import { Skeleton } from '@/ui/components/Skeleton';
 import { useFocusAsync } from '@/ui/hooks/useFocusAsync';
 import { useAssistant } from '@/ui/hooks/useAssistant';
-import { colors, radius, size, space, type as typeScale } from '@/ui/theme';
+import { colors, fonts, radius, size, space, type as typeScale } from '@/ui/theme';
 
 const loadSettings = () => useCases.getAssistantSettings();
 
@@ -62,7 +69,7 @@ export function AssistantScreen() {
 const STATUS: Record<AssistantPhase, { title: string; hint: string }> = {
   idle: { title: 'Ready', hint: 'Tap Start. Your companion greets you, then you pick a question.' },
   listening: { title: 'Your turn', hint: 'Tap a question below.' },
-  thinking: { title: 'Thinking…', hint: 'Finding a verified answer.' },
+  thinking: { title: 'Thinking…', hint: 'Looking for an answer.' },
   speaking: { title: 'Speaking…', hint: 'Tap Stop at any time.' },
   error: { title: 'Something went wrong', hint: 'Tap a question to try again.' },
 };
@@ -78,6 +85,7 @@ const AVATAR_STATE: Record<AssistantPhase, AvatarState> = {
 function Conversation({ settings }: { settings: AssistantSettings }) {
   const { state, start, stop, repeat, ask, canRepeat } = useAssistant(settings);
   const [transcript, setTranscript] = useState(false);
+  const [question, setQuestion] = useState('');
   const companion = COMPANIONS[settings.avatar];
   const paused = state.phase === 'idle' && state.turns.length > 0;
   const status = paused
@@ -91,6 +99,13 @@ function Conversation({ settings }: { settings: AssistantSettings }) {
   const tap = (action: () => void) => () => {
     Haptics.selectionAsync().catch(() => undefined);
     action();
+  };
+
+  const send = () => {
+    const text = question.trim();
+    if (!text || busy) return;
+    setQuestion('');
+    ask(text);
   };
 
   return (
@@ -124,7 +139,11 @@ function Conversation({ settings }: { settings: AssistantSettings }) {
             {state.phase === 'error' && state.error ? `${state.error} ` : ''}
             {status.hint}
           </AppText>
-          {lastSource ? (
+          {last?.web ? (
+            <AppText variant="caption" muted style={styles.center}>
+              Last answer · Google Search, not verified
+            </AppText>
+          ) : lastSource ? (
             <AppText variant="caption" muted style={styles.center}>
               Last answer · Source: {spokenPublisher(lastSource.publisher)}
             </AppText>
@@ -179,16 +198,44 @@ function Conversation({ settings }: { settings: AssistantSettings }) {
         </AppText>
       </Pressable>
 
-      <Sheet visible={transcript} onClose={() => setTranscript(false)} title="Transcript">
+      <Sheet
+        visible={transcript}
+        onClose={() => setTranscript(false)}
+        title="Transcript"
+        footer={
+          <View style={styles.askRow}>
+            <TextInput
+              value={question}
+              onChangeText={setQuestion}
+              onSubmitEditing={send}
+              returnKeyType="send"
+              maxLength={300}
+              placeholder="Type a question"
+              placeholderTextColor={colors.inkMuted}
+              accessibilityLabel="Type a question for your companion"
+              style={styles.input}
+            />
+            <IconCircle
+              icon={SendHorizontal}
+              label="Send the question"
+              onPress={send}
+              disabled={busy || question.trim() === ''}
+            />
+          </View>
+        }
+      >
         <AppText variant="caption" muted>
-          Read it only when you are parked. Answers come from the verified topics.
+          Read and type only when you are parked. The buttons answer from the verified topics
+          {useCases.webSearchAvailable
+            ? '; other questions are searched with Google Search (AI answers, not verified). Google may use these questions to improve its products: never type personal details.'
+            : '.'}
         </AppText>
         {state.turns.map((turn, i) => (
           <View key={i} style={styles.turn}>
             <AppText variant="chip" muted>
               {turn.role === 'user' ? 'You' : companion.name}
             </AppText>
-            <AppText>{turn.text}</AppText>
+            {turn.web ? <WebAnswerView turn={turn} /> : <AppText>{turn.text}</AppText>}
             {(turn.sources ?? []).map((s) => (
               <Pressable
                 key={s.url}
@@ -207,6 +254,40 @@ function Conversation({ settings }: { settings: AssistantSettings }) {
         ))}
       </Sheet>
     </SafeAreaView>
+  );
+}
+
+/**
+ * A Google Search answer, as Google's terms ask: the text and its links unchanged, with Google's
+ * Search Suggestions. Labelled as an AI answer, never as a verified topic.
+ */
+function WebAnswerView({ turn }: { turn: AssistantTurn }) {
+  const web = turn.web;
+  if (!web) return null;
+  return (
+    <View style={styles.web}>
+      <AppText variant="caption" color={colors.lavenderDeep}>
+        {web.links.length > 0
+          ? 'AI answer · Google Search · not verified'
+          : 'AI answer · no source found · not verified'}
+      </AppText>
+      <AppText>{turn.text}</AppText>
+      {web.links.map((link, i) => (
+        <Pressable
+          key={`${link.url}-${i}`}
+          onPress={() => WebBrowser.openBrowserAsync(link.url)}
+          accessibilityRole="link"
+          accessibilityLabel={`Open link: ${link.title}`}
+          style={styles.source}
+        >
+          <ExternalLink size={size.iconSmall} color={colors.lavenderDeep} />
+          <AppText variant="caption" color={colors.lavenderDeep} style={styles.flex}>
+            {link.title}
+          </AppText>
+        </Pressable>
+      ))}
+      {web.suggestionsHtml ? <SearchSuggestions html={web.suggestionsHtml} /> : null}
+    </View>
   );
 }
 
@@ -284,6 +365,20 @@ const styles = StyleSheet.create({
   },
   bigLabel: { ...typeScale.display },
   turn: { gap: space.xs, paddingVertical: space.sm },
+  web: { gap: space.xs },
+  askRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  input: {
+    ...typeScale.body,
+    fontFamily: fonts.regular,
+    color: colors.ink,
+    flex: 1,
+    minHeight: size.minTarget,
+    borderRadius: radius.input,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.bg,
+    paddingHorizontal: space.md,
+  },
   source: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -53,7 +53,7 @@ export function useAssistant(settings: AssistantSettings) {
     api.reply(pending.slice(-MAX_TURNS_SENT)).then(
       async (r) => {
         await wait(MIN_THINKING_MS - (Date.now() - started));
-        if (!cancelled) dispatch({ type: 'replied', text: r.text, sources: r.sources });
+        if (!cancelled) dispatch({ type: 'replied', text: r.text, sources: r.sources, web: r.web });
       },
       (e: unknown) =>
         !cancelled &&
@@ -95,7 +95,7 @@ export function useAssistant(settings: AssistantSettings) {
     dispatch({ type: 'repeat' });
   };
 
-  /** What the learner says (a button today; speech recognition with the development build). */
+  /** What the learner says: a button, a typed question, later speech recognition (M8 part 2). */
   const ask = (text: string) => {
     const command = parseCommand(text);
     if (command === 'stop') return stop();

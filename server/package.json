@@ -1,0 +1,14 @@
+{
+  "name": "sourced-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sourced assistant server: Cloudflare Worker that asks Gemini (free tier) with Google Search.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

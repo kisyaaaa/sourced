@@ -233,3 +233,36 @@ export function replyFromTopics(
     }
   }
 }
+
+/** Who answers what the learner said: the verified topics, Google Search, or a fixed reply. */
+export type Route = 'topics' | 'web' | 'web-source';
+
+/** Up to this many words, a request is a short command ("something fun", "tell me more", "history"). */
+const SHORT_REQUEST_WORDS = 4;
+
+/** Said for "where's it from?" after a Google Search answer. */
+export const WEB_SOURCE_REPLY =
+  'That answer came from Google Search, so it is not one of the verified topics. Its links are in the transcript.';
+
+/**
+ * Verified topics first: a short request (the buttons, "history", "hello") or a question that names
+ * an open topic. Any other question ("I want to learn about the clarinet") goes to Google Search
+ * when the assistant server is set up. After a Google answer, "tell me more" searches again and
+ * "where's it from?" says that it came from Google Search.
+ */
+export function routeQuestion(
+  text: string,
+  topics: Topic[],
+  lastAnswerWasWeb: boolean,
+  webAvailable: boolean,
+): Route {
+  const intent = understand(text, topics);
+  if (lastAnswerWasWeb && intent.kind === 'source') return 'web-source';
+  if (lastAnswerWasWeb && intent.kind === 'more' && webAvailable) return 'web';
+  if (intent.kind === 'topic') return 'topics';
+  const short = words(text).length <= SHORT_REQUEST_WORDS;
+  // "Teach me about volcanoes" is about volcanoes, not a request for a random topic.
+  const aboutSomething = intent.kind === 'fun' && /\babout\b/i.test(text);
+  if (short && intent.kind !== 'unknown' && !aboutSomething) return 'topics';
+  return webAvailable ? 'web' : 'topics';
+}

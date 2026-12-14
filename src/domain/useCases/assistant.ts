@@ -1,6 +1,7 @@
 /**
- * Assistant mode use cases (SPEC.md §16). Until the assistant server exists (milestone M9), the
- * companion answers from the verified topics that are open (offline: the ones saved on the phone).
+ * Assistant mode use cases (SPEC.md §16). The companion answers from the verified topics that are
+ * open (offline: the ones saved on the phone); other questions go to Google Search through the
+ * assistant server (milestone M9), when it is set up.
  */
 import { chooseVoices, speechParts, type VoiceOption } from '../assistant';
 import { SPEECH } from '../config';
@@ -12,12 +13,16 @@ import type {
   Speaker,
   TopicSource,
 } from '../ports';
-import { freshMemory, replyFromTopics } from '../topicAssistant';
+import { freshMemory, replyFromTopics, routeQuestion, WEB_SOURCE_REPLY } from '../topicAssistant';
 import type { Topic } from '../types';
 
-export type AssistantDeps = { topics: TopicSource };
+/** `web`: the assistant server (Google Search); null when this build has no server URL. */
+export type AssistantDeps = { topics: TopicSource; web?: AssistantApi | null };
 
-/** One conversation: a new companion keeps its own memory of what it has already told. */
+/**
+ * One conversation: a new companion keeps its own memory of what it has already told. Verified
+ * topics answer first; other questions go to Google Search (routeQuestion in topicAssistant.ts).
+ */
 export function createTopicAssistant(
   deps: AssistantDeps,
   now: () => Date,
@@ -31,13 +36,18 @@ export function createTopicAssistant(
         const at = now();
         topics = (await deps.topics.listPublished(at)).filter((t) => isOpen(t.day, at));
       }
+      const lastUser = [...turns].reverse().find((t) => t.role === 'user');
+      const lastAnswer = [...turns].reverse().find((t) => t.role === 'assistant');
+      const text = lastUser?.text ?? '';
+      const route = routeQuestion(text, topics, !!lastAnswer?.web, !!deps.web);
+      if (route === 'web' && deps.web) return deps.web.reply(turns);
+      if (route === 'web-source') return { text: WEB_SOURCE_REPLY, sources: [] };
       if (topics.length === 0) {
         throw new Error(
           'No topic is saved on this phone yet. Connect to the internet once, then retry.',
         );
       }
-      const lastUser = [...turns].reverse().find((t) => t.role === 'user');
-      const r = replyFromTopics(topics, lastUser?.text ?? '', memory, (n) =>
+      const r = replyFromTopics(topics, text, memory, (n) =>
         Math.min(n - 1, Math.floor(random() * n)),
       );
       memory = r.memory;

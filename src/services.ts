@@ -3,6 +3,7 @@
  * The UI imports use cases from here, never from src/data.
  */
 import { appStateStore, assistantSettingsStore, clock } from '@/data/appStateStore';
+import { assistantServer } from '@/data/assistantServer';
 import { topicCache } from '@/data/cache';
 import { expoNotifier, installNotificationHandler, subscribeToReminderTaps } from '@/data/notifier';
 import { reportQueue } from '@/data/reportQueue';
@@ -92,8 +93,11 @@ export const useCases = {
     reportError(deps, day, path, message),
   flushReports: () => reportQueue.flush(),
   // Assistant mode (SPEC.md §16)
-  /** A new conversation with the companion (answers from the verified topics). */
-  newAssistant: () => createTopicAssistant(deps, () => clock.now()),
+  /** true when this build knows the assistant server: typed questions can go to Google Search. */
+  webSearchAvailable: assistantServer !== null,
+  /** A new conversation: verified topics first, other questions to Google Search (server). */
+  newAssistant: () =>
+    createTopicAssistant({ topics: deps.topics, web: assistantServer }, () => clock.now()),
   speak: (text: string, voice: string | null) => companionVoice.speak(text, voice),
   stopSpeaking: () => companionVoice.stop(),
   listVoices: () => listVoices(expoSpeaker),

@@ -468,11 +468,20 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   **Part 2 left:** listening (`expo-speech-recognition`, development build); until then the learner taps the questions.
 - **M9 — Assistant server (100 % free, decided 2026-12-14):** `server/` = Cloudflare Worker (Free plan) holding
   `GEMINI_API_KEY`; Gemini 2.5 Flash-Lite on the Gemini API free tier with Grounding with Google Search (the only free
-  option found with web search + sources, 500 grounded requests/day on 2026-12-14); every cited page fetched and scored
-  (§16.3); daily request limit below the free quota. *Test: "I want to learn about the clarinet" → answer with a source
-  ≥ 80.* **No paid model, ever:** no billing account on the Google project and no paid Cloudflare plan, so a used-up
+  option found with web search + sources, 500 grounded requests/day on 2026-12-14). **Google's grounding terms (read
+  2026-12-14) forbid modifying, sorting or analysing grounded results and require showing Google's Search Suggestions
+  with them → owner's decision 2026-12-14: Google Search without sorting** (§16.3): answer, links and suggestions shown
+  unchanged, labelled "AI answer · Google Search · not verified". No server-side cap: without billing, Google's free
+  quota is the daily limit. Until listening exists, questions are typed in the transcript.
+  **Then (same day): Google Search is not free for new accounts** — Gemini 2.5 is closed to new users ("no longer
+  available to new users"), and the pricing page lists Grounding with Google Search as "Not available" on the free tier
+  of every Gemini 3+ model (a test call got 429 at once). **Owner's decision 2026-12-14 (option A):** Gemini 3.5
+  Flash-Lite on the free tier *without* search (`GEMINI_SEARCH = "off"` in `server/wrangler.toml`): the model answers
+  from memory, the companion says "Here is an AI answer. I found no source for it." and the transcript labels it
+  "AI answer · no source found · not verified". The Google Search code path stays (switch "on" if it ever becomes free).
+  **Deployed and working on an iPhone, 2026-12-14** (the Worker URL is in `.env`, not in Git). **No paid model, ever:** no billing account on the Google project and no paid Cloudflare plan, so a used-up
   quota can only return an error (the companion then says so and offers the verified topics), never a bill.
-  The owner creates the Google account and key (aistudio.google.com) — not yet.
+  The owner created the Google AI Studio key and the Cloudflare account on 2026-12-14.
 - **M10 — Avatar (done 2026-12-14, web-checked):** 4 companions (Luna, Pip, Sprout, Mochi — `src/ui/companions.ts`,
   `CompanionAvatar.tsx`) with 4 visibly different states (idle · listening · thinking · speaking, static with Reduce
   Motion); picker `app/companion.tsx` (SCR-11): companion + the phone's English voices (≤ 4) + "Phone default", sample ▶,
@@ -513,20 +522,27 @@ is hands-free and eyes-free. It also helps people with low vision (Chapter 2 acc
   anywhere), `sourceTrust.ts`. Pure TS, tested.
 - Data: `Speaker` (expo-speech), `Listener` (expo-speech-recognition — not in Expo Go, needs a development build),
   `AssistantApi` (HTTPS call to our server).
-- Server (`server/`, Cloudflare Worker, free tier): holds the API key (never in the app), calls Gemini 2.5 Flash-Lite
-  (free tier) with Grounding with Google Search, fetches every cited page, scores it, drops sources < 80, limits
-  requests per day. Only the server knows the provider: the app talks to the `AssistantApi` port.
+- Server (`server/`, Cloudflare Worker, free tier): holds the API key (never in the app), calls Gemini 3.5 Flash-Lite
+  (free tier, model set in `wrangler.toml`), without Google Search since 2026-12-14 (not free for new accounts; see M9),
+  and returns its answer (with search "on": also its links and Google's Search Suggestions, as Google gave them).
+  Nothing is stored. Only the server knows the provider: the app talks
+  to the `AssistantApi` port. Routing (`routeQuestion`): buttons, short requests and questions naming an open topic →
+  verified topics; any other question → Google Search.
 
 ### 16.3 Source trust score (0–100, keep ≥ 80)
 Whitelist tier A 100 · B 90 · C 80; else government/international 70, university 65, other 40. Quote found on the
 page: +15 for a site outside the whitelist; quote not found −40; page not checked −20; login/paywall −30; not https −10.
 Daily topics keep the stricter rule of §9 (whitelist + exact quote = 100 %). Assistant answers are always presented as
 AI answers, never as verified topics.
+**Google Search answers are not scored** (decided 2026-12-14): Google's terms for Grounding with Google Search forbid
+modifying, filtering or analysing grounded results and require showing Google's Search Suggestions with them. They are
+announced aloud ("Here is what Google Search found."), labelled "AI answer · Google Search · not verified" in the
+transcript, and shown with their links and suggestions unchanged. The trust score stays in the validator.
 
 ### 16.4 Limits
 - Free only: the Gemini free tier has a daily quota (the server caps requests below it) and may change; free-tier
   content is used by Google to improve its products, so the server sends only the question — no name, no progress,
-  no location — and the app says so.
+  no location — and the app says so. The app sends only the learner's last 3 questions, never the answers.
 - Speech recognition quality depends on the phone and on noise (a car).
 - Whether speech continues with the screen locked must be tested on a real phone.
 

@@ -1,0 +1,22 @@
+# Sourced assistant server (SPEC.md §16, milestone M9) on the Cloudflare Workers Free plan.
+name = "sourced-assistant"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+# No usage statistics sent to Cloudflare by Wrangler for this project.
+send_metrics = false
+
+# Logs (no questions are logged): Cloudflare dashboard, or `npx.cmd wrangler tail`.
+[observability]
+enabled = true
+
+[vars]
+# Gemini API free tier. No billing account on the Google project: a used-up quota is an error, never a bill.
+# gemini-2.5-flash-lite is closed to new users (Google, 14 Dec 2026). If Google refuses a model, change it here and deploy again.
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+# "on" = Grounding with Google Search. On 14 Dec 2026 it is "Not available" on the free tier of every model open to
+# new users, so it is "off": the model then answers from memory, and the app says the answer has no source.
+GEMINI_SEARCH = "off"
+
+# The key is a secret, never written in this file or in Git:
+#   online:  npx.cmd wrangler secret put GEMINI_API_KEY
+#   local:   server/.dev.vars with the line GEMINI_API_KEY=...  (ignored by Git)
