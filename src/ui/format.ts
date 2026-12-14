@@ -32,3 +32,13 @@ export function weekdayInitial(isoDate: string): string {
 export function formatTime(hour: number, minute: number): string {
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 }
+
+/** "an Explorer", "a Learner": the English indefinite article for a level name. */
+export function withArticle(word: string): string {
+  return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
+}
+
+/** "1 plant", "2 plants": a count with its noun, singular when the count is 1. */
+export function countOf(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n} ${n === 1 ? singular : plural}`;
+}
