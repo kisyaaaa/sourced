@@ -37,6 +37,7 @@ import {
   saveAssistantSettings,
 } from '@/domain/useCases/assistant';
 import { reportError } from '@/domain/useCases/report';
+import { getSeasonStart, restartSeason } from '@/domain/useCases/season';
 import { getArchive, getToday, openTopic } from '@/domain/useCases/topics';
 
 const deps = {
@@ -52,6 +53,9 @@ const companionVoice = createPacedVoice(expoSpeaker);
 
 let stopReconnect: (() => void) | null = null;
 
+/** This learner's day 1 (the first launch), as YYYY-MM-DD. */
+const seasonStart = () => getSeasonStart(deps, clock.now());
+
 async function getProgress(): Promise<ProgressSummary> {
   return summarize(await deps.progress.load(), clock.now());
 }
@@ -60,6 +64,7 @@ export const useCases = {
   /** Load persisted app state (demo date shift). Call once at start-up. */
   init: async () => {
     await appStateStore.getDayOffset();
+    await seasonStart(); // first launch: day 1 opens today
     installNotificationHandler();
     // Background chores: never block the start-up on them.
     refreshReminder(deps, clock.now()).catch(() => undefined);
@@ -72,18 +77,23 @@ export const useCases = {
   /** Opens today's topic when a reminder is tapped; returns an unsubscribe function. */
   onReminderTap: (open: (day: number) => void) =>
     subscribeToReminderTaps(() => {
-      const day = todayDay(clock.now());
-      if (day !== null) open(day);
+      void seasonStart().then((start) => {
+        const day = todayDay(clock.now(), start);
+        if (day !== null) open(day);
+      });
     }),
   now: () => clock.now(),
   today: () => localDate(clock.now()),
-  openTopic: (day: number) => openTopic(deps, day, clock.now()),
-  getArchive: () => getArchive(deps, clock.now()),
-  getToday: () => getToday(deps, clock.now()),
+  openTopic: async (day: number) => openTopic(deps, day, clock.now(), await seasonStart()),
+  getArchive: async () => getArchive(deps, clock.now(), await seasonStart()),
+  getToday: async () => getToday(deps, clock.now(), await seasonStart()),
+  /** Today's day number in this learner's season (null before day 1), for the demo date tool. */
+  todayDay: async () => todayDay(clock.now(), await seasonStart()),
   getProgress,
   recordAction: (day: number, kind: ActionKind) => recordAction(deps, day, kind, clock.now()),
   submitQuiz: (topic: Topic, answers: number[]) => submitQuiz(deps, topic, answers, clock.now()),
-  resetProgress: () => deps.progress.reset(),
+  /** Clears the progress and starts the season again: day 1 opens today. */
+  resetProgress: () => restartSeason(deps, clock.now()),
   addDebugXp: (xp: number) => addDebugXp(deps, xp, clock.now()),
   isOnboarded: () => appStateStore.isOnboarded(),
   finishOnboarding: () => appStateStore.setOnboarded(),
@@ -103,7 +113,9 @@ export const useCases = {
   webSearchAvailable: assistantServer !== null,
   /** A new conversation: verified topics first, other questions to the assistant server (AI). */
   newAssistant: () =>
-    createTopicAssistant({ topics: deps.topics, web: assistantServer }, () => clock.now()),
+    createTopicAssistant({ topics: deps.topics, seasonStart, web: assistantServer }, () =>
+      clock.now(),
+    ),
   speak: (text: string, voice: string | null) => companionVoice.speak(text, voice),
   stopSpeaking: () => companionVoice.stop(),
   listVoices: () => listVoices(expoSpeaker),

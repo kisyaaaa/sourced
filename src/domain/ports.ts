@@ -90,6 +90,9 @@ export interface AppStateStore {
   setDayOffset(days: number): Promise<void>;
   getReminder(): Promise<ReminderSettings>;
   setReminder(settings: ReminderSettings): Promise<void>;
+  /** First day of this learner's season (YYYY-MM-DD), null before the first launch. */
+  getSeasonStart(): Promise<string | null>;
+  setSeasonStart(date: string): Promise<void>;
 }
 
 /** Thrown by a TopicSource when the network failed and the topic is not in the offline cache. */

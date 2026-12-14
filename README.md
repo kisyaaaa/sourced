@@ -7,8 +7,8 @@ Development* (HCMUT). Each day opens one general-knowledge topic: a hook, a 150�
 video, a "Go deeper" link and a five-question quiz. Every factual sentence carries numbered citations; tapping a number
 shows the source and the exact supporting quote.
 
-Season 1 has 13 topics (days 1–13). Day 6 opens on 3 December 2026 (00:00, Ho Chi Minh City), so days 1–5 are already
-in the archive at launch and one new topic opens each day until 10 December.
+Season 1 has 13 topics (days 1–13). Each learner's season starts when the app is first opened: day 1 opens that day
+(00:00, Ho Chi Minh City time) and one new topic opens each following day. Past topics never close.
 
 ## Run it
 
@@ -94,8 +94,9 @@ avatars) and one of the phone's voices; the companion speaks one sentence at a t
   "AI answer · no source found · not verified".
 - **Free only.** No billing account: a used-up quota returns an error, never a bill. Only the last 3 questions are sent
   (never the answers, a name or the progress); the server stores nothing.
-- **Not listening yet.** Speech recognition needs a development build; on an iPhone that needs a paid Apple Developer
-  account, so the route is still open (`SPEC.md` M8).
+- **Not listening.** Speech recognition is not available in Expo Go and needs a development build. An iPhone build
+  needs a paid Apple Developer account (excluded: the project stays free), and no Android phone was available to build
+  and test on, so listening was not built (`SPEC.md` M8). The learner taps the buttons, or types when parked.
 
 ## Sources policy
 
@@ -116,6 +117,8 @@ avatars) and one of the phone's voices; the companion speaks one sentence at a t
 - YouTube videos can disappear; the topic still works without its video.
 - Some source sites block scripts; those pages are verified in a browser and noted in the validation report.
 - English only in v1; light theme only.
+- The assistant does not listen: voice input needs a development build (paid Apple account on iPhone; no Android phone
+  was available).
 - The assistant's AI answers (outside the verified topics) have no sources and can be wrong; they are always labelled
   as unverified. Google may use the questions on the free tier, so the app asks never to type personal details.
 - Reminders are local notifications scheduled one week ahead; they are rebuilt each time the app opens.

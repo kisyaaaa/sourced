@@ -285,7 +285,10 @@ describe('who answers: verified topics or Google Search', () => {
       listPublished: async () => [],
       get: async () => null,
     } as unknown as TopicSource;
-    const api = createTopicAssistant({ topics, web }, () => new Date('2026-12-14T12:00:00Z'));
+    const api = createTopicAssistant(
+      { topics, web, seasonStart: async () => '2026-12-01' },
+      () => new Date('2026-12-14T12:00:00Z'),
+    );
     const r = await api.reply([user('I want to learn about the clarinet')]);
     expect(r.web).toBeDefined();
     expect(asked).toHaveLength(1);

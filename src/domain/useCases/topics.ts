@@ -1,4 +1,4 @@
-import { isOpen, isSeasonComplete, publishDate, todayDay, upcomingDays } from '../calendar';
+import { isOpen, isSeasonComplete, openDate, todayDay, upcomingDays } from '../calendar';
 import { TopicUnavailableError, type TopicSource } from '../ports';
 import type { Topic } from '../types';
 
@@ -21,10 +21,20 @@ async function fetchTopic(deps: TopicDeps, day: number): Promise<Topic | null | 
   }
 }
 
-/** Open one topic. Future topics stay locked until their date (no reading ahead). */
-export async function openTopic(deps: TopicDeps, day: number, now: Date): Promise<OpenTopicResult> {
-  if (!isOpen(day, now)) {
-    return day >= 1 ? { kind: 'locked', day, opensOn: publishDate(day) } : { kind: 'missing', day };
+/**
+ * Open one topic. Future topics stay locked until their date (no reading ahead). `start` = the
+ * learner's season start (day 1 = first launch, see useCases/season.ts).
+ */
+export async function openTopic(
+  deps: TopicDeps,
+  day: number,
+  now: Date,
+  start: string,
+): Promise<OpenTopicResult> {
+  if (!isOpen(day, now, start)) {
+    return day >= 1
+      ? { kind: 'locked', day, opensOn: openDate(day, start) }
+      : { kind: 'missing', day };
   }
   const topic = await fetchTopic(deps, day);
   if (topic === 'unavailable') return { kind: 'unavailable', day };
@@ -38,11 +48,11 @@ export type Archive = {
   upcoming: { day: number; opensOn: string }[];
 };
 
-export async function getArchive(deps: TopicDeps, now: Date): Promise<Archive> {
+export async function getArchive(deps: TopicDeps, now: Date, start: string): Promise<Archive> {
   const list = await deps.topics.listPublished(now);
   return {
-    topics: list.filter((t) => isOpen(t.day, now)).sort((a, b) => b.day - a.day),
-    upcoming: upcomingDays(now, 3).map((day) => ({ day, opensOn: publishDate(day) })),
+    topics: list.filter((t) => isOpen(t.day, now, start)).sort((a, b) => b.day - a.day),
+    upcoming: upcomingDays(now, start, 3).map((day) => ({ day, opensOn: openDate(day, start) })),
   };
 }
 
@@ -53,11 +63,11 @@ export type TodayResult =
   | { kind: 'notStarted'; opensOn: string };
 
 /** Today's topic (SPEC.md user story 1); after the last day the last topic stays with "Season 1 complete". */
-export async function getToday(deps: TopicDeps, now: Date): Promise<TodayResult> {
-  const day = todayDay(now);
-  if (day === null) return { kind: 'notStarted', opensOn: publishDate(1) };
+export async function getToday(deps: TopicDeps, now: Date, start: string): Promise<TodayResult> {
+  const day = todayDay(now, start);
+  if (day === null) return { kind: 'notStarted', opensOn: openDate(1, start) };
   const topic = await fetchTopic(deps, day);
   if (topic === 'unavailable') return { kind: 'unavailable', day };
   if (!topic) return { kind: 'missing', day };
-  return { kind: 'topic', day, topic, seasonComplete: isSeasonComplete(now) };
+  return { kind: 'topic', day, topic, seasonComplete: isSeasonComplete(now, start) };
 }

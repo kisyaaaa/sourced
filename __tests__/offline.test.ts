@@ -33,20 +33,25 @@ describe('offline behaviour', () => {
     listPublished: async () => [] as Topic[],
   };
   const launch = publishAt(11);
+  // Day 1 on 28 Nov: the learner's days match the server schedule.
+  const START = '2026-11-28';
 
   it('an uncached topic offline is "unavailable", not an error', async () => {
-    expect(await openTopic({ topics: offline }, 3, launch)).toEqual({
+    expect(await openTopic({ topics: offline }, 3, launch, START)).toEqual({
       kind: 'unavailable',
       day: 3,
     });
-    expect(await getToday({ topics: offline }, launch)).toEqual({ kind: 'unavailable', day: 11 });
+    expect(await getToday({ topics: offline }, launch, START)).toEqual({
+      kind: 'unavailable',
+      day: 11,
+    });
   });
 
   it('a locked topic stays locked offline (no network needed)', async () => {
-    expect((await openTopic({ topics: offline }, 12, launch)).kind).toBe('locked');
+    expect((await openTopic({ topics: offline }, 12, launch, START)).kind).toBe('locked');
   });
 
   it('other errors are not hidden', async () => {
-    await expect(openTopic({ topics: broken }, 3, launch)).rejects.toThrow('bug');
+    await expect(openTopic({ topics: broken }, 3, launch, START)).rejects.toThrow('bug');
   });
 });

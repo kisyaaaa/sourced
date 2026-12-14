@@ -1,8 +1,9 @@
 /** Business constants (SPEC.md §6). */
 
 /**
- * Day 6 publishes on this date, 00:00 Asia/Ho_Chi_Minh (UTC+7): days 1-5 are already open
- * (Nov 28 - Dec 2), days 7-13 open one a day until Dec 10.
+ * Server schedule only (`publishAt` in Firestore): day 6 became readable on this date, 00:00
+ * Asia/Ho_Chi_Minh (UTC+7), days 1-5 before it, days 7-13 one a day until Dec 10. In the app, each
+ * learner's day 1 is the day of the first launch (calendar.ts).
  */
 export const LAUNCH_DATE = '2026-12-03';
 export const LAUNCH_DAY = 6;

@@ -1,7 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { todayDay } from '@/domain/calendar';
 import { useCases } from '@/services';
 import { AppText } from '@/ui/components/AppText';
 import { PillButton } from '@/ui/components/PillButton';
@@ -13,12 +12,23 @@ type Props = { visible: boolean; onClose: () => void };
 
 /**
  * Dev-only demo tool (SPEC.md §6.1): shift "now" by whole days to show the calendar
- * (day 6 = launch, 1–5 open, 7+ locked). Hidden in production builds.
+ * (day 1 = first launch; +1 day opens day 2, and so on). Hidden in production builds.
  */
 export function DateShiftSheet({ visible, onClose }: Props) {
-  const [, setVersion] = useState(0);
+  const [version, setVersion] = useState(0);
+  const [day, setDay] = useState<number | null>(null);
   const now = useCases.now();
-  const day = todayDay(now);
+
+  useEffect(() => {
+    let live = true;
+    useCases
+      .todayDay()
+      .then((d) => live && setDay(d))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [version, visible]);
 
   const shift = async (delta: number | null) => {
     const current = await useCases.getDayOffset();
