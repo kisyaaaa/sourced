@@ -12,9 +12,11 @@ Season 1 has 13 topics (days 1–13). Each learner's season starts when the app 
 
 ## Install on Android (APK)
 
-`Sourced.apk` (handed in with the report) installs on Android 7.0 or later: copy it to the phone, open it and allow the
-install when Android asks. It already holds the public Firebase web config and the assistant address, so it needs no
-computer, and its demo tools are on (see below). It is built in the cloud by EAS Build, on Expo's free plan:
+`Sourced.apk` installs on Android 7.0 or later. It is handed in with the report and can be downloaded from the
+[v1.0.0 release](https://github.com/kisyaaaa/sourced/releases/tag/v1.0.0) (SHA-256 `bee50e4b…63e8`, in the release notes):
+open it on the phone and allow the install when Android asks. It already holds the public Firebase web config and the
+assistant address, so it needs no computer, and its demo tools are on (see below). It is built in the cloud by EAS
+Build, on Expo's free plan:
 
 ```bash
 npx eas-cli build --platform android --profile preview   # needs a free Expo account; prints the APK's link
