@@ -12,6 +12,7 @@ import Reanimated, {
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PASS_SCORE, QUIZ_LENGTH } from '@/domain/config';
 import { SPECIES_NAMES } from '@/domain/garden';
 import type { LevelInfo } from '@/domain/levels';
 import type { Topic } from '@/domain/types';
@@ -49,10 +50,16 @@ export function QuizResultView({ topic, result, onRetake, background }: Props) {
     <SafeAreaView style={[styles.root, { backgroundColor: background }]}>
       <ScrollView contentContainerStyle={styles.body}>
         <AppText variant="caption">{topic.title}</AppText>
-        <View accessible accessibilityLabel={`Score: ${result.score} out of 5`}>
-          <AppText variant="stat">{result.score}/5</AppText>
+        <View accessible accessibilityLabel={`Score: ${result.score} out of ${QUIZ_LENGTH}`}>
+          <AppText variant="stat">
+            {result.score}/{QUIZ_LENGTH}
+          </AppText>
           <AppText variant="h2">
-            {result.score === 5 ? 'Perfect!' : result.passed ? 'Well done' : 'Not quite there yet'}
+            {result.score === QUIZ_LENGTH
+              ? 'Perfect!'
+              : result.passed
+                ? 'Well done'
+                : 'Not quite there yet'}
           </AppText>
         </View>
 
@@ -71,7 +78,8 @@ export function QuizResultView({ topic, result, onRetake, background }: Props) {
           </AppText>
           {!result.passed ? (
             <AppText muted style={styles.center}>
-              Get 3 out of 5 or more to grow a plant. There is no penalty for trying again.
+              Get {PASS_SCORE} out of {QUIZ_LENGTH} or more to grow a plant. There is no penalty for
+              trying again.
             </AppText>
           ) : null}
         </Card>

@@ -7,12 +7,11 @@ import { assistantServer } from '@/data/assistantServer';
 import { topicCache } from '@/data/cache';
 import { expoNotifier, installNotificationHandler, subscribeToReminderTaps } from '@/data/notifier';
 import { reportQueue } from '@/data/reportQueue';
-import { onReconnect } from '@/data/reconnect';
+import { onReconnect, watchOnline } from '@/data/network';
 import { expoSpeaker } from '@/data/speaker';
 import { firestoreTopicSource } from '@/data/topicRepository';
 import { asyncStorageProgressStore } from '@/data/progressStore';
 import { todayDay } from '@/domain/calendar';
-import { localDate } from '@/domain/dates';
 import type { ActionKind, AssistantSettings } from '@/domain/ports';
 import type { Topic } from '@/domain/types';
 import {
@@ -61,7 +60,10 @@ async function getProgress(): Promise<ProgressSummary> {
 }
 
 export const useCases = {
-  /** Load persisted app state (demo date shift). Call once at start-up. */
+  /**
+   * Call once at start-up: loads the demo date shift, sets day 1 on the first launch, then starts the
+   * background chores (reminders, queued reports, cache clean-up) without waiting for them.
+   */
   init: async () => {
     await appStateStore.getDayOffset();
     await seasonStart(); // first launch: day 1 opens today
@@ -83,7 +85,6 @@ export const useCases = {
       });
     }),
   now: () => clock.now(),
-  today: () => localDate(clock.now()),
   openTopic: async (day: number) => openTopic(deps, day, clock.now(), await seasonStart()),
   getArchive: async () => getArchive(deps, clock.now(), await seasonStart()),
   getToday: async () => getToday(deps, clock.now(), await seasonStart()),
@@ -107,7 +108,8 @@ export const useCases = {
   dismissReminderOffer: () => dismissReminderOffer(deps),
   reportError: (day: number, path: string, message: string) =>
     reportError(deps, day, path, message),
-  flushReports: () => reportQueue.flush(),
+  /** Online/offline changes for the offline banner; returns the unsubscribe function. */
+  watchOnline: (listener: (online: boolean) => void) => watchOnline(listener),
   // Assistant mode (SPEC.md §16)
   /** true when this build knows the assistant server: typed questions can get an AI answer. */
   webSearchAvailable: assistantServer !== null,

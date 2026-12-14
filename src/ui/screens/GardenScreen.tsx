@@ -13,9 +13,9 @@ import {
 } from 'react-native';
 import { Image } from 'expo-image';
 
-import { CATEGORIES } from '@/domain/types';
+import { QUIZ_LENGTH } from '@/domain/config';
 import { SPECIES_NAMES, canvasWidth, categoryFor, slotPosition, type Plant } from '@/domain/garden';
-import type { Topic } from '@/domain/types';
+import { CATEGORIES, type Topic } from '@/domain/types';
 import type { ProgressSummary } from '@/domain/useCases/progress';
 import { AppText } from '@/ui/components/AppText';
 import { Card } from '@/ui/components/Card';
@@ -30,6 +30,7 @@ import { Sheet } from '@/ui/components/Sheet';
 import { Skeleton } from '@/ui/components/Skeleton';
 import { useProgress } from '@/ui/hooks/useProgress';
 import { useArchive } from '@/ui/hooks/useTopic';
+import { formatFullDate, weekdayInitial } from '@/ui/format';
 import {
   FALLS_WIDTH,
   RIVER_TILE_WIDTH,
@@ -43,7 +44,6 @@ const CANVAS_H = 320;
 const PLANT_H = 72;
 /** Bottom of each row's plants (row 0 = back). */
 const ROW_BASE = [232, 266, 300];
-const WEEKDAY = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 export function GardenScreen() {
   const progress = useProgress();
@@ -113,7 +113,7 @@ function GardenContent({
         <DayDots
           dots={week.map((d) => ({
             state: d.done ? 'done' : d.isToday ? 'current' : 'todo',
-            label: WEEKDAY[new Date(`${d.date}T12:00:00`).getDay()],
+            label: weekdayInitial(d.date),
           }))}
           size={32}
           accessibilityLabel={`Last 7 days: quiz done on ${week.filter((d) => d.done).length} of them`}
@@ -186,10 +186,12 @@ function GardenContent({
               <PlantView plant={selected} height={150} />
             </View>
             <AppText>
-              Grown on {formatDate(selected.plantedAt)} from the quiz on{' '}
+              Grown on {formatFullDate(selected.plantedAt)} from the quiz on{' '}
               <AppText variant="uiStrong">{selectedTopic?.title ?? `day ${selected.day}`}</AppText>.
             </AppText>
-            <AppText variant="h3">Best score: {selected.bestScore}/5</AppText>
+            <AppText variant="h3">
+              Best score: {selected.bestScore}/{QUIZ_LENGTH}
+            </AppText>
             <CategoryChip category={categoryFor(selected.species)} />
           </>
         ) : null}
@@ -199,7 +201,7 @@ function GardenContent({
 }
 
 function plantLabel(p: Plant, topic: Topic | undefined) {
-  return `${SPECIES_NAMES[p.species]}, from the quiz on ${topic?.title ?? `day ${p.day}`}, ${p.bestScore} out of 5. Opens the plant details.`;
+  return `${SPECIES_NAMES[p.species]}, from the quiz on ${topic?.title ?? `day ${p.day}`}, ${p.bestScore} out of ${QUIZ_LENGTH}. Opens the plant details.`;
 }
 
 function GardenCanvas({
@@ -327,7 +329,7 @@ function PlantList({
             <View style={styles.flex}>
               <AppText variant="h3">{SPECIES_NAMES[p.species]}</AppText>
               <AppText variant="caption">
-                {topic?.title ?? `Day ${p.day}`} · {p.bestScore}/5
+                {topic?.title ?? `Day ${p.day}`} · {p.bestScore}/{QUIZ_LENGTH}
               </AppText>
             </View>
           </Pressable>
@@ -362,20 +364,12 @@ function EmptyGarden() {
   );
 }
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { textAlign: 'center' },
   section: { marginTop: space.sm },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: space.ml },
-  // Sky = bg (DESIGN.md §4.3); the hills give the canvas its shape.
+  // Sky = bg (DESIGN.md §4.3).
   canvasFrame: { borderRadius: radius.card, backgroundColor: colors.bg, overflow: 'hidden' },
   plant: { position: 'absolute' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

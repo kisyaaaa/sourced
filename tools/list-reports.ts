@@ -5,33 +5,15 @@
  * Clients cannot read reports (firestore.rules); this uses the admin key from FIREBASE_SERVICE_ACCOUNT_PATH.
  */
 import fs from 'node:fs';
-import path from 'node:path';
 
 import { cert, initializeApp } from 'firebase-admin/app';
 import { getFirestore, type Timestamp } from 'firebase-admin/firestore';
 
-const root = path.join(__dirname, '..');
-
-function readEnv(): Record<string, string> {
-  const file = path.join(root, '.env');
-  if (!fs.existsSync(file)) return {};
-  return Object.fromEntries(
-    fs
-      .readFileSync(file, 'utf8')
-      .split(/\r?\n/)
-      .map((l) => l.match(/^([A-Z0-9_]+)=(.*)$/))
-      .filter((m): m is RegExpMatchArray => m !== null)
-      .map((m) => [m[1] ?? '', m[2] ?? '']),
-  );
-}
+import { serviceAccountPath } from './lib/serviceAccount';
 
 async function main() {
   const max = Number(process.argv[2]) || 50;
-  const keyPath = path.resolve(
-    root,
-    readEnv().FIREBASE_SERVICE_ACCOUNT_PATH ?? './secrets/firebase-service-account.json',
-  );
-  const key = JSON.parse(fs.readFileSync(keyPath, 'utf8'));
+  const key = JSON.parse(fs.readFileSync(serviceAccountPath(), 'utf8'));
   initializeApp({ credential: cert(key), projectId: key.project_id });
 
   const snap = await getFirestore()

@@ -1,6 +1,7 @@
 /**
  * Assistant mode (SPEC.md §16): a spoken conversation, as a pure state machine.
- * The screen sends events; the adapters (microphone, voice, server) live in src/data.
+ * The screen sends events; the adapters (voice, server) live in src/data. "listening" means waiting
+ * for the learner: a button or a typed question (speech recognition was not built, SPEC.md M8).
  *
  *   idle → listening → thinking → speaking → listening → …
  *                  ↘ error (retry → listening)        stop → idle (from any phase)
@@ -11,7 +12,7 @@ export type AssistantSource = {
   title: string;
   publisher: string;
   url: string;
-  /** Trust score 0–100 from scoreSource(). */
+  /** Trust score 0–100: the whitelist tier score of a verified topic source (sourceTrust.ts). */
   score: number;
 };
 
@@ -137,9 +138,9 @@ export function lastReply(state: AssistantState): AssistantTurn | null {
   return [...state.turns].reverse().find((t) => t.role === 'assistant') ?? null;
 }
 
-/** The turns sent to the server for the next reply. */
-export function turnsToSend(state: AssistantState): AssistantTurn[] {
-  return state.turns.slice(-MAX_TURNS_SENT);
+/** The turns sent to the server for the next reply: the last MAX_TURNS_SENT. */
+export function turnsToSend(turns: AssistantTurn[]): AssistantTurn[] {
+  return turns.slice(-MAX_TURNS_SENT);
 }
 
 /** Publisher name as it is said aloud: without the details in brackets. */

@@ -3,32 +3,13 @@
  *   npx tsx tools/firebase-info.ts
  */
 import fs from 'node:fs';
-import path from 'node:path';
 
 import { JWT } from 'google-auth-library';
 
-const root = path.join(__dirname, '..');
-
-function readEnv(): Record<string, string> {
-  const file = path.join(root, '.env');
-  if (!fs.existsSync(file)) return {};
-  return Object.fromEntries(
-    fs
-      .readFileSync(file, 'utf8')
-      .split(/\r?\n/)
-      .map((l) => l.match(/^([A-Z0-9_]+)=(.*)$/))
-      .filter((m): m is RegExpMatchArray => m !== null)
-      .map((m) => [m[1] ?? '', m[2] ?? '']),
-  );
-}
+import { serviceAccountPath } from './lib/serviceAccount';
 
 async function main() {
-  const env = readEnv();
-  const keyFile = path.resolve(
-    root,
-    env.FIREBASE_SERVICE_ACCOUNT_PATH ?? './secrets/firebase-service-account.json',
-  );
-  const credentials = JSON.parse(fs.readFileSync(keyFile, 'utf8'));
+  const credentials = JSON.parse(fs.readFileSync(serviceAccountPath(), 'utf8'));
   const client = new JWT({
     email: credentials.client_email,
     key: credentials.private_key,

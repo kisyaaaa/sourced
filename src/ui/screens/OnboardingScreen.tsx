@@ -32,8 +32,8 @@ const CARDS = [
     bg: colors.mint,
   },
   {
-    bold: 'Day 1 starts today, ',
-    italic: 'one new topic every day',
+    bold: 'Day 1 opens the day you start, ',
+    italic: 'then one new topic every day',
     text: 'Past topics never close, so you can always catch up. Pass a quiz to grow your garden.',
     alt: 'Illustration: small colourful topic cards fanned out like a deck.',
     bg: colors.lavender,

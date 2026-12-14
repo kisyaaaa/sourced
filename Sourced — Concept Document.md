@@ -1,6 +1,10 @@
 # Sourced — Concept Document
 
-Nov 18, 2026 · @Thierry
+Nov 18, 2026 · Kolmakova Liliana
+
+> **Original concept, kept for history.** Later decisions replace parts of it: Season 1 has 13 topics (not 63),
+> each learner's season starts on the day the app is first opened (not one shared calendar), the Progress tab became
+> the Garden, and assistant mode was added. `SPEC.md` and the change log of the project report are the reference.
 
 ## Pitch and problem
 
@@ -130,7 +134,7 @@ No source is 100 % reliable, so Sourced makes the rule explicit: only whiteliste
 2. **Mechanical checks (script, no AI):** every factual sentence has a citation; the domain is on the whitelist; the page opens without login or paywall; the quote is found word for word in the page; the DOI resolves; the paper is not retracted; the YouTube video is public, embeddable and from a whitelisted channel.
 3. **Independent AI verifier:** a separate run, which never sees the writer's reasoning, reads each sentence + quote pair and answers *supported*, *partly* or *not supported*. Same for each quiz answer.
 4. **Gate — "when in doubt, cut":** a sentence that fails step 2 or 3 is removed or rewritten automatically and re-checked; a topic is published only when 100 % of its sentences pass.
-5. **Human role:** no sentence-by-sentence reading. Thierry reads only the short report of what was cut or rewritten, and skims the final topic once.
+5. **Human role:** no sentence-by-sentence reading. Liliana reads only the short report of what was cut or rewritten, and skims the final topic once.
 6. **Weekly re-run:** the same script re-checks links and videos of published topics and flags anything broken.
 
 **In the app:** a "Sources" tab per topic, the tier shown as a small label, a "Verified against its sources on \<date>" line, and a "Report an error" button. No automation reaches 100 %: the gate makes errors rare, and reports catch the rest.

@@ -12,11 +12,12 @@ Season 1 has 13 topics (days 1–13). Each learner's season starts when the app 
 
 ## Run it
 
-Requirements: Node 20+, the Expo Go app on a phone (same Wi-Fi as the computer).
+Requirements: Node 22.13 or later (Expo SDK 58 does not run on Node 20), the Expo Go app on a phone (same Wi-Fi as the
+computer).
 
 ```bash
 npm install
-cp .env.example .env        # fill in the Firebase web config (public values, protected by the Firestore rules)
+cp .env.example .env        # fill in the Firebase web config: the six values are in section 11.2 of the project report
 npx expo start              # scan the QR code with Expo Go
 ```
 
@@ -126,4 +127,5 @@ avatars) and one of the phone's voices; the companion speaks one sentence at a t
 ## Project documents
 
 `SPEC.md` (development brief) · `DESIGN.md` (visual design, Garden, images) · `TOPIC_AUTHORING.md` (how topics are
-written and verified) · `Sourced — Concept Document.md` (product concept, persona, SWOT, user stories).
+written and verified) · `Sourced — Concept Document.md` (the first product concept, kept for history) ·
+`art-sources/` (source files of the illustrations, not bundled in the app).

@@ -12,7 +12,13 @@ import {
   type AssistantSource,
   type AssistantState,
 } from '@/domain/assistant';
-import { isTrusted, scoreSource, TRUST_THRESHOLD, type Whitelist } from '@/domain/sourceTrust';
+import {
+  isTrusted,
+  TIER_SCORE,
+  tiersForUrl,
+  TRUST_THRESHOLD,
+  type Whitelist,
+} from '@/domain/sourceTrust';
 
 const whitelist = whitelistJson as unknown as Whitelist;
 
@@ -26,48 +32,15 @@ const src = (publisher: string, score: number): AssistantSource => ({
 const run = (events: AssistantEvent[], from: AssistantState = initialAssistant()) =>
   events.reduce(assistantReducer, from);
 
-describe('source trust score', () => {
-  it('trusts a whitelisted source whose quote is on the page', () => {
-    expect(
-      scoreSource({ url: 'https://www.nature.com/articles/x', quoteFound: true }, whitelist).score,
-    ).toBe(100);
-    expect(
-      scoreSource({ url: 'https://www.britannica.com/topic/clarinet', quoteFound: true }, whitelist)
-        .score,
-    ).toBe(80);
+describe('source trust', () => {
+  it('trusts every whitelist tier, and nothing under the threshold', () => {
+    expect(Object.values(TIER_SCORE).every(isTrusted)).toBe(true);
+    expect(isTrusted(TRUST_THRESHOLD - 1)).toBe(false);
   });
-  it('accepts an unlisted government site only when the quote is found', () => {
-    const found = scoreSource({ url: 'https://www.energy.gov/a', quoteFound: true }, whitelist);
-    const notChecked = scoreSource(
-      { url: 'https://www.energy.gov/a', quoteFound: null },
-      whitelist,
-    );
-    expect(found.score).toBe(85);
-    expect(isTrusted(found.score)).toBe(true);
-    expect(isTrusted(notChecked.score)).toBe(false);
-  });
-  it('rejects a random site, even with the quote', () => {
-    const s = scoreSource(
-      { url: 'https://some-blog.example.com/post', quoteFound: true },
-      whitelist,
-    );
-    expect(s.score).toBe(55);
-    expect(s.score).toBeLessThan(TRUST_THRESHOLD);
-  });
-  it('punishes a missing quote, a paywall and plain http', () => {
-    expect(scoreSource({ url: 'https://www.nasa.gov/x', quoteFound: false }, whitelist).score).toBe(
-      50,
-    );
-    expect(
-      scoreSource({ url: 'https://www.nature.com/login?next=x', quoteFound: true }, whitelist)
-        .score,
-    ).toBe(70);
-    expect(scoreSource({ url: 'http://www.nasa.gov/x', quoteFound: true }, whitelist).score).toBe(
-      80,
-    );
-  });
-  it('gives 0 to an invalid URL', () => {
-    expect(scoreSource({ url: 'not a url', quoteFound: true }, whitelist).score).toBe(0);
+  it('finds the whitelist tier of a source URL', () => {
+    expect(tiersForUrl('https://www.nature.com/articles/x', whitelist)).toEqual(['A']);
+    expect(tiersForUrl('https://www.britannica.com/topic/clarinet', whitelist)).toEqual(['C']);
+    expect(tiersForUrl('https://some-blog.example.com/post', whitelist)).toEqual([]);
   });
 });
 
@@ -120,7 +93,7 @@ describe('assistant conversation', () => {
   });
   it('sends only the last turns to the server', () => {
     const turns = Array.from({ length: 20 }, (_, i) => ({ role: 'user' as const, text: `t${i}` }));
-    const sent = turnsToSend({ phase: 'thinking', turns, error: null });
+    const sent = turnsToSend(turns);
     expect(sent).toHaveLength(MAX_TURNS_SENT);
     expect(sent.at(-1)?.text).toBe('t19');
   });

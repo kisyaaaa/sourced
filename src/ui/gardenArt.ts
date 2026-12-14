@@ -1,10 +1,10 @@
 /**
  * Garden art from the asset set (assets/garden/*.png, 480×640, ground line at y = 600 of 640).
- * PlantArt (SVG) stays as the fallback if a file is ever missing.
+ * One image per species and stage: the type makes a missing one a compile error.
  */
 import type { Species, Stage } from '@/domain/garden';
 
-export const plantImages: Partial<Record<`${Species}-${Stage}`, number>> = {
+export const plantImages: Record<`${Species}-${Stage}`, number> = {
   'tulip-bud': require('../../assets/garden/tulip-bud.png'),
   'tulip-bloom': require('../../assets/garden/tulip-bloom.png'),
   'tulip-halo': require('../../assets/garden/tulip-halo.png'),

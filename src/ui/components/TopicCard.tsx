@@ -11,7 +11,7 @@ import { categoryColors, colors, radius, size, space } from '@/ui/theme';
 type Props = {
   topic: Topic;
   onPress: () => void;
-  /** Set in M2/M3 (progress, calendar). */
+  /** Quiz completed at least once. */
   done?: boolean;
   lockedUntil?: string;
 };

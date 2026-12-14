@@ -6,7 +6,7 @@ export type TextVariant = keyof typeof type;
 
 export type AppTextProps = TextProps & {
   variant?: TextVariant;
-  /** inkMuted — only on surfaces listed in theme `mutedSafe`. */
+  /** inkMuted: only on bg, paper, butter, lavender, peach or mint (≥ 4.5:1, see theme.ts). */
   muted?: boolean;
   color?: string;
 };

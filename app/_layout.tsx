@@ -43,7 +43,7 @@ export default function RootLayout() {
 
   const [ready, setReady] = useState(false);
 
-  // Load persisted app state (demo date shift) before the first screen reads the clock.
+  // Start-up (demo date shift, day 1 on the first launch) before the first screen reads the clock.
   useEffect(() => {
     useCases
       .init()
