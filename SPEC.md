@@ -95,7 +95,9 @@ Computer Science and Engineering, Dr. Phan Tran Minh Khue. The project must visi
   content validation script.
 - **Major Projects — later:** accounts and sync · Vietnamese/French content · personalised topics.
 - **Fill-ins:** listen to the summary (`expo-speech`) · share topic as image · bookmarks · home-screen widget.
-- **Thankless — never:** public leaderboards · AI-generated topics at runtime · chat.
+- **Thankless — never:** public leaderboards · AI-generated *daily topics* at runtime (daily topics stay human-checked JSON).
+- **Added 2026-12-04 (professor's feedback: "what if the user is driving?"):** an **assistant mode** — a voice
+  companion the user can talk to freely, with a personalised avatar (§16). It replaces "chat" in the old Thankless list.
 
 ---
 
@@ -451,6 +453,15 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   *Test: set the reminder 2 min ahead; tap → today's topic; watch 70 % → XP.*
 - **M6 — Polish, tests, usability:** all states, a11y pass, README (run, architecture diagram, screenshots, sources
   policy, limitations), usability test with 5 classmates (time to finish a topic, quiz completion, citation taps).
+- **M7 — Assistant logic (done 2026-12-04):** `src/domain/sourceTrust.ts` (trust score, shared with the validator) and
+  `src/domain/assistant.ts` (conversation state machine), ports `AssistantApi` · `Speaker` · `Listener`, Jest tests.
+- **M8 — Voice on the phone:** development build (EAS, free), `expo-speech` (speak) + `expo-speech-recognition` (listen),
+  mode switch button, a fake `AssistantApi` that answers from the 13 verified topics. *Test: say "something fun" → it
+  answers aloud; say "stop".*
+- **M9 — Assistant server:** `server/` = Cloudflare Worker holding `ANTHROPIC_API_KEY`; Claude Opus 5.5 with web search;
+  every cited page fetched and scored (§16.3); daily request limit. *Test: "I want to learn about the clarinet" → answer
+  with a source ≥ 80.* Needs the API account (owner's decision, not yet).
+- **M10 — Avatar:** 3–4 avatars in the DESIGN.md style, states idle / listening / thinking / speaking, voice choice.
 
 ## 14. Quality bar
 - TypeScript strict, no `any` in domain/data; ESLint + Prettier.
@@ -465,3 +476,39 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
 - Progress is local: deleting the app loses it (stated in Settings).
 - YouTube videos can disappear; the topic still works without its video.
 - Some source sites block scripts; those links are verified in a browser and noted in the report.
+
+---
+
+## 16. Assistant mode (decided 2026-12-04)
+
+Why: the professor asked what happens when the user cannot look at the screen (driving, cooking, sport). Assistant mode
+is hands-free and eyes-free. It also helps people with low vision (Chapter 2 accessibility).
+
+### 16.1 What the user gets
+- A **mode switch** (headphones icon) on Today and in Settings: *Reading mode* (the app as before) ↔ *Assistant mode*.
+- A friendly spoken companion with an avatar: it greets the user ("Hey, how are you today?"), talks freely, and can
+  - pick something fun to learn (first from the verified topics, else a subject it chooses);
+  - research a subject the user names ("I want to know more about the clarinet");
+  - say where each answer comes from, aloud ("Source: Britannica").
+- Commands handled on the phone: "stop", "repeat". A large Stop button is always on screen.
+- The user starts the mode before driving; nothing on screen needs reading.
+
+### 16.2 Architecture (three layers kept)
+- Domain: `assistant.ts` state machine (idle → listening → thinking → speaking → listening; error → retry; stop from
+  anywhere), `sourceTrust.ts`. Pure TS, tested.
+- Data: `Speaker` (expo-speech), `Listener` (expo-speech-recognition — not in Expo Go, needs a development build),
+  `AssistantApi` (HTTPS call to our server).
+- Server (`server/`, Cloudflare Worker, free tier): holds the API key (never in the app), calls Claude Opus 5.5 with the
+  web search tool, fetches every cited page, scores it, drops sources < 80, limits requests per day.
+
+### 16.3 Source trust score (0–100, keep ≥ 80)
+Whitelist tier A 100 · B 90 · C 80; else government/international 70, university 65, other 40. Quote found on the
+page: +15 for a site outside the whitelist; quote not found −40; page not checked −20; login/paywall −30; not https −10.
+Daily topics keep the stricter rule of §9 (whitelist + exact quote = 100 %). Assistant answers are always presented as
+AI answers, never as verified topics.
+
+### 16.4 Limits
+- Each answer costs a few cents of API use; the server caps requests per day.
+- Speech recognition quality depends on the phone and on noise (a car).
+- Whether speech continues with the screen locked must be tested on a real phone.
+
