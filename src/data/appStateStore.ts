@@ -1,4 +1,4 @@
-/** App flags on the phone (AsyncStorage) + the clock with the dev-only demo date shift. */
+/** App flags on the phone (AsyncStorage) + the clock with the demo date shift. */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {
@@ -19,6 +19,12 @@ const ASSISTANT = 'settings:assistant';
 const SEASON_START = 'season:start';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/**
+ * Demo tools (date shift, "Add 300 XP", design gallery): on in development, and in a build made with
+ * EXPO_PUBLIC_DEMO_TOOLS=1 (the APK for the grader, eas.json) so every day of the season can be shown.
+ */
+export const DEMO_TOOLS = __DEV__ || process.env.EXPO_PUBLIC_DEMO_TOOLS === '1';
+
 // Kept in memory so the clock stays synchronous; loaded once at start-up.
 let dayOffset = 0;
 
@@ -30,13 +36,13 @@ export const appStateStore: AppStateStore = {
     await AsyncStorage.setItem(ONBOARDED, '1');
   },
   async getDayOffset() {
-    if (!__DEV__) return 0;
+    if (!DEMO_TOOLS) return 0;
     const v = Number(await AsyncStorage.getItem(OFFSET));
     dayOffset = Number.isFinite(v) ? v : 0;
     return dayOffset;
   },
   async setDayOffset(days) {
-    if (!__DEV__) return;
+    if (!DEMO_TOOLS) return;
     dayOffset = days;
     await AsyncStorage.setItem(OFFSET, String(days));
   },
@@ -87,5 +93,5 @@ export const assistantSettingsStore: AssistantSettingsStore = {
 };
 
 export const clock: Clock = {
-  now: () => new Date(Date.now() + (__DEV__ ? dayOffset * DAY_MS : 0)),
+  now: () => new Date(Date.now() + (DEMO_TOOLS ? dayOffset * DAY_MS : 0)),
 };

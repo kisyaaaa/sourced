@@ -11,8 +11,8 @@ import { space } from '@/ui/theme';
 type Props = { visible: boolean; onClose: () => void };
 
 /**
- * Dev-only demo tool (SPEC.md §6.1): shift "now" by whole days to show the calendar
- * (day 1 = first launch; +1 day opens day 2, and so on). Hidden in production builds.
+ * Demo tool (SPEC.md §6.1): shift "now" by whole days to show the calendar
+ * (day 1 = first launch; +1 day opens day 2, and so on). Hidden unless the demo tools are on.
  */
 export function DateShiftSheet({ visible, onClose }: Props) {
   const [version, setVersion] = useState(0);
@@ -37,7 +37,7 @@ export function DateShiftSheet({ visible, onClose }: Props) {
   };
 
   return (
-    <Sheet visible={visible} onClose={onClose} title="Demo date (dev)">
+    <Sheet visible={visible} onClose={onClose} title="Demo date">
       <AppText>
         Simulated date: <AppText variant="uiStrong">{formatLongDate(now)}</AppText>
       </AppText>

@@ -170,7 +170,7 @@ replaces §11 below.**
   Adding topics: append days 14, 15… and raise `SEASON_LENGTH` and `SEASON_CATEGORY_COUNTS` (a test checks them).
 - `isOpen(day, now, start) = now ≥ opensAt(day, start) and now ≥ publishAt(day)`; `todayDay(now, start)` = largest
   open day ≤ `SEASON_LENGTH`.
-- For demos: a hidden debug setting can shift "now" (long-press the version number in Settings, dev builds only).
+- For demos: a hidden debug setting can shift "now" (long-press the version number in Settings; development builds and the grader's APK, `EXPO_PUBLIC_DEMO_TOOLS=1`).
 
 ### 6.2 XP (`xp.ts`) — each action pays once per topic
 | Action | XP | Counted when |
@@ -502,6 +502,16 @@ Trigger: tap **Check** · Rules: compare with `correctIndex` · Feedback: option
   `CompanionAvatar.tsx`) with 4 visibly different states (idle · listening · thinking · speaking, static with Reduce
   Motion); picker `app/companion.tsx` (SCR-11): companion + the phone's English voices (≤ 4) + "Phone default", sample ▶,
   shown before the first use and reachable from Settings. *Test: pick a companion and a voice, press ▶, Start.*
+- **M11 — Android APK (2026-12-14, the lecturer asked for it):** EAS Build on Expo's free plan, profile `preview` in
+  `eas.json` (`buildType: apk`, `EXPO_PUBLIC_DEMO_TOOLS=1` so the grader can shift the date), package
+  `com.kolmakova.sourced`. `.easignore` sends `.env` (public `EXPO_PUBLIC_*` values, read at build time) and never the
+  service-account key or `server/`. `android.blockedPermissions` removes three permissions Expo adds and the app never
+  uses (SYSTEM_ALERT_WINDOW, READ/WRITE_EXTERNAL_STORAGE). **Tested 2026-12-14 on an Android 15 emulator** (Google APIs
+  image): onboarding, topic, sources sheet, quiz, garden, archive, demo date shift, airplane mode, reminder (fired after
+  moving the emulator's clock past 19:00; tap → today's topic), assistant speech and AI answer all worked; the YouTube
+  player loaded but playback stayed on its loading circle there (unconfirmed); an emulator has no vibration. Not tried
+  on an Android phone (the owner has none).
+  *Test: install the APK, open Today, long-press the version in Settings and shift the date.*
 
 ## 14. Quality bar
 - TypeScript strict, no `any` in domain/data; ESLint + Prettier.

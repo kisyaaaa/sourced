@@ -2,7 +2,7 @@
  * Composition root: the only place that connects the domain (use cases) to the data layer.
  * The UI imports use cases from here, never from src/data.
  */
-import { appStateStore, assistantSettingsStore, clock } from '@/data/appStateStore';
+import { DEMO_TOOLS, appStateStore, assistantSettingsStore, clock } from '@/data/appStateStore';
 import { assistantServer } from '@/data/assistantServer';
 import { topicCache } from '@/data/cache';
 import { expoNotifier, installNotificationHandler, subscribeToReminderTaps } from '@/data/notifier';
@@ -98,6 +98,8 @@ export const useCases = {
   addDebugXp: (xp: number) => addDebugXp(deps, xp, clock.now()),
   isOnboarded: () => appStateStore.isOnboarded(),
   finishOnboarding: () => appStateStore.setOnboarded(),
+  /** Demo tools shown (development, or the grader's APK). */
+  demoTools: DEMO_TOOLS,
   getDayOffset: () => appStateStore.getDayOffset(),
   setDayOffset: (days: number) => appStateStore.setDayOffset(days),
   getReminder: () => getReminder(deps),

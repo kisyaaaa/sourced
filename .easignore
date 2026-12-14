@@ -1,0 +1,43 @@
+# Files sent to EAS Build (expo.dev) for the Android APK. This file replaces .gitignore for EAS.
+# Same rules as .gitignore, except .env: its EXPO_PUBLIC_* values (Firebase web config, assistant URL)
+# are public by design and must be read at build time, or the APK cannot load any topic.
+
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+.env*.local
+*.tsbuildinfo
+/ios
+/android
+
+# Secrets: never sent
+*service-account*.json
+secrets/
+.dev.vars
+.wrangler/
+.firebase/
+*.log
+
+# Not needed to build the app
+server/
+art-sources/
+rules-tests/
+content/reports/
+.vscode/
+.claude/
+CLAUDE.md

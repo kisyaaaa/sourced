@@ -27,7 +27,7 @@ import { Skeleton } from '@/ui/components/Skeleton';
 import { TopicImage } from '@/ui/components/TopicImage';
 import { colors, pastelRotation, radius, space } from '@/ui/theme';
 
-/** Dev-only "Design gallery" (DESIGN.md "Done means"): every component in every state. */
+/** Demo-only "Design gallery" (DESIGN.md "Done means"): every component in every state. */
 export function GalleryScreen() {
   const [sheet, setSheet] = useState(false);
   const [selected, setSelected] = useState(0);

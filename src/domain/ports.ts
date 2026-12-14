@@ -12,7 +12,7 @@ export type QuizAttempt = { at: string; answers: number[]; score: number };
 export type XpEvent = {
   at: string;
   day: number;
-  /** `debug` = dev-only button to force a level-up. */
+  /** `debug` = demo button to force a level-up. */
   kind: ActionKind | 'quiz' | 'perfect' | 'debug';
   xp: number;
 };
@@ -76,7 +76,7 @@ export interface ReportSink {
   flush(): Promise<number>;
 }
 
-/** Current time; the data layer adds the dev-only day offset (demo date shift). */
+/** Current time; the data layer adds the day offset of the demo date shift. */
 export interface Clock {
   now(): Date;
 }
@@ -85,7 +85,7 @@ export interface Clock {
 export interface AppStateStore {
   isOnboarded(): Promise<boolean>;
   setOnboarded(): Promise<void>;
-  /** Dev-only demo shift, in days (0 = real date). */
+  /** Demo date shift, in days (0 = real date); kept at 0 when the demo tools are off. */
   getDayOffset(): Promise<number>;
   setDayOffset(days: number): Promise<void>;
   getReminder(): Promise<ReminderSettings>;
